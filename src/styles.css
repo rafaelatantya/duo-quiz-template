@@ -1585,3 +1585,25 @@ html, body {
   border-radius: 10px;
   background: #FFFFFF;
 }
+
+/* ==================== COLLAPSIBLE FEEDBACK BANNER ==================== */
+.btn-collapse-fb {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text-main);
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-collapse-fb:active {
+  transform: translateY(1px);
+}
+
+.feedback-body {
+  margin-top: 2px;
+}

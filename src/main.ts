@@ -537,6 +537,8 @@ function resetFooterUI(): void {
   const footer = getEl('quiz-footer');
   footer.classList.remove('state-correct', 'state-wrong');
   getEl('feedback-banner').classList.add('hidden');
+  getEl('feedback-body').classList.remove('hidden');
+  getEl('btn-collapse-feedback').textContent = '⌄ Sembunyikan';
   getEl('feedback-correct-ans').classList.add('hidden');
   getEl('feedback-image-wrap').classList.add('hidden');
   const fbImg = getEl<HTMLImageElement>('feedback-image');
@@ -1153,6 +1155,13 @@ function bindEvents(): void {
     getEl('btn-hint-label').textContent = isHidden ? 'Sembunyikan Hint' : 'Lihat Hint';
     if (isHidden) sound.playHint();
     else sound.playClick();
+  });
+
+  getEl('btn-collapse-feedback').addEventListener('click', () => {
+    const body = getEl('feedback-body');
+    const isCollapsed = body.classList.toggle('hidden');
+    getEl('btn-collapse-feedback').textContent = isCollapsed ? '⌃ Lihat Penjelasan' : '⌄ Sembunyikan';
+    sound.playClick();
   });
 
   getEl('btn-toggle-detail').addEventListener('click', () => {

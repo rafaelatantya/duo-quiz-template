@@ -258,21 +258,26 @@
           <div class="feedback-head">
             <span id="feedback-icon" class="feedback-icon">✓</span>
             <span id="feedback-title" class="feedback-title">Benar!</span>
-          </div>
-          <p id="feedback-correct-ans" class="feedback-correct-ans hidden"></p>
-          <p id="feedback-explanation" class="feedback-explanation"></p>
-          <div id="feedback-image-wrap" class="feedback-image-wrap hidden">
-            <img id="feedback-image" class="feedback-image" alt="Grafik penjelasan" title="Klik untuk perbesar" />
-            <div class="feedback-image-actions">
-              <button id="btn-zoom-image" type="button" class="img-action-btn">🔍 Perbesar</button>
-              <a id="link-open-image" class="img-action-btn" href="#" target="_blank" rel="noopener noreferrer">↗ Tab Baru</a>
-            </div>
-          </div>
-          <div id="feedback-detail-wrap" class="feedback-detail-wrap hidden">
-            <button id="btn-toggle-detail" type="button" class="btn-detail">
-              <span>📖</span> <span id="btn-detail-label">Penjelasan Lengkap</span>
+            <button id="btn-collapse-feedback" type="button" class="btn-collapse-fb" aria-label="Sembunyikan/tampilkan penjelasan">
+              ⌄ Sembunyikan
             </button>
-            <div id="feedback-detail" class="feedback-detail hidden"></div>
+          </div>
+          <div id="feedback-body" class="feedback-body">
+            <p id="feedback-correct-ans" class="feedback-correct-ans hidden"></p>
+            <p id="feedback-explanation" class="feedback-explanation"></p>
+            <div id="feedback-image-wrap" class="feedback-image-wrap hidden">
+              <img id="feedback-image" class="feedback-image" alt="Grafik penjelasan" title="Klik untuk perbesar" />
+              <div class="feedback-image-actions">
+                <button id="btn-zoom-image" type="button" class="img-action-btn">🔍 Perbesar</button>
+                <a id="link-open-image" class="img-action-btn" href="#" target="_blank" rel="noopener noreferrer">↗ Tab Baru</a>
+              </div>
+            </div>
+            <div id="feedback-detail-wrap" class="feedback-detail-wrap hidden">
+              <button id="btn-toggle-detail" type="button" class="btn-detail">
+                <span>📖</span> <span id="btn-detail-label">Penjelasan Lengkap</span>
+              </button>
+              <div id="feedback-detail" class="feedback-detail hidden"></div>
+            </div>
           </div>
         </div>
 
