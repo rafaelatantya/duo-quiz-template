@@ -325,6 +325,8 @@ function resetFooterUI() {
   footer.classList.remove('state-correct', 'state-wrong');
   $('feedback-banner').classList.add('hidden');
   $('feedback-correct-ans').classList.add('hidden');
+  $('feedback-image').classList.add('hidden');
+  $('feedback-image').removeAttribute('src');
   $('btn-check').classList.remove('hidden');
   $('btn-check').disabled = true;
   $('btn-next').classList.add('hidden');
@@ -580,6 +582,13 @@ function checkCurrentAnswer() {
   }
 
   $('feedback-explanation').textContent = q.explanation || '';
+  const fbImg = $('feedback-image');
+  if (q.explanationImage) {
+    fbImg.src = q.explanationImage;
+    fbImg.classList.remove('hidden');
+  } else {
+    fbImg.classList.add('hidden');
+  }
   renderMath($('feedback-banner'));
 }
 
