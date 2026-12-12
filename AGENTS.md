@@ -31,5 +31,5 @@ Supported `type` values:
 
 ## Development & Git Workflow
 - Test every new feature in a real browser (mobile viewport) before committing.
-- Commit and push incrementally after each verified feature to `origin main`.
-- Keep code modular, readable, and free of external runtime dependencies.
+- **Commit locally only (`git commit`)** after each verified feature. **Do NOT run `git push` automatically** — wait for the user to explicitly ask to push/deploy.
+- Keep code modular, strictly typed (TypeScript + Vite), and free of external runtime dependencies.
