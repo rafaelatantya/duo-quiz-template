@@ -27,6 +27,7 @@ export interface Chapter {
 interface BaseQuestion {
   id: string;
   chapterId: string;
+  source?: string;
   prompt: string;
   hint?: string;
   explanation?: string;

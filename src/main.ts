@@ -470,6 +470,13 @@ function renderCurrentQuestion(): void {
   getEl('quiz-session-xp').textContent = String(sessionXp);
   getEl('q-chapter-badge').textContent = getChapterTitle(q.chapterId);
   getEl('q-type-badge').textContent = TYPE_LABELS[q.type];
+  const srcBadge = getEl('q-source-badge');
+  if (q.source) {
+    srcBadge.textContent = `📄 ${q.source}`;
+    srcBadge.classList.remove('hidden');
+  } else {
+    srcBadge.classList.add('hidden');
+  }
   getEl('q-counter').textContent = `${index + 1} / ${queue.length}`;
   getEl('q-prompt').textContent = q.prompt;
 

@@ -34,7 +34,8 @@
       "prompt": "Untuk meningkatkan ekspor tanpa harus melakukan perubahan struktural dalam industri, pemerintah dapat merubah nilai tukar mata uang (devaluasi/pelemahan nilai tukar mata uang).",
       "hint": "Ingat hubungan kurs riil $\\varepsilon = e \\times \\frac{P}{P^*}$ dengan ekspor netto $NX(\\varepsilon)$.",
       "answer": true,
-      "explanation": "1. Kurs riil dirumuskan sebagai $\\varepsilon = e \\times \\frac{P}{P^*}$.\n2. Devaluasi/pelemahan nilai tukar menurunkan $\\varepsilon$, sehingga harga barang domestik relatif lebih murah bagi luar negeri.\n3. Akibatnya ekspor meningkat dan $NX(\\varepsilon)$ naik tanpa perlu mengubah struktur industri dalam jangka pendek."
+      "explanation": "1. Kurs riil dirumuskan sebagai $\\varepsilon = e \\times \\frac{P}{P^*}$.\n2. Devaluasi/pelemahan nilai tukar menurunkan $\\varepsilon$, sehingga harga barang domestik relatif lebih murah bagi luar negeri.\n3. Akibatnya ekspor meningkat dan $NX(\\varepsilon)$ naik tanpa perlu mengubah struktur industri dalam jangka pendek.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-2",
@@ -43,7 +44,8 @@
       "prompt": "Kurs riil adalah harga relatif mata uang suatu negara terhadap mata uang negara lain.",
       "hint": "Bedakan kurs nominal ($e$) dengan kurs riil ($\\varepsilon$).",
       "answer": false,
-      "explanation": "1. Harga relatif mata uang antar dua negara disebut kurs nominal ($e$).\n2. Kurs riil ($\\varepsilon$) adalah harga relatif barang/jasa antar dua negara: $\\varepsilon = e \\times \\frac{P}{P^*}$.\n3. Jadi pernyataan tersebut salah."
+      "explanation": "1. Harga relatif mata uang antar dua negara disebut kurs nominal ($e$).\n2. Kurs riil ($\\varepsilon$) adalah harga relatif barang/jasa antar dua negara: $\\varepsilon = e \\times \\frac{P}{P^*}$.\n3. Jadi pernyataan tersebut salah.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-3",
@@ -52,7 +54,8 @@
       "prompt": "Kebijakan proteksionis yang diterapkan suatu negara mengakibatkan apresiasi kurs riil negara tersebut.",
       "hint": "Dalam model small open economy: $S - I(r^*) = NX(\\varepsilon)$.",
       "answer": true,
-      "explanation": "1. Kebijakan proteksionis (tarif/kuota) mengurangi impor sehingga kurva $NX(\\varepsilon)$ bergeser ke kanan.\n2. Keseimbangan pasar barang terbuka adalah $S - I(r^*) = NX(\\varepsilon)$.\n3. Karena $S - I(r^*)$ tetap vertikal, kurs riil ekuilibrium ($\\varepsilon$) naik (apresiasi) sementara $NX$ akhirnya tetap."
+      "explanation": "1. Kebijakan proteksionis (tarif/kuota) mengurangi impor sehingga kurva $NX(\\varepsilon)$ bergeser ke kanan.\n2. Keseimbangan pasar barang terbuka adalah $S - I(r^*) = NX(\\varepsilon)$.\n3. Karena $S - I(r^*)$ tetap vertikal, kurs riil ekuilibrium ($\\varepsilon$) naik (apresiasi) sementara $NX$ akhirnya tetap.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-4",
@@ -61,7 +64,8 @@
       "prompt": "Ekspor netto suatu perekonomian seharusnya lebih besar dari selisih antara tabungan dengan investasi, di mana devisa hasil ekspor tersebut merupakan sumber penting untuk investasi di perekonomian tersebut.",
       "hint": "Turunkan dari identitas $Y = C + I + G + NX$ dan $S = Y - C - G$.",
       "answer": false,
-      "explanation": "1. Dari identitas pendapatan nasional: $Y = C + I + G + NX$.\n2. Karena tabungan nasional $S = Y - C - G$, maka diperoleh $S - I = NX$.\n3. Artinya $NX$ selalu sama dengan $S - I$, bukan lebih besar."
+      "explanation": "1. Dari identitas pendapatan nasional: $Y = C + I + G + NX$.\n2. Karena tabungan nasional $S = Y - C - G$, maka diperoleh $S - I = NX$.\n3. Artinya $NX$ selalu sama dengan $S - I$, bukan lebih besar.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-5",
@@ -70,7 +74,8 @@
       "prompt": "Besaran tabungan nasional di suatu negara tidak bergantung pada kebijakan fiskal yang diterapkan oleh pemerintah negara tersebut.",
       "hint": "Ingat komponen tabungan nasional: $S = S_{\\text{privat}} + S_{\\text{publik}}$.",
       "answer": false,
-      "explanation": "1. Tabungan nasional adalah $S = (Y - T - C) + (T - G) = Y - C - G$.\n2. Kebijakan fiskal mengubah belanja pemerintah ($G$) atau pajak ($T$).\n3. Jika $G$ naik atau $T$ turun, tabungan publik $(T - G)$ dan tabungan nasional $S$ langsung berubah."
+      "explanation": "1. Tabungan nasional adalah $S = (Y - T - C) + (T - G) = Y - C - G$.\n2. Kebijakan fiskal mengubah belanja pemerintah ($G$) atau pajak ($T$).\n3. Jika $G$ naik atau $T$ turun, tabungan publik $(T - G)$ dan tabungan nasional $S$ langsung berubah.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-6",
@@ -79,7 +84,8 @@
       "prompt": "Pemerintah Republik Indonesia seyogianya mendorong penguatan atau apresiasi mata uang rupiah, sebab hal tersebut akan memperbaiki defisit perdagangan internasional yang kita alami.",
       "hint": "Lihat hubungan negatif antara $\\varepsilon$ dan $NX(\\varepsilon)$.",
       "answer": false,
-      "explanation": "1. Ekspor netto berhubungan negatif dengan kurs riil: $\\frac{\\partial NX}{\\partial \\varepsilon} < 0$.\n2. Apresiasi rupiah ($\\varepsilon \\uparrow$) membuat barang domestik lebih mahal bagi asing dan barang impor lebih murah.\n3. Akibatnya ekspor turun, impor naik, dan defisit perdagangan justru makin lebar."
+      "explanation": "1. Ekspor netto berhubungan negatif dengan kurs riil: $\\frac{\\partial NX}{\\partial \\varepsilon} < 0$.\n2. Apresiasi rupiah ($\\varepsilon \\uparrow$) membuat barang domestik lebih mahal bagi asing dan barang impor lebih murah.\n3. Akibatnya ekspor turun, impor naik, dan defisit perdagangan justru makin lebar.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-7",
@@ -88,7 +94,8 @@
       "prompt": "Apabila suatu negara memiliki perekonomian terbuka, terdapat kegiatan ekspor-impor maupun arus modal masuk-keluar dari negara tersebut.",
       "hint": "Ingat dua sisi neraca ekonomi terbuka: $NX = NCO$ (Net Capital Outflow).",
       "answer": true,
-      "explanation": "1. Perekonomian terbuka terhubung di pasar barang (ekspor-impor, $NX$) dan pasar keuangan (arus modal keluar netto, $NCO = S - I$).\n2. Keduanya selalu seimbang dalam identitas $NX = S - I$."
+      "explanation": "1. Perekonomian terbuka terhubung di pasar barang (ekspor-impor, $NX$) dan pasar keuangan (arus modal keluar netto, $NCO = S - I$).\n2. Keduanya selalu seimbang dalam identitas $NX = S - I$.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-8",
@@ -97,7 +104,8 @@
       "prompt": "Suatu model permintaan dan penawaran cabai: $Q_d$ tergantung pada harga cabai ($P$) dan pendapatan agregat ($Y$); $Q_s$ tergantung pada harga cabai ($P$) dan harga pupuk ($P_m$). Berdasarkan informasi tersebut variabel eksogen adalah $Y$ dan $P$, sedangkan variabel endogen adalah $P_m$, $Q_s$, dan $Q_d$.",
       "hint": "Endogen = ditentukan di dalam model ($P, Q_d, Q_s$). Eksogen = given dari luar model ($Y, P_m$).",
       "answer": false,
-      "explanation": "1. Model terdiri dari $Q_d = D(P, Y)$ dan $Q_s = S(P, P_m)$ dengan ekuilibrium $Q_d = Q_s$.\n2. Variabel endogen (yang dicari oleh model) adalah $P$, $Q_d$, dan $Q_s$.\n3. Variabel eksogen (ditentukan di luar model) adalah $Y$ dan $P_m$. Jadi pernyataan salah."
+      "explanation": "1. Model terdiri dari $Q_d = D(P, Y)$ dan $Q_s = S(P, P_m)$ dengan ekuilibrium $Q_d = Q_s$.\n2. Variabel endogen (yang dicari oleh model) adalah $P$, $Q_d$, dan $Q_s$.\n3. Variabel eksogen (ditentukan di luar model) adalah $Y$ dan $P_m$. Jadi pernyataan salah.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-9",
@@ -106,7 +114,8 @@
       "prompt": "Tingkat suku bunga riil merupakan the cost of borrowing dan opportunity cost menggunakan dana untuk membiayai konsumsi dan investasi.",
       "hint": "Ingat persamaan Fisher: $r = i - \\pi$.",
       "answer": true,
-      "explanation": "1. Suku bunga riil ($r = i - \\pi$) mengukur biaya pinjaman dalam satuan barang/daya beli riil (cost of borrowing).\n2. Bagi pemilik dana sendiri, $r$ juga merupakan biaya peluang (opportunity cost) dari tidak meminjamkan dana tersebut di pasar keuangan."
+      "explanation": "1. Suku bunga riil ($r = i - \\pi$) mengukur biaya pinjaman dalam satuan barang/daya beli riil (cost of borrowing).\n2. Bagi pemilik dana sendiri, $r$ juga merupakan biaya peluang (opportunity cost) dari tidak meminjamkan dana tersebut di pasar keuangan.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-10",
@@ -115,7 +124,8 @@
       "prompt": "Perkembangan TIK (Teknologi Informasi dan Komunikasi) seharusnya mendorong pengangguran struktural relatif kecil karena berkurangnya asimetri informasi.",
       "hint": "Pengangguran karena waktu pencarian kerja (job search) adalah pengangguran friksional, bukan struktural.",
       "answer": false,
-      "explanation": "1. Berkurangnya asimetri informasi mempercepat pencocokan pencari kerja dan lowongan (menaikkan job-finding rate $f$).\n2. Hal ini menurunkan pengangguran FRIKSIONAL ($u = \\frac{s}{s + f}$).\n3. Pengangguran struktural disebabkan kekakuan upah (wage rigidity), bukan asimetri informasi semata."
+      "explanation": "1. Berkurangnya asimetri informasi mempercepat pencocokan pencari kerja dan lowongan (menaikkan job-finding rate $f$).\n2. Hal ini menurunkan pengangguran FRIKSIONAL ($u = \\frac{s}{s + f}$).\n3. Pengangguran struktural disebabkan kekakuan upah (wage rigidity), bukan asimetri informasi semata.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-11",
@@ -124,7 +134,8 @@
       "prompt": "Pada tahun 2021, pemerintah menambah kuota penerima Bantuan Langsung Tunai (BLT) subsidi gaji 1,7 juta pekerja. Pemberian BLT merupakan transfer payment yang mempengaruhi besarnya belanja pemerintah ($G$).",
       "hint": "Dalam PDB, $G$ hanya mencakup pembelian barang dan jasa baru oleh pemerintah.",
       "answer": false,
-      "explanation": "1. Dalam identitas $Y = C + I + G + NX$, komponen $G$ hanya mencakup pembelian barang/jasa oleh pemerintah.\n2. Transfer payment (BLT) tidak disertai balas jasa produksi, sehingga dicatat sebagai pajak negatif ($-T$), bukan bagian dari $G$."
+      "explanation": "1. Dalam identitas $Y = C + I + G + NX$, komponen $G$ hanya mencakup pembelian barang/jasa oleh pemerintah.\n2. Transfer payment (BLT) tidak disertai balas jasa produksi, sehingga dicatat sebagai pajak negatif ($-T$), bukan bagian dari $G$.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-12",
@@ -133,7 +144,8 @@
       "prompt": "Peningkatan pengeluaran pemerintah di sektor kesehatan terkait penanganan pandemi Covid-19 akan menurunkan tabungan nasional. Penurunan tabungan akan meningkatkan suku bunga riil dan investasi.",
       "hint": "Investasi adalah fungsi negatif dari suku bunga riil: $I = I(r)$ dengan $I'(r) < 0$.",
       "answer": false,
-      "explanation": "1. Kenaikan $G$ menurunkan tabungan nasional $S = Y - C - G$.\n2. Di pasar dana pinjaman, $S \\downarrow$ menggeser penawaran dana ke kiri sehingga suku bunga riil naik ($r \\uparrow$).\n3. Karena $I = I(r)$ berhubungan negatif dengan $r$, investasi justru TURUN (crowding out), bukan meningkat."
+      "explanation": "1. Kenaikan $G$ menurunkan tabungan nasional $S = Y - C - G$.\n2. Di pasar dana pinjaman, $S \\downarrow$ menggeser penawaran dana ke kiri sehingga suku bunga riil naik ($r \\uparrow$).\n3. Karena $I = I(r)$ berhubungan negatif dengan $r$, investasi justru TURUN (crowding out), bukan meningkat.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-13",
@@ -142,7 +154,8 @@
       "prompt": "Salah satu argumen kontra dengan keberadaan serikat buruh adalah meningkatkan upah di seluruh pasar tenaga kerja, sehingga upah lebih tinggi dari upah keseimbangan dan menimbulkan pengangguran.",
       "hint": "Jika upah riil $(W/P) > (W/P)^*$, maka $L^s > L^d$.",
       "answer": true,
-      "explanation": "1. Daya tawar serikat buruh dapat mendorong upah riil di atas keseimbangan pasar: $\\frac{W}{P} > \\left(\\frac{W}{P}\\right)^*$.\n2. Akibatnya penawaran tenaga kerja melebihi permintaan ($L^s > L^d$), sehingga timbul pengangguran struktural (wage rigidity)."
+      "explanation": "1. Daya tawar serikat buruh dapat mendorong upah riil di atas keseimbangan pasar: $\\frac{W}{P} > \\left(\\frac{W}{P}\\right)^*$.\n2. Akibatnya penawaran tenaga kerja melebihi permintaan ($L^s > L^d$), sehingga timbul pengangguran struktural (wage rigidity).",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-14",
@@ -151,7 +164,8 @@
       "prompt": "Kebijakan Kartu Prakerja dapat meningkatkan penemuan pekerjaan (job finding rate) sehingga merubah tingkat pengangguran friksional.",
       "hint": "Ingat rumus tingkat pengangguran alamiah: $\\frac{U}{L} = \\frac{s}{s + f}$.",
       "answer": true,
-      "explanation": "1. Tingkat pengangguran steady-state dirumuskan sebagai $\\frac{U}{L} = \\frac{s}{s + f}$, di mana $f$ adalah job-finding rate.\n2. Pelatihan dan informasi kerja (Kartu Prakerja) meningkatkan $f$, sehingga menurunkan tingkat pengangguran friksional."
+      "explanation": "1. Tingkat pengangguran steady-state dirumuskan sebagai $\\frac{U}{L} = \\frac{s}{s + f}$, di mana $f$ adalah job-finding rate.\n2. Pelatihan dan informasi kerja (Kartu Prakerja) meningkatkan $f$, sehingga menurunkan tingkat pengangguran friksional.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-15",
@@ -160,7 +174,8 @@
       "prompt": "Dua negara (A & B) memiliki kondisi mapan (steady state) yang sama. Jika negara A dimulai dengan persediaan modal yang lebih rendah daripada negara B, maka hal tersebut hanya bisa terjadi jika negara A memiliki pertumbuhan penduduk dan tabungan yang tinggi.",
       "hint": "Kondisi steady state Solow: $s f(k^*) = (\\delta + n) k^*$.",
       "answer": false,
-      "explanation": "1. Kondisi steady state Solow adalah $s f(k^*) = (\\delta + n) k^*$.\n2. Dua negara dengan $k^*$ sama memiliki kombinasi $(s, n, \\delta)$ yang setara; negara A yang mulai dari $k_0$ lebih rendah akan tumbuh lebih cepat menuju $k^*$ (konvergensi).\n3. Selain itu, pertumbuhan penduduk $n$ yang tinggi justru menurunkan $k^*$."
+      "explanation": "1. Kondisi steady state Solow adalah $s f(k^*) = (\\delta + n) k^*$.\n2. Dua negara dengan $k^*$ sama memiliki kombinasi $(s, n, \\delta)$ yang setara; negara A yang mulai dari $k_0$ lebih rendah akan tumbuh lebih cepat menuju $k^*$ (konvergensi).\n3. Selain itu, pertumbuhan penduduk $n$ yang tinggi justru menurunkan $k^*$.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-16",
@@ -169,7 +184,8 @@
       "prompt": "Perkembangan sistem pembayaran non-tunai akibat perkembangan e-commerce menurunkan perputaran uang yang beredar (velocity of money).",
       "hint": "Ingat persamaan kuantitas: $M \\times V = P \\times Y$ dengan $V = \\frac{1}{k}$.",
       "answer": false,
-      "explanation": "1. Dari persamaan kuantitas $MV = PY$, perputaran uang adalah $V = \\frac{PY}{M} = \\frac{1}{k}$.\n2. Pembayaran non-tunai/e-commerce menurunkan kebutuhan memegang uang tunai ($k \\downarrow$).\n3. Akibatnya perputaran uang ($V$) justru MENINGKAT, bukan menurun."
+      "explanation": "1. Dari persamaan kuantitas $MV = PY$, perputaran uang adalah $V = \\frac{PY}{M} = \\frac{1}{k}$.\n2. Pembayaran non-tunai/e-commerce menurunkan kebutuhan memegang uang tunai ($k \\downarrow$).\n3. Akibatnya perputaran uang ($V$) justru MENINGKAT, bukan menurun.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-17",
@@ -178,7 +194,8 @@
       "prompt": "Penurunan pendapatan masyarakat akibat pandemi Covid-19 akan menurunkan permintaan uang.",
       "hint": "Ingat fungsi permintaan uang riil: $\\left(\\frac{M}{P}\\right)^d = L(i, Y)$.",
       "answer": true,
-      "explanation": "1. Permintaan uang riil adalah $\\left(\\frac{M}{P}\\right)^d = L(i, Y)$ dengan $\\frac{\\partial L}{\\partial Y} > 0$.\n2. Saat pendapatan $Y$ turun, kebutuhan uang untuk transaksi berkurang sehingga permintaan uang ikut turun."
+      "explanation": "1. Permintaan uang riil adalah $\\left(\\frac{M}{P}\\right)^d = L(i, Y)$ dengan $\\frac{\\partial L}{\\partial Y} > 0$.\n2. Saat pendapatan $Y$ turun, kebutuhan uang untuk transaksi berkurang sehingga permintaan uang ikut turun.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-18",
@@ -187,7 +204,8 @@
       "prompt": "Dalam Model Solow dengan pertumbuhan populasi, kondisi mapan emas (Golden Rule) ditunjukkan dengan selisih antara produk marjinal modal netto dan depresiasi sama dengan tingkat pertumbuhan dari output per tenaga kerja: $(MPK - \\delta) = y$.",
       "hint": "Konsumsi steady state $c^* = f(k^*) - (\\delta + n)k^*$. Turunkan terhadap $k^*$ dan samakan dengan 0.",
       "answer": false,
-      "explanation": "1. Konsumsi steady state dengan pertumbuhan populasi $n$: $c^* = f(k^*) - (\\delta + n)k^*$.\n2. Syarat maksimum $\\frac{dc^*}{dk^*} = 0 \\implies MPK - (\\delta + n) = 0 \\implies MPK - \\delta = n$.\n3. Jadi ruas kanannya adalah $n$ (pertumbuhan populasi), bukan $y$."
+      "explanation": "1. Konsumsi steady state dengan pertumbuhan populasi $n$: $c^* = f(k^*) - (\\delta + n)k^*$.\n2. Syarat maksimum $\\frac{dc^*}{dk^*} = 0 \\implies MPK - (\\delta + n) = 0 \\implies MPK - \\delta = n$.\n3. Jadi ruas kanannya adalah $n$ (pertumbuhan populasi), bukan $y$.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-tf-19",
@@ -196,7 +214,8 @@
       "prompt": "Tingkat modal kaidah emas (golden rule level of capital) adalah steady state yang memaksimalkan output per pekerja.",
       "hint": "Golden Rule $k^*_{\\text{gold}}$ memaksimalkan $c^*$, bukan $y^*$.",
       "answer": false,
-      "explanation": "1. Tujuan akhir kesejahteraan ekonomi adalah konsumsi, bukan sekadar output.\n2. Golden Rule level of capital ($k^*_{\\text{gold}}$) adalah tingkat modal steady state yang memaksimalkan KONSUMSI per pekerja ($c^* = f(k^*) - \\delta k^*$), bukan output per pekerja ($y^*$)."
+      "explanation": "1. Tujuan akhir kesejahteraan ekonomi adalah konsumsi, bukan sekadar output.\n2. Golden Rule level of capital ($k^*_{\\text{gold}}$) adalah tingkat modal steady state yang memaksimalkan KONSUMSI per pekerja ($c^* = f(k^*) - \\delta k^*$), bukan output per pekerja ($y^*$).",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-1",
@@ -211,7 +230,8 @@
         "Tingkat harga umum di negara tersebut"
       ],
       "answer": 0,
-      "explanation": "1. Rumus kurs riil adalah $\\varepsilon = e \\times \\frac{P}{P^*}$.\n2. Jadi kurs riil ditentukan secara bersama oleh kurs nominal ($e$) dan perbandingan tingkat harga antar dua negara ($\\frac{P}{P^*}$)."
+      "explanation": "1. Rumus kurs riil adalah $\\varepsilon = e \\times \\frac{P}{P^*}$.\n2. Jadi kurs riil ditentukan secara bersama oleh kurs nominal ($e$) dan perbandingan tingkat harga antar dua negara ($\\frac{P}{P^*}$).",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-2",
@@ -226,7 +246,8 @@
         "Tidak akan merubah tabungan privat"
       ],
       "answer": 2,
-      "explanation": "1. Tabungan publik adalah $S_{\\text{publik}} = T - G$.\n2. Jika belanja pemerintah naik ($G \\uparrow$) sementara pajak $T$ tetap, maka tabungan publik $(T - G)$ langsung menurun."
+      "explanation": "1. Tabungan publik adalah $S_{\\text{publik}} = T - G$.\n2. Jika belanja pemerintah naik ($G \\uparrow$) sementara pajak $T$ tetap, maka tabungan publik $(T - G)$ langsung menurun.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-3",
@@ -241,7 +262,8 @@
         "Fungsi produksi memiliki pengembalian skala yang konstan (constant return to scale)"
       ],
       "answer": 1,
-      "explanation": "1. Garis investasi impas (break-even investment) adalah $(\\delta + n)k$.\n2. Kenaikan pertumbuhan populasi ($n \\uparrow$) memutar garis $(\\delta + n)k$ ke atas.\n3. Akibatnya kapital per pekerja steady state ($k^*$) justru MENURUN, bukan meningkat."
+      "explanation": "1. Garis investasi impas (break-even investment) adalah $(\\delta + n)k$.\n2. Kenaikan pertumbuhan populasi ($n \\uparrow$) memutar garis $(\\delta + n)k$ ke atas.\n3. Akibatnya kapital per pekerja steady state ($k^*$) justru MENURUN, bukan meningkat.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-4",
@@ -256,7 +278,8 @@
         "Resesi dan peningkatan kemiskinan"
       ],
       "answer": 2,
-      "explanation": "1. Pada masa pandemi Covid-19, pembatasan aktivitas menurunkan pendapatan dan mobilitas masyarakat.\n2. Akibatnya konsumsi riil rumah tangga ($C$) justru turun, bukan meningkat."
+      "explanation": "1. Pada masa pandemi Covid-19, pembatasan aktivitas menurunkan pendapatan dan mobilitas masyarakat.\n2. Akibatnya konsumsi riil rumah tangga ($C$) justru turun, bukan meningkat.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-5",
@@ -271,7 +294,8 @@
         "Output nasional berhubungan negatif dengan employment"
       ],
       "answer": 2,
-      "explanation": "1. Resesi didefinisikan secara teknis sebagai pertumbuhan PDB riil yang negatif selama dua kuartal berturut-turut.\n2. Pengangguran steady state tidak nol (ada pengangguran alamiah), dan output berhubungan positif dengan employment."
+      "explanation": "1. Resesi didefinisikan secara teknis sebagai pertumbuhan PDB riil yang negatif selama dua kuartal berturut-turut.\n2. Pengangguran steady state tidak nol (ada pengangguran alamiah), dan output berhubungan positif dengan employment.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-6",
@@ -286,7 +310,8 @@
         "Tingkat modal kaidah emas adalah tingkat modal kondisi mapan yang memaksimalkan konsumsi masyarakat sehingga tidak ada lagi bagian dari pendapatan mereka yang ditabung"
       ],
       "answer": 0,
-      "explanation": "1. Karena $c^* = f(k^*) - \\delta k^*$, maka $\\frac{dc^*}{dk^*} = MPK - \\delta$.\n2. Saat $k^* < k^*_{\\text{gold}}$, berlaku $MPK > \\delta$.\n3. Artinya tambahan output ($\\Delta y$) lebih besar dari tambahan depresiasi ($\\delta \\Delta k$), sehingga konsumsi $c^*$ meningkat."
+      "explanation": "1. Karena $c^* = f(k^*) - \\delta k^*$, maka $\\frac{dc^*}{dk^*} = MPK - \\delta$.\n2. Saat $k^* < k^*_{\\text{gold}}$, berlaku $MPK > \\delta$.\n3. Artinya tambahan output ($\\Delta y$) lebih besar dari tambahan depresiasi ($\\delta \\Delta k$), sehingga konsumsi $c^*$ meningkat.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-7",
@@ -301,7 +326,8 @@
         "$Y = K^{2/3} L^{2/5}$"
       ],
       "answer": 1,
-      "explanation": "1. Syarat Constant Returns to Scale (CRS) pada $Y = K^\\alpha L^\\beta$ adalah $\\alpha + \\beta = 1$.\n2. Cek opsi B: $\\frac{2}{3} + \\frac{2}{6} = \\frac{4}{6} + \\frac{2}{6} = 1$.\n3. Opsi lain jumlah pangkatnya tidak sama dengan 1."
+      "explanation": "1. Syarat Constant Returns to Scale (CRS) pada $Y = K^\\alpha L^\\beta$ adalah $\\alpha + \\beta = 1$.\n2. Cek opsi B: $\\frac{2}{3} + \\frac{2}{6} = \\frac{4}{6} + \\frac{2}{6} = 1$.\n3. Opsi lain jumlah pangkatnya tidak sama dengan 1.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-8",
@@ -316,7 +342,8 @@
         "Semuanya benar"
       ],
       "answer": 3,
-      "explanation": "1. Suku bunga riil ($r$) adalah cost of borrowing sekaligus opportunity cost penggunaan dana.\n2. Fungsi investasi $I = I(r)$ memiliki kemiringan negatif ($I'(r) < 0$), sehingga $r \\uparrow \\implies I \\downarrow$.\n3. Jadi semua pernyataan benar."
+      "explanation": "1. Suku bunga riil ($r$) adalah cost of borrowing sekaligus opportunity cost penggunaan dana.\n2. Fungsi investasi $I = I(r)$ memiliki kemiringan negatif ($I'(r) < 0$), sehingga $r \\uparrow \\implies I \\downarrow$.\n3. Jadi semua pernyataan benar.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-9",
@@ -331,7 +358,8 @@
         "Pembelian kuota internet Kemendikbud untuk belajar daring"
       ],
       "answer": 0,
-      "explanation": "1. PDB menghitung nilai barang dan jasa akhir yang diproduksi pada tahun berjalan.\n2. Pembelian barang BEKAS (RMU bekas) hanya memindahkan kepemilikan aset lama dan sudah dihitung pada tahun produksinya, sehingga tidak masuk PDB."
+      "explanation": "1. PDB menghitung nilai barang dan jasa akhir yang diproduksi pada tahun berjalan.\n2. Pembelian barang BEKAS (RMU bekas) hanya memindahkan kepemilikan aset lama dan sudah dihitung pada tahun produksinya, sehingga tidak masuk PDB.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-10",
@@ -346,7 +374,8 @@
         "Tenaga kerja termotivasi untuk bekerja keras dan meminimumkan moral hazard sehingga produktivitas tenaga kerja meningkat"
       ],
       "answer": 3,
-      "explanation": "1. Teori upah efisiensi menjelaskan mengapa perusahaan membayar $W > W^*$.\n2. Upah lebih tinggi memotivasi pekerja bekerja keras dan menekan moral hazard (shirking) karena biaya kehilangan pekerjaan menjadi mahal, sehingga produktivitas naik."
+      "explanation": "1. Teori upah efisiensi menjelaskan mengapa perusahaan membayar $W > W^*$.\n2. Upah lebih tinggi memotivasi pekerja bekerja keras dan menekan moral hazard (shirking) karena biaya kehilangan pekerjaan menjadi mahal, sehingga produktivitas naik.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-11",
@@ -361,7 +390,8 @@
         "Akan mengurangi pengeluaran agregat sehingga pendapatan mengalami penurunan"
       ],
       "answer": 0,
-      "explanation": "1. Kenaikan belanja pemerintah ($G \\uparrow$) menurunkan tabungan publik $S_{\\text{publik}} = T - G$ dan tabungan nasional $S$.\n2. Di pasar dana pinjaman, $S \\downarrow$ mendorong suku bunga riil naik ($r \\uparrow$)."
+      "explanation": "1. Kenaikan belanja pemerintah ($G \\uparrow$) menurunkan tabungan publik $S_{\\text{publik}} = T - G$ dan tabungan nasional $S$.\n2. Di pasar dana pinjaman, $S \\downarrow$ mendorong suku bunga riil naik ($r \\uparrow$).",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-12",
@@ -376,7 +406,8 @@
         "Pandemi Covid-19 bukan merupakan domain otoritas fiskal maupun Bank Indonesia"
       ],
       "answer": 2,
-      "explanation": "1. Ketidakpastian tinggi akibat pandemi meningkatkan premi risiko ($\\theta \\uparrow$).\n2. Akibatnya investor asing menahan ekspansi sehingga arus Foreign Direct Investment (FDI) ke Indonesia ikut terdampak turun."
+      "explanation": "1. Ketidakpastian tinggi akibat pandemi meningkatkan premi risiko ($\\theta \\uparrow$).\n2. Akibatnya investor asing menahan ekspansi sehingga arus Foreign Direct Investment (FDI) ke Indonesia ikut terdampak turun.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-13",
@@ -391,7 +422,8 @@
         "Perubahan kebijakan fiskal negara mitra di luar negeri yang merupakan 'small open economy' tidak dapat memengaruhi neraca perdagangan Indonesia"
       ],
       "answer": 1,
-      "explanation": "1. Ekspansi fiskal negara besar menurunkan tabungan dunia sehingga suku bunga dunia naik ($r^* \\uparrow$).\n2. Di Indonesia (small open economy), $r^* \\uparrow$ menurunkan investasi domestik $I(r^*) \\downarrow$.\n3. Karena $NX = S - I(r^*)$, penurunan $I$ mendorong $NX$ naik (surplus perdagangan)."
+      "explanation": "1. Ekspansi fiskal negara besar menurunkan tabungan dunia sehingga suku bunga dunia naik ($r^* \\uparrow$).\n2. Di Indonesia (small open economy), $r^* \\uparrow$ menurunkan investasi domestik $I(r^*) \\downarrow$.\n3. Karena $NX = S - I(r^*)$, penurunan $I$ mendorong $NX$ naik (surplus perdagangan).",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-14",
@@ -406,7 +438,8 @@
         "Dapat meningkatkan efisiensi usaha karena tingkat upah relatif murah"
       ],
       "answer": 0,
-      "explanation": "1. Dalam teori pengangguran struktural, upah minimum menahan upah di atas keseimbangan ($W_{\\min} > W^*$).\n2. Penghapusan batas upah minimum membuat upah turun menuju $W^*$, sehingga permintaan tenaga kerja ($L^d$) naik dan kesempatan kerja meluas."
+      "explanation": "1. Dalam teori pengangguran struktural, upah minimum menahan upah di atas keseimbangan ($W_{\\min} > W^*$).\n2. Penghapusan batas upah minimum membuat upah turun menuju $W^*$, sehingga permintaan tenaga kerja ($L^d$) naik dan kesempatan kerja meluas.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-15",
@@ -421,7 +454,8 @@
         "Penurunan Pajak Penghasilan (PPh) Korporasi"
       ],
       "answer": 3,
-      "explanation": "1. Kebijakan fiskal terdiri dari sisi belanja ($G$) dan sisi pajak ($T$).\n2. Penurunan PPh Korporasi adalah kebijakan pemotongan pajak ($T \\downarrow$), bukan peningkatan belanja pemerintah ($G \\uparrow$)."
+      "explanation": "1. Kebijakan fiskal terdiri dari sisi belanja ($G$) dan sisi pajak ($T$).\n2. Penurunan PPh Korporasi adalah kebijakan pemotongan pajak ($T \\downarrow$), bukan peningkatan belanja pemerintah ($G \\uparrow$).",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-16",
@@ -436,7 +470,8 @@
         "Suku bunga di pasar uang tidak berubah"
       ],
       "answer": 1,
-      "explanation": "1. Lonjakan impor ($IM \\uparrow$) memperlebar defisit perdagangan ($NX \\downarrow$).\n2. Kebutuhan valuta asing untuk membayar impor meningkat sehingga nilai tukar rupiah mengalami pelemahan (depresiasi)."
+      "explanation": "1. Lonjakan impor ($IM \\uparrow$) memperlebar defisit perdagangan ($NX \\downarrow$).\n2. Kebutuhan valuta asing untuk membayar impor meningkat sehingga nilai tukar rupiah mengalami pelemahan (depresiasi).",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-17",
@@ -451,7 +486,8 @@
         "Ketiga jawaban di atas benar"
       ],
       "answer": 3,
-      "explanation": "1. Dari definisi kurs riil $\\varepsilon = e \\times \\frac{P}{P^*}$, kita peroleh $e = \\varepsilon \\times \\frac{P^*}{P}$.\n2. Maka kurs nominal ($e$) ditentukan oleh kurs riil ($\\varepsilon$), tingkat harga domestik ($P$), dan tingkat harga luar negeri ($P^*$). Ketiga jawaban benar."
+      "explanation": "1. Dari definisi kurs riil $\\varepsilon = e \\times \\frac{P}{P^*}$, kita peroleh $e = \\varepsilon \\times \\frac{P^*}{P}$.\n2. Maka kurs nominal ($e$) ditentukan oleh kurs riil ($\\varepsilon$), tingkat harga domestik ($P$), dan tingkat harga luar negeri ($P^*$). Ketiga jawaban benar.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-18",
@@ -466,7 +502,8 @@
         "Harga luar negeri dan harga dalam negeri berubah secara proporsional"
       ],
       "answer": 0,
-      "explanation": "1. Depresiasi rupiah membuat nilai 1 unit mata uang asing lebih mahal dalam Rupiah.\n2. Akibatnya harga barang luar negeri (impor) dalam satuan Rupiah menjadi lebih besar/mahal dibandingkan harga barang dalam negeri."
+      "explanation": "1. Depresiasi rupiah membuat nilai 1 unit mata uang asing lebih mahal dalam Rupiah.\n2. Akibatnya harga barang luar negeri (impor) dalam satuan Rupiah menjadi lebih besar/mahal dibandingkan harga barang dalam negeri.",
+      "source": "Google Form UTS"
     },
     {
       "id": "uts-mc-19",
@@ -481,7 +518,8 @@
         "Kurva $NX$ akan bergeser ke sebelah kiri"
       ],
       "answer": 2,
-      "explanation": "1. Penurunan pajak korporasi ($T \\downarrow$) menurunkan tabungan publik ($S \\downarrow$) dan merangsang investasi ($I \\uparrow$).\n2. Akibatnya selisih $(S - I)$ mengecil, sehingga kurva vertikal $S - I$ bergeser ke sebelah KIRI."
+      "explanation": "1. Penurunan pajak korporasi ($T \\downarrow$) menurunkan tabungan publik ($S \\downarrow$) dan merangsang investasi ($I \\uparrow$).\n2. Akibatnya selisih $(S - I)$ mengecil, sehingga kurva vertikal $S - I$ bergeser ke sebelah KIRI.",
+      "source": "Google Form UTS"
     }
   ]
 }

@@ -46,7 +46,8 @@
       ],
       "answer": 3,
       "explanation": "1. Penurunan GWM menaikkan money multiplier sehingga jumlah uang beredar naik ($M \\uparrow$).\n2. Kenaikan $M$ menekan suku bunga domestik ($r < r^*$), memicu capital outflow.\n3. Arus modal keluar mendepresiasi kurs ($e \\downarrow$), sehingga $NX(e)$ meningkat. Semua jawaban benar.",
-      "explanationImage": "./assets/graphs/mf_floating.png"
+      "explanationImage": "./assets/graphs/mf_floating.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-2",
@@ -63,7 +64,8 @@
       "answer": 3,
       "explanation": "1. Kontraksi ekonomi negara mitra menekan ekspor ($NX \\downarrow$) sehingga kurva $AD$ bergeser ke kiri.\n2. Produsen memangkas produksi ($AS$ bergeser ke kiri), sehingga PDB ($Y$) turun.\n3. Pendapatan masyarakat yang terkontraksi tidak mendorong peningkatan tabungan agregat.",
       "explanationImage": "./assets/graphs/adas_shock.png",
-      "detailedExplanation": "Bedah tiap opsi (dampak pandemi ke AD & AS Indonesia):\n• A (Benar terjadi): Penurunan permintaan (AD↓) memaksa produsen memangkas produksi sehingga AS ikut turun.\n• B (Benar terjadi): Resesi Tiongkok & negara mitra menurunkan ekspor RI ($NX \\downarrow$) sehingga AD RI bergeser ke kiri.\n• C (Benar terjadi): Kontraksi AD menurunkan PDB ($Y \\downarrow$) dan menekan inflasi ($P \\downarrow$).\n• D (KECUALI / Tidak tepat): Secara agregat, jatuhnya pendapatan rumah tangga saat resesi pandemi tidak menaikkan tabungan nasional. Agar tabungan naik, pendapatan harus tetap/naik sementara konsumsi dipangkas."
+      "detailedExplanation": "Bedah tiap opsi (dampak pandemi ke AD & AS Indonesia):\n• A (Benar terjadi): Penurunan permintaan (AD↓) memaksa produsen memangkas produksi sehingga AS ikut turun.\n• B (Benar terjadi): Resesi Tiongkok & negara mitra menurunkan ekspor RI ($NX \\downarrow$) sehingga AD RI bergeser ke kiri.\n• C (Benar terjadi): Kontraksi AD menurunkan PDB ($Y \\downarrow$) dan menekan inflasi ($P \\downarrow$).\n• D (KECUALI / Tidak tepat): Secara agregat, jatuhnya pendapatan rumah tangga saat resesi pandemi tidak menaikkan tabungan nasional. Agar tabungan naik, pendapatan harus tetap/naik sementara konsumsi dipangkas.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-3",
@@ -79,7 +81,8 @@
       ],
       "answer": 0,
       "explanation": "1. Kebijakan moneter ekspansif menaikkan $M/P$, menggeser kurva $LM$ ke kanan.\n2. Di keseimbangan baru, suku bunga turun ($r \\downarrow$).\n3. Karena $I = I(r)$ dengan $I'(r) < 0$, penurunan $r$ mendorong investasi meningkat ($I \\uparrow$).",
-      "explanationImage": "./assets/graphs/islm_monetary.png"
+      "explanationImage": "./assets/graphs/islm_monetary.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-4",
@@ -95,7 +98,8 @@
       ],
       "answer": 0,
       "explanation": "1. Ekspansi fiskal ($G \\uparrow$ atau $T \\downarrow$) menggeser kurva $IS$ ke kanan.\n2. Karena kurva $LM$ miring ke atas, titik potong baru berada pada $Y$ lebih tinggi dan $r$ lebih tinggi.",
-      "explanationImage": "./assets/graphs/islm_fiscal.png"
+      "explanationImage": "./assets/graphs/islm_fiscal.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-5",
@@ -110,7 +114,8 @@
         "Tidak dapat ditentukan"
       ],
       "answer": 1,
-      "explanation": "1. Fungsi produksi per pekerja (model pertumbuhan endogen AK): $y = Ak$.\n2. Marginal Product of Capital: $MPK = \\frac{dy}{dk} = A$.\n3. Karena $A$ adalah konstanta positif, nilai $MPK$ selalu KONSTAN ketika $k$ meningkat."
+      "explanation": "1. Fungsi produksi per pekerja (model pertumbuhan endogen AK): $y = Ak$.\n2. Marginal Product of Capital: $MPK = \\frac{dy}{dk} = A$.\n3. Karena $A$ adalah konstanta positif, nilai $MPK$ selalu KONSTAN ketika $k$ meningkat.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-6",
@@ -125,7 +130,8 @@
         "Kemajuan teknologi"
       ],
       "answer": 3,
-      "explanation": "1. Kenaikan tabungan ($s$) hanya memberi efek level (pertumbuhan temporer menuju $k^*$ baru).\n2. Di steady state dengan efisiensi tenaga kerja, laju pertumbuhan output per pekerja adalah $\\frac{\\Delta (Y/L)}{Y/L} = g$.\n3. Jadi hanya kemajuan teknologi ($g$) yang meningkatkan standar hidup secara persisten."
+      "explanation": "1. Kenaikan tabungan ($s$) hanya memberi efek level (pertumbuhan temporer menuju $k^*$ baru).\n2. Di steady state dengan efisiensi tenaga kerja, laju pertumbuhan output per pekerja adalah $\\frac{\\Delta (Y/L)}{Y/L} = g$.\n3. Jadi hanya kemajuan teknologi ($g$) yang meningkatkan standar hidup secara persisten.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-7",
@@ -140,7 +146,8 @@
         "Perekonomian under capacity"
       ],
       "answer": 2,
-      "explanation": "1. Penjualan ritel mencerminkan pengeluaran konsumsi ($C$), komponen terbesar PDB.\n2. Peningkatan penjualan ritel secara berkelanjutan menandakan permintaan agregat menguat dan ekonomi berada dalam fase EKSPANSI."
+      "explanation": "1. Penjualan ritel mencerminkan pengeluaran konsumsi ($C$), komponen terbesar PDB.\n2. Peningkatan penjualan ritel secara berkelanjutan menandakan permintaan agregat menguat dan ekonomi berada dalam fase EKSPANSI.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-8",
@@ -156,7 +163,8 @@
       ],
       "answer": 2,
       "explanation": "1. Penurunan suku bunga acuan adalah kebijakan moneter ekspansif ($r \\downarrow \\implies I \\uparrow$).\n2. Kurva $AD$ bergeser ke kanan sepanjang kurva $SRAS$ yang miring ke atas.\n3. Hasilnya pendapatan nasional ($Y$) dan tingkat harga ($P$) sama-sama meningkat.",
-      "explanationImage": "./assets/graphs/islm_monetary.png"
+      "explanationImage": "./assets/graphs/islm_monetary.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-9",
@@ -171,7 +179,8 @@
         "Nilai tukar Rupiah akan melemah terhadap Dolar"
       ],
       "answer": 0,
-      "explanation": "1. Diketahui $r_{\\text{JIBOR}} > r_{\\text{LIBOR}}$.\n2. Imbal hasil aset keuangan Indonesia lebih menarik dibandingkan luar negeri.\n3. Akibatnya modal asing masuk ke Indonesia (capital inflow meningkat)."
+      "explanation": "1. Diketahui $r_{\\text{JIBOR}} > r_{\\text{LIBOR}}$.\n2. Imbal hasil aset keuangan Indonesia lebih menarik dibandingkan luar negeri.\n3. Akibatnya modal asing masuk ke Indonesia (capital inflow meningkat).",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-10",
@@ -186,7 +195,8 @@
         "$Y = 100 - r$"
       ],
       "answer": 1,
-      "explanation": "1. Keseimbangan pasar barang: $Y = C + I$.\n2. Substitusi: $Y = (40 + 0{,}6Y) + (80 - 4r) = 120 + 0{,}6Y - 4r$.\n3. Pindahkan $0{,}6Y$: $0{,}4Y = 120 - 4r \\implies Y = \\frac{120 - 4r}{0{,}4} = 300 - 10r$."
+      "explanation": "1. Keseimbangan pasar barang: $Y = C + I$.\n2. Substitusi: $Y = (40 + 0{,}6Y) + (80 - 4r) = 120 + 0{,}6Y - 4r$.\n3. Pindahkan $0{,}6Y$: $0{,}4Y = 120 - 4r \\implies Y = \\frac{120 - 4r}{0{,}4} = 300 - 10r$.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-11",
@@ -201,7 +211,8 @@
         "Penurunan jumlah uang beredar akan menggeser kurva permintaan agregat ke kiri karena ketika harga mengalami peningkatan jumlah barang yang diminta menurun"
       ],
       "answer": 0,
-      "explanation": "1. Dari persamaan kuantitas: $Y = \\frac{MV}{P}$.\n2. Ketika $M$ meningkat, pada setiap tingkat harga $P$ yang sama, jumlah output yang diminta ($Y$) menjadi lebih besar.\n3. Secara grafis, kurva $AD$ bergeser ke kanan."
+      "explanation": "1. Dari persamaan kuantitas: $Y = \\frac{MV}{P}$.\n2. Ketika $M$ meningkat, pada setiap tingkat harga $P$ yang sama, jumlah output yang diminta ($Y$) menjadi lebih besar.\n3. Secara grafis, kurva $AD$ bergeser ke kanan.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-12",
@@ -217,7 +228,8 @@
       ],
       "answer": 0,
       "explanation": "1. Open Market Purchase (membeli surat berharga) menambah jumlah uang beredar ($M \\uparrow$).\n2. Dalam jangka pendek, $AD$ bergeser ke kanan sehingga mendorong pertumbuhan output ($Y \\uparrow$) dan perluasan kesempatan kerja.",
-      "explanationImage": "./assets/graphs/islm_monetary.png"
+      "explanationImage": "./assets/graphs/islm_monetary.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-13",
@@ -232,7 +244,8 @@
         "Semua jawaban benar"
       ],
       "answer": 3,
-      "explanation": "1. Dari kurva SRAS: $Y = \\bar{Y} + \\alpha(P - E[P])$, deviasi terjadi bila $P \\neq E[P]$.\n2. Selain itu, guncangan penawaran (supply shock) seperti El Nino dan La Nina juga membuat $Y$ menyimpang dari $\\bar{Y}$. Semua jawaban benar."
+      "explanation": "1. Dari kurva SRAS: $Y = \\bar{Y} + \\alpha(P - E[P])$, deviasi terjadi bila $P \\neq E[P]$.\n2. Selain itu, guncangan penawaran (supply shock) seperti El Nino dan La Nina juga membuat $Y$ menyimpang dari $\\bar{Y}$. Semua jawaban benar.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-14",
@@ -248,7 +261,8 @@
       ],
       "answer": 3,
       "explanation": "1. Penurunan tarif impor menaikkan impor ($NX \\downarrow$), menggeser $IS^*$ ke kiri sehingga kurs tertekan melemah.\n2. Untuk mempertahankan kurs tetap ($\\bar{e}$), bank sentral menyerap rupiah ($M \\downarrow$), menggeser $LM^*$ ke kiri.\n3. Hasil akhir: pendapatan nasional $Y$ menurun.",
-      "explanationImage": "./assets/graphs/mf_fixed.png"
+      "explanationImage": "./assets/graphs/mf_fixed.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-15",
@@ -264,7 +278,8 @@
       ],
       "answer": 0,
       "explanation": "1. Kurva $AS$ menghubungkan tingkat output ($Y$) dengan tingkat harga ($P$).\n2. Wilayahnya mencerminkan resesi ($Y < \\bar{Y}$), kerja penuh ($Y = \\bar{Y}$), dan tekanan inflasi ($Y > \\bar{Y}$) — bukan defisit neraca pembayaran.",
-      "detailedExplanation": "Bedah tiap opsi (kemiringan positif kurva AS):\n• A (KECUALI): Defisit neraca pembayaran adalah konsep sektor eksternal ($NX < 0$), tidak digambarkan oleh kurva AS.\n• B (Tepat): Bagian landai kurva AS menggambarkan resesi/krisis ($Y < \\bar{Y}$, banyak kapasitas menganggur).\n• C (Tepat): Bagian menengah-tegak menggambarkan kondisi kerja penuh ($Y = \\bar{Y}$).\n• D (Tepat): Bagian curam/vertikal menggambarkan tekanan inflasi saat $Y > \\bar{Y}$."
+      "detailedExplanation": "Bedah tiap opsi (kemiringan positif kurva AS):\n• A (KECUALI): Defisit neraca pembayaran adalah konsep sektor eksternal ($NX < 0$), tidak digambarkan oleh kurva AS.\n• B (Tepat): Bagian landai kurva AS menggambarkan resesi/krisis ($Y < \\bar{Y}$, banyak kapasitas menganggur).\n• C (Tepat): Bagian menengah-tegak menggambarkan kondisi kerja penuh ($Y = \\bar{Y}$).\n• D (Tepat): Bagian curam/vertikal menggambarkan tekanan inflasi saat $Y > \\bar{Y}$.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-16",
@@ -280,7 +295,8 @@
       ],
       "answer": 1,
       "explanation": "1. Tiga model utama yang menurunkan $Y = \\bar{Y} + \\alpha(P - E[P])$ adalah: sticky wages, sticky prices, dan imperfect information.\n2. Persaingan tidak sempurna bukan merupakan salah satu dari tiga model penjelas SRAS tersebut.",
-      "detailedExplanation": "Bedah tiap opsi (3 model penjelas SRAS miring ke atas):\n• A (Benar): Model Informasi Tidak Sempurna — produsen keliru mengira kenaikan harga umum sebagai kenaikan harga relatif produknya.\n• B (KECUALI): Persaingan tidak sempurna bukan salah satu dari 3 model klasik Mankiw penjelas kemiringan SRAS.\n• C (Benar): Model Harga Kaku (Sticky Prices) — karena menu costs, sebagian perusahaan lambat menaikkan harga.\n• D (Benar): Model Upah Kaku (Sticky Wages) — kontrak upah membuat $W/P$ turun saat $P$ naik sehingga $L \\uparrow$ dan $Y \\uparrow$."
+      "detailedExplanation": "Bedah tiap opsi (3 model penjelas SRAS miring ke atas):\n• A (Benar): Model Informasi Tidak Sempurna — produsen keliru mengira kenaikan harga umum sebagai kenaikan harga relatif produknya.\n• B (KECUALI): Persaingan tidak sempurna bukan salah satu dari 3 model klasik Mankiw penjelas kemiringan SRAS.\n• C (Benar): Model Harga Kaku (Sticky Prices) — karena menu costs, sebagian perusahaan lambat menaikkan harga.\n• D (Benar): Model Upah Kaku (Sticky Wages) — kontrak upah membuat $W/P$ turun saat $P$ naik sehingga $L \\uparrow$ dan $Y \\uparrow$.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-17",
@@ -296,7 +312,8 @@
       ],
       "answer": 1,
       "explanation": "1. Persamaan Kurva Phillips: $\\pi = E[\\pi] - \\beta(u - u^n) + v$.\n2. Untuk menurunkan pengangguran ($u \\downarrow$), pemerintah menggeser $AD$ ke KANAN.\n3. Trade-off jangka pendeknya adalah PENINGKATAN inflasi ($\\pi \\uparrow$).",
-      "explanationImage": "./assets/graphs/phillips_curve.png"
+      "explanationImage": "./assets/graphs/phillips_curve.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-18",
@@ -312,7 +329,8 @@
       ],
       "answer": 3,
       "explanation": "1. Ekspansi fiskal menggeser $IS^*$ ke kanan, menciptakan tekanan penguatan kurs.\n2. Pialang menjual dolar kepada BI untuk memperoleh rupiah, sehingga jumlah uang beredar naik ($M \\uparrow$) dan $LM^*$ bergeser ke kanan.\n3. Hasilnya pendapatan nasional ($Y$) meningkat.",
-      "explanationImage": "./assets/graphs/mf_fixed.png"
+      "explanationImage": "./assets/graphs/mf_fixed.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-mc-19",
@@ -328,7 +346,8 @@
       ],
       "answer": 0,
       "explanation": "1. Adverse supply shock menggeser $SRAS$ ke atas ($Y < \\bar{Y}$, $P$ naik).\n2. Jika $AD$ dipertahankan tetap, tingginya pengangguran secara perlahan menekan upah nominal ($W \\downarrow$) dan biaya produksi.\n3. $SRAS$ bergeser kembali ke bawah menuju full employment ($\\bar{Y}$) dengan tingkat harga yang lebih rendah.",
-      "explanationImage": "./assets/graphs/adas_shock.png"
+      "explanationImage": "./assets/graphs/adas_shock.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-1",
@@ -338,7 +357,8 @@
       "hint": "Model IS-LM menurunkan kurva $AD$ atau kurva $AS$?",
       "answer": false,
       "explanation": "1. Kurva $IS$ (pasar barang) dan $LM$ (pasar uang) bersama-sama membentuk kurva Permintaan Agregat ($AD$).\n2. Pergeseran $IS$ atau $LM$ menggeser kurva $AD$, BUKAN kurva Penawaran Agregat ($AS$).",
-      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di bagian akhir: disebut berdampak pada pergeseran kurva 'agregat supply' (AS).\n• Seharusnya: Pergeseran kurva $IS$ (pasar barang) maupun $LM$ (pasar uang) berdampak pada pergeseran kurva PERMINTAAN AGREGAT ($AD$), bukan $AS$."
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di bagian akhir: disebut berdampak pada pergeseran kurva 'agregat supply' (AS).\n• Seharusnya: Pergeseran kurva $IS$ (pasar barang) maupun $LM$ (pasar uang) berdampak pada pergeseran kurva PERMINTAAN AGREGAT ($AD$), bukan $AS$.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-2",
@@ -349,7 +369,8 @@
       "answer": true,
       "explanation": "1. Dalam fungsi investasi $I = \\bar{I} - br$, responsivitas terhadap suku bunga ditunjukkan oleh parameter $b$.\n2. Saat ekspansi fiskal menaikkan $r$, jika $b$ besar maka penurunan investasi ($\\Delta I = -b\\Delta r$) juga besar (crowding out besar).\n3. Akibatnya kenaikan PDB ($\\Delta Y$) menjadi lebih kecil (fiskal kurang efektif).",
       "explanationImage": "./assets/graphs/islm_fiscal.png",
-      "detailedExplanation": "Kenapa Benar & Bandingkan Kasusnya:\n• Jika investasi sangat responsif terhadap $r$ ($I = \\bar{I} - br$ dengan $b$ besar), kurva $IS$ menjadi lebih landai.\n• Saat ekspansi fiskal menaikkan $r$, investasi turun tajam (crowding out besar) sehingga $\\Delta Y$ kecil.\n• Sebaliknya, jika investasi TIDAK sensitif terhadap $r$ ($b = 0$, $IS$ vertikal), tidak ada crowding out dan fiskal sangat efektif."
+      "detailedExplanation": "Kenapa Benar & Bandingkan Kasusnya:\n• Jika investasi sangat responsif terhadap $r$ ($I = \\bar{I} - br$ dengan $b$ besar), kurva $IS$ menjadi lebih landai.\n• Saat ekspansi fiskal menaikkan $r$, investasi turun tajam (crowding out besar) sehingga $\\Delta Y$ kecil.\n• Sebaliknya, jika investasi TIDAK sensitif terhadap $r$ ($b = 0$, $IS$ vertikal), tidak ada crowding out dan fiskal sangat efektif.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-3",
@@ -359,7 +380,8 @@
       "hint": "Apakah peningkatan $G$ dan penurunan $T$ termasuk kebijakan moneter?",
       "answer": false,
       "explanation": "1. Peningkatan belanja pemerintah ($G \\uparrow$) dan penurunan pajak ($T \\downarrow$) adalah instrumen kebijakan FISKAL ekspansif.\n2. Kebijakan moneter dilakukan oleh bank sentral melalui jumlah uang beredar ($M$) dan suku bunga acuan. Jadi pernyataan salah.",
-      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di frasa 'kebijakan fiskal maupun moneter ... melalui peningkatan $G$ dan penurunan pajak'.\n• Seharusnya: Peningkatan $G$ dan penurunan pajak ($T$) murni merupakan instrumen kebijakan FISKAL. Kebijakan moneter dilakukan Bank Sentral lewat penurunan suku bunga acuan, penurunan GWM, atau pembelian SBN."
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di frasa 'kebijakan fiskal maupun moneter ... melalui peningkatan $G$ dan penurunan pajak'.\n• Seharusnya: Peningkatan $G$ dan penurunan pajak ($T$) murni merupakan instrumen kebijakan FISKAL. Kebijakan moneter dilakukan Bank Sentral lewat penurunan suku bunga acuan, penurunan GWM, atau pembelian SBN.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-4",
@@ -369,7 +391,8 @@
       "hint": "Transfer payment naik $\\implies Y_d = Y - T + TR \\uparrow \\implies C \\uparrow \\implies IS$ geser kanan.",
       "answer": true,
       "explanation": "1. Kenaikan transfer payment ($TR \\uparrow$) meningkatkan pendapatan disposabel $Y_d = Y - T + TR$ sehingga konsumsi $C$ naik.\n2. Kurva $IS$ bergeser ke kanan sepanjang kurva $LM$.\n3. Akibatnya output $Y$ dan suku bunga domestik $r$ sama-sama meningkat.",
-      "explanationImage": "./assets/graphs/islm_fiscal.png"
+      "explanationImage": "./assets/graphs/islm_fiscal.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-5",
@@ -378,7 +401,8 @@
       "prompt": "Pada model wage rigidity (sticky wage), peningkatan tingkat harga akan menurunkan upah riil, perusahaan mempekerjakan tenaga kerja lebih banyak sehingga output meningkat.",
       "hint": "Upah riil $= \\frac{W}{P}$. Jika $W$ kaku dan $P \\uparrow$, maka $\\frac{W}{P} \\downarrow$.",
       "answer": true,
-      "explanation": "1. Upah riil adalah $\\frac{W}{P}$.\n2. Ketika upah nominal $W$ kaku dan harga naik ($P \\uparrow$), upah riil $\\frac{W}{P}$ turun.\n3. Tenaga kerja menjadi lebih murah secara riil sehingga perusahaan merekrut lebih banyak pekerja ($L \\uparrow$) dan output meningkat ($Y \\uparrow$)."
+      "explanation": "1. Upah riil adalah $\\frac{W}{P}$.\n2. Ketika upah nominal $W$ kaku dan harga naik ($P \\uparrow$), upah riil $\\frac{W}{P}$ turun.\n3. Tenaga kerja menjadi lebih murah secara riil sehingga perusahaan merekrut lebih banyak pekerja ($L \\uparrow$) dan output meningkat ($Y \\uparrow$).",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-6",
@@ -389,7 +413,8 @@
       "answer": false,
       "explanation": "1. Penurunan pajak ($T \\downarrow$) menaikkan $Y_d$ dan $C$, menggeser kurva $IS$ ke kanan.\n2. Dengan $M$ konstan ($LM$ tetap), titik potong baru menghasilkan $Y$ MENINGKAT dan $r$ MENINGKAT (bukan menurun).",
       "explanationImage": "./assets/graphs/islm_fiscal.png",
-      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di kesimpulan: disebut suku bunga dan pendapatan nasional 'menurun'.\n• Seharusnya: Penurunan pajak ($T \\downarrow$) menggeser kurva $IS$ ke kanan. Dengan $M$ konstan ($LM$ tetap), suku bunga ($r$) dan pendapatan nasional ($Y$) justru MENINGKAT."
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di kesimpulan: disebut suku bunga dan pendapatan nasional 'menurun'.\n• Seharusnya: Penurunan pajak ($T \\downarrow$) menggeser kurva $IS$ ke kanan. Dengan $M$ konstan ($LM$ tetap), suku bunga ($r$) dan pendapatan nasional ($Y$) justru MENINGKAT.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-7",
@@ -399,7 +424,8 @@
       "hint": "Kenaikan pajak menggeser $IS$ ke kiri ($Y \\downarrow$). Agar $Y$ kembali tetap, $LM$ harus digeser ke kanan ($M \\uparrow$).",
       "answer": true,
       "explanation": "1. Kenaikan pajak ($T \\uparrow$) menggeser kurva $IS$ ke kiri sehingga $Y$ cenderung turun.\n2. Untuk menjaga $Y$ tetap konstan, Bank Sentral harus menggeser $LM$ ke kanan melalui kebijakan moneter ekspansif ($M \\uparrow$, $r \\downarrow$).",
-      "explanationImage": "./assets/graphs/islm_monetary.png"
+      "explanationImage": "./assets/graphs/islm_monetary.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-8",
@@ -409,7 +435,8 @@
       "hint": "Fiskal ekspansif: $G \\uparrow$ atau $T \\downarrow$.",
       "answer": false,
       "explanation": "1. Meningkatkan pajak ($T \\uparrow$) menurunkan pendapatan disposabel dan konsumsi ($IS$ geser kiri), yang bersifat KONTRAKTIF.\n2. Kebijakan fiskal ekspansif untuk keluar dari resesi dilakukan dengan MENURUNKAN pajak ($T \\downarrow$) atau menaikkan $G$.",
-      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di instrumen: 'meningkatkan pajak' bukan kebijakan ekspansif.\n• Seharusnya: Untuk keluar dari resesi, kebijakan fiskal ekspansif dilakukan dengan MENURUNKAN pajak ($T \\downarrow$) atau MENAIKKAN belanja pemerintah ($G \\uparrow$)."
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di instrumen: 'meningkatkan pajak' bukan kebijakan ekspansif.\n• Seharusnya: Untuk keluar dari resesi, kebijakan fiskal ekspansif dilakukan dengan MENURUNKAN pajak ($T \\downarrow$) atau MENAIKKAN belanja pemerintah ($G \\uparrow$).",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-9",
@@ -419,7 +446,8 @@
       "hint": "Keduanya adalah instrumen kebijakan moneter ekspansif ($M \\uparrow$).",
       "answer": true,
       "explanation": "1. Pembelian SBN oleh bank sentral menambah uang primer ($B \\uparrow$), sedangkan penurunan GWM menaikkan money multiplier ($m \\uparrow$).\n2. Keduanya menaikkan jumlah uang beredar ($M = mB \\uparrow$) dan menggeser kurva $LM$ ke kanan.",
-      "explanationImage": "./assets/graphs/islm_monetary.png"
+      "explanationImage": "./assets/graphs/islm_monetary.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-10",
@@ -429,7 +457,8 @@
       "hint": "Dalam model Mundell-Fleming, ekspansi fiskal menggeser $IS^*$ ke kanan $\\implies e \\uparrow$ (apresiasi).",
       "answer": false,
       "explanation": "1. Kebijakan fiskal ekspansif menggeser kurva $IS^*$ ke kanan.\n2. Tekanan kenaikan suku bunga memicu capital inflow, sehingga nilai tukar justru mengalami APRESIASI ($e \\uparrow$), bukan depresiasi.",
-      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di arah kurs: disebut menyebabkan 'depresiasi'.\n• Seharusnya: Ekspansi fiskal menggeser $IS^*$ ke kanan, menekan suku bunga naik dan memicu capital inflow sehingga nilai tukar justru mengalami APRESIASI ($e \\uparrow$). Depresiasi terjadi akibat kebijakan MONETER ekspansif."
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di arah kurs: disebut menyebabkan 'depresiasi'.\n• Seharusnya: Ekspansi fiskal menggeser $IS^*$ ke kanan, menekan suku bunga naik dan memicu capital inflow sehingga nilai tukar justru mengalami APRESIASI ($e \\uparrow$). Depresiasi terjadi akibat kebijakan MONETER ekspansif.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-11",
@@ -439,7 +468,8 @@
       "hint": "Pada kurs mengambang, $M \\uparrow \\implies LM^*$ geser kanan $\\implies e \\downarrow \\implies NX \\uparrow \\implies Y \\uparrow$.",
       "answer": true,
       "explanation": "1. Pada kurs mengambang, ekspansi moneter ($M \\uparrow$) menggeser kurva vertikal $LM^*$ ke kanan.\n2. Kurs terdepresiasi ($e \\downarrow$), ekspor netto naik ($NX \\uparrow$), dan output ($Y$) meningkat secara efektif.",
-      "explanationImage": "./assets/graphs/mf_floating.png"
+      "explanationImage": "./assets/graphs/mf_floating.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-12",
@@ -448,7 +478,8 @@
       "prompt": "Peningkatan nilai $MPC$ suatu negara akan mengakibatkan peningkatan nilai multiplier.",
       "hint": "Ingat rumus multiplier belanja pemerintah: $k_G = \\frac{1}{1 - MPC}$.",
       "answer": true,
-      "explanation": "1. Multiplier belanja pemerintah dirumuskan sebagai $k_G = \\frac{1}{1 - MPC}$.\n2. Jika $MPC$ meningkat, penyebut $(1 - MPC)$ mengecil sehingga nilai multiplier $k_G$ menjadi lebih besar."
+      "explanation": "1. Multiplier belanja pemerintah dirumuskan sebagai $k_G = \\frac{1}{1 - MPC}$.\n2. Jika $MPC$ meningkat, penyebut $(1 - MPC)$ mengecil sehingga nilai multiplier $k_G$ menjadi lebih besar.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-13",
@@ -458,7 +489,8 @@
       "hint": "Harga kaku (sticky) hanya berlaku di jangka pendek; di jangka panjang harga fleksibel penuh.",
       "answer": false,
       "explanation": "1. Dalam jangka panjang, upah dan harga bersifat FLEKSIBEL sepenuhnya.\n2. Fleksibilitas harga inilah yang membuat kurva $LRAS$ berbentuk vertikal pada output tingkat alamiah ($\\bar{Y}$).",
-      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di kata 'tidak fleksibel'.\n• Seharusnya: Pada keseimbangan JANGKA PANJANG, harga bersifat FLEKSIBEL penuh (harga kaku/tidak fleksibel hanya terjadi pada jangka pendek)."
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di kata 'tidak fleksibel'.\n• Seharusnya: Pada keseimbangan JANGKA PANJANG, harga bersifat FLEKSIBEL penuh (harga kaku/tidak fleksibel hanya terjadi pada jangka pendek).",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-14",
@@ -469,7 +501,8 @@
       "answer": true,
       "explanation": "1. Pada kurs mengambang, kurva $LM^*$ vertikal di $Y$ tertentu karena $M/P = L(r^*, Y)$.\n2. Ekspansi fiskal menggeser $IS^*$ ke kanan $\\implies$ kurs terapresiasi ($e \\uparrow$) $\\implies$ $NX$ turun persis sebesar dorongan fiskal.\n3. Akibatnya $\\Delta Y = 0$ (crowding out penuh lewat kurs).",
       "explanationImage": "./assets/graphs/mf_floating.png",
-      "detailedExplanation": "Kenapa Benar & Bandingkan dengan Kurs Tetap:\n• Pada kurs MENGAMBANG: $IS^*$ geser kanan $\\implies$ kurs apresiasi ($e \\uparrow$) $\\implies NX \\downarrow$ persis sebesar kenaikan $G$, sehingga $\\Delta Y = 0$ (fiskal tidak efektif).\n• Pada kurs TETAP: Bank sentral wajib menambah $M$ untuk menahan apresiasi ($LM^*$ geser kanan), sehingga fiskal justru SANGAT efektif menaikkan $Y$."
+      "detailedExplanation": "Kenapa Benar & Bandingkan dengan Kurs Tetap:\n• Pada kurs MENGAMBANG: $IS^*$ geser kanan $\\implies$ kurs apresiasi ($e \\uparrow$) $\\implies NX \\downarrow$ persis sebesar kenaikan $G$, sehingga $\\Delta Y = 0$ (fiskal tidak efektif).\n• Pada kurs TETAP: Bank sentral wajib menambah $M$ untuk menahan apresiasi ($LM^*$ geser kanan), sehingga fiskal justru SANGAT efektif menaikkan $Y$.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-15",
@@ -479,7 +512,8 @@
       "hint": "Tahap awal sebelum intervensi BI: $IS^*$ geser kanan $\\implies r > r^* \\implies$ capital inflow $\\implies$ tekanan apresiasi.",
       "answer": true,
       "explanation": "1. Ekspansi fiskal menggeser $IS^*$ ke kanan dan mendorong tekanan kenaikan suku bunga domestik ($r > r^*$).\n2. Pada tahap awal, terjadi capital inflow yang menekan kurs menguat (sebelum bank sentral mengintervensi dengan menambah $M$).",
-      "explanationImage": "./assets/graphs/mf_fixed.png"
+      "explanationImage": "./assets/graphs/mf_fixed.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-16",
@@ -488,7 +522,8 @@
       "prompt": "Era revolusi digital 4.0 secara umum meningkatkan permintaan terhadap barang dan jasa yang kemudian menyebabkan kondisi ekonomi booming dalam jangka pendek, sementara dalam jangka panjang adanya penyesuaian/kontraksi menyebabkan kondisi ekonomi kembali pada kondisi full employment pada tingkat harga yang relatif tinggi.",
       "hint": "Pergeseran $AD$ ke kanan $\\implies$ boom jangka pendek ($Y > \\bar{Y}$) $\\implies$ jangka panjang $SRAS$ naik ke $\\bar{Y}$ dengan $P$ lebih tinggi.",
       "answer": true,
-      "explanation": "1. Kenaikan permintaan menggeser $AD$ ke kanan, menciptakan boom jangka pendek ($Y > \\bar{Y}$).\n2. Dalam jangka panjang, upah dan harga menyesuaikan naik ($SRAS$ bergeser ke atas) sehingga ekonomi kembali ke full employment ($\\bar{Y}$) pada tingkat harga $P$ yang lebih tinggi."
+      "explanation": "1. Kenaikan permintaan menggeser $AD$ ke kanan, menciptakan boom jangka pendek ($Y > \\bar{Y}$).\n2. Dalam jangka panjang, upah dan harga menyesuaikan naik ($SRAS$ bergeser ke atas) sehingga ekonomi kembali ke full employment ($\\bar{Y}$) pada tingkat harga $P$ yang lebih tinggi.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-17",
@@ -498,7 +533,8 @@
       "hint": "Adverse supply shock menggeser $SRAS$ ke atas/kiri.",
       "answer": true,
       "explanation": "1. Pembatasan aktivitas (PPKM) menghambat produksi sehingga terjadi adverse supply shock ($SRAS$ bergeser ke kiri atas).\n2. Akibatnya output turun ($Y \\downarrow$, pengangguran naik) bersamaan dengan tekanan kenaikan harga ($P \\uparrow$), yang disebut stagflasi.",
-      "explanationImage": "./assets/graphs/adas_shock.png"
+      "explanationImage": "./assets/graphs/adas_shock.png",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-18",
@@ -508,7 +544,8 @@
       "hint": "Jika $M$ tetap dan penyebut $P$ turun ($P \\downarrow$), bagaimana nilai pecahan $\\frac{M}{P}$?",
       "answer": false,
       "explanation": "1. Keseimbangan uang riil dirumuskan sebagai $\\frac{M}{P}$.\n2. Jika $M$ tetap dan tingkat harga $P$ lebih RENDAH, maka $\\frac{M}{P}$ justru lebih TINGGI (bukan lebih rendah), sehingga $LM$ geser kanan dan output $Y$ naik.",
-      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di frasa 'keseimbangan uang riilnya juga lebih rendah'.\n• Seharusnya: Karena keseimbangan uang riil adalah $\\frac{M}{P}$, ketika $M$ tetap dan $P$ lebih RENDAH, maka nilai $\\frac{M}{P}$ menjadi lebih TINGGI (bukan lebih rendah), sehingga volume transaksi dan $Y$ lebih tinggi."
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di frasa 'keseimbangan uang riilnya juga lebih rendah'.\n• Seharusnya: Karena keseimbangan uang riil adalah $\\frac{M}{P}$, ketika $M$ tetap dan $P$ lebih RENDAH, maka nilai $\\frac{M}{P}$ menjadi lebih TINGGI (bukan lebih rendah), sehingga volume transaksi dan $Y$ lebih tinggi.",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-19",
@@ -517,7 +554,8 @@
       "prompt": "Pada small open economy, ketidakpastian dapat menyebabkan kenaikan premi risiko yang menyebabkan tingkat suku bunga domestik naik dan mata uang negara itu terdepresiasi.",
       "hint": "Ingat suku bunga dengan premi risiko: $r = r^* + \\theta$.",
       "answer": true,
-      "explanation": "1. Dengan premi risiko $\\theta$, suku bunga domestik menjadi $r = r^* + \\theta$.\n2. Kenaikan $\\theta$ menaikkan $r$, menurunkan investasi $I(r)$ ($IS^*$ geser kiri) dan permintaan uang $L(r, Y)$ ($LM^*$ geser kanan).\n3. Akibatnya kurs mata uang negara tersebut mengalami depresiasi ($e \\downarrow$)."
+      "explanation": "1. Dengan premi risiko $\\theta$, suku bunga domestik menjadi $r = r^* + \\theta$.\n2. Kenaikan $\\theta$ menaikkan $r$, menurunkan investasi $I(r)$ ($IS^*$ geser kiri) dan permintaan uang $L(r, Y)$ ($LM^*$ geser kanan).\n3. Akibatnya kurs mata uang negara tersebut mengalami depresiasi ($e \\downarrow$).",
+      "source": "Google Form UAS"
     },
     {
       "id": "uas-tf-20",
@@ -528,7 +566,8 @@
       "answer": false,
       "explanation": "1. Kenaikan tarif listrik menaikkan biaya produksi (adverse supply shock).\n2. Kurva $SRAS$ bergeser ke KIRI ATAS (bukan kanan bawah), yang menurunkan output dan menaikkan pengangguran serta inflasi.",
       "explanationImage": "./assets/graphs/adas_shock.png",
-      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di arah pergeseran: disebut menggeser kurva $AS$ 'ke kanan bawah'.\n• Seharusnya: Kenaikan tarif dasar listrik menaikkan biaya produksi (adverse supply shock), sehingga menggeser kurva $SRAS$ ke KIRI ATAS (bukan kanan bawah)."
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya di arah pergeseran: disebut menggeser kurva $AS$ 'ke kanan bawah'.\n• Seharusnya: Kenaikan tarif dasar listrik menaikkan biaya produksi (adverse supply shock), sehingga menggeser kurva $SRAS$ ke KIRI ATAS (bukan kanan bawah).",
+      "source": "Google Form UAS"
     },
     {
       "id": "mp-b9-1",
@@ -544,7 +583,8 @@
       ],
       "answer": 2,
       "explanation": "1. Saat resesi ($Y < \\bar{Y}$), pengangguran meningkat, jam kerja rata-rata dan lembur berkurang.\n2. Pekerjaan part-time justru cenderung MENINGKAT karena banyak pekerja penuh waktu dipotong jam kerjanya.",
-      "detailedExplanation": "Bedah tiap opsi (ciri periode resesi):\n• A (Benar terjadi): Output turun ($Y \\downarrow$) menyebabkan PHK dan pengangguran naik.\n• B (Benar terjadi): Perusahaan memotong jam kerja rata-rata untuk menghemat biaya.\n• C (KECUALI): Pekerjaan part-time justru BERTAMBAH (bukan lebih sedikit) karena banyak pekerja penuh waktu dipotong jam kerjanya.\n• D (Benar terjadi): Lembur dipangkas karena permintaan barang lesu."
+      "detailedExplanation": "Bedah tiap opsi (ciri periode resesi):\n• A (Benar terjadi): Output turun ($Y \\downarrow$) menyebabkan PHK dan pengangguran naik.\n• B (Benar terjadi): Perusahaan memotong jam kerja rata-rata untuk menghemat biaya.\n• C (KECUALI): Pekerjaan part-time justru BERTAMBAH (bukan lebih sedikit) karena banyak pekerja penuh waktu dipotong jam kerjanya.\n• D (Benar terjadi): Lembur dipangkas karena permintaan barang lesu.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b9-2",
@@ -560,7 +600,8 @@
       ],
       "answer": 3,
       "explanation": "1. Dikotomi klasik adalah pemisahan variabel riil ($Y, L, r$) dari variabel nominal ($M, P$).\n2. Pernyataan 'jumlah uang beredar tidak dipengaruhi suku bunga' bukan definisi dikotomi klasik (melainkan asumsi eksogenitas $M$ oleh bank sentral).",
-      "detailedExplanation": "Bedah tiap opsi (Dikotomi Klasik):\n• A (Benar): Inti dikotomi klasik adalah pemisahan variabel riil ($Y, L, r$) dari variabel nominal ($M, P$).\n• B (Benar): Perubahan $M$ tidak mengubah output riil $Y$ (netralitas uang).\n• C (Benar): Tingkat harga $P$ tidak memengaruhi kesempatan kerja $L$ di jangka panjang.\n• D (SALAH): Pernyataan ini bukan definisi dikotomi klasik, melainkan asumsi bahwa $M$ bersifat eksogen ditentukan bank sentral."
+      "detailedExplanation": "Bedah tiap opsi (Dikotomi Klasik):\n• A (Benar): Inti dikotomi klasik adalah pemisahan variabel riil ($Y, L, r$) dari variabel nominal ($M, P$).\n• B (Benar): Perubahan $M$ tidak mengubah output riil $Y$ (netralitas uang).\n• C (Benar): Tingkat harga $P$ tidak memengaruhi kesempatan kerja $L$ di jangka panjang.\n• D (SALAH): Pernyataan ini bukan definisi dikotomi klasik, melainkan asumsi bahwa $M$ bersifat eksogen ditentukan bank sentral.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b9-3",
@@ -576,7 +617,8 @@
       ],
       "answer": 2,
       "explanation": "1. Di jangka panjang harga fleksibel sehingga perubahan $M$ hanya memengaruhi $P$ (netralitas uang).\n2. Di jangka pendek harga kaku (sticky), sehingga dikotomi klasik tidak berlaku dan variabel nominal ($M$) dapat memengaruhi output riil ($Y$).",
-      "detailedExplanation": "Bedah tiap opsi:\n• A (Salah): Di jangka panjang harga fleksibel, sehingga pengurangan $M$ hanya menurunkan $P$ tanpa mengubah output/kesempatan kerja.\n• B (Salah): Saat harga kaku (jangka pendek), dikotomi klasik TIDAK berlaku.\n• C (BENAR): Di jangka pendek harga kaku, sehingga variabel nominal ($M$) memengaruhi variabel riil ($Y, L$).\n• D (Salah): Karena A salah."
+      "detailedExplanation": "Bedah tiap opsi:\n• A (Salah): Di jangka panjang harga fleksibel, sehingga pengurangan $M$ hanya menurunkan $P$ tanpa mengubah output/kesempatan kerja.\n• B (Salah): Saat harga kaku (jangka pendek), dikotomi klasik TIDAK berlaku.\n• C (BENAR): Di jangka pendek harga kaku, sehingga variabel nominal ($M$) memengaruhi variabel riil ($Y, L$).\n• D (Salah): Karena A salah.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b9-4",
@@ -591,7 +633,8 @@
         "Money supply menentukan nilai nominal output"
       ],
       "answer": 3,
-      "explanation": "1. Persamaan kuantitas: $M \\bar{V} = PY$.\n2. Karena $V$ konstan, perubahan jumlah uang beredar ($M$) secara langsung menentukan nilai output nominal ($PY$)."
+      "explanation": "1. Persamaan kuantitas: $M \\bar{V} = PY$.\n2. Karena $V$ konstan, perubahan jumlah uang beredar ($M$) secara langsung menentukan nilai output nominal ($PY$).",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b9-5",
@@ -606,7 +649,8 @@
         "Jika money supply konstan maka keseimbangan uang riil yang tinggi menunjukkan tingkat harga yang lebih tinggi"
       ],
       "answer": 2,
-      "explanation": "1. Keseimbangan uang riil adalah $\\frac{M}{P}$.\n2. Saat tingkat harga naik ($P \\uparrow$) dengan $M$ tetap, $\\frac{M}{P}$ turun sehingga daya beli/volume transaksi dan output yang diminta ($Y$) turun."
+      "explanation": "1. Keseimbangan uang riil adalah $\\frac{M}{P}$.\n2. Saat tingkat harga naik ($P \\uparrow$) dengan $M$ tetap, $\\frac{M}{P}$ turun sehingga daya beli/volume transaksi dan output yang diminta ($Y$) turun.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b9-6",
@@ -621,7 +665,8 @@
         "Kurva permintaan agregat bergeser ke kanan atas"
       ],
       "answer": 3,
-      "explanation": "1. Peningkatan jumlah uang beredar ($M \\uparrow$) menaikkan keseimbangan uang riil $\\frac{M}{P}$ pada setiap tingkat harga $P$.\n2. Akibatnya kurva permintaan agregat ($AD$) bergeser ke kanan atas."
+      "explanation": "1. Peningkatan jumlah uang beredar ($M \\uparrow$) menaikkan keseimbangan uang riil $\\frac{M}{P}$ pada setiap tingkat harga $P$.\n2. Akibatnya kurva permintaan agregat ($AD$) bergeser ke kanan atas.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b9-7",
@@ -637,7 +682,8 @@
       ],
       "answer": 0,
       "explanation": "1. Kurva $LRAS$ berbentuk vertikal pada tingkat output alamiah $\\bar{Y} = F(\\bar{K}, \\bar{L})$.\n2. Output jangka panjang hanya ditentukan oleh faktor produksi ($K, L$) dan teknologi, bukan oleh tingkat harga $P$.",
-      "detailedExplanation": "Bedah tiap opsi (Kurva LRAS):\n• A (BENAR): Output jangka panjang $\\bar{Y} = F(\\bar{K}, \\bar{L})$ hanya ditentukan modal, tenaga kerja, dan teknologi.\n• B (Salah): Output jangka panjang TIDAK bergantung pada tingkat harga $P$.\n• C (Salah): Tingkat harga ditentukan oleh perpotongan $AD$ dan $LRAS$.\n• D (Salah): Kurva $LRAS$ berbentuk vertikal (INELASTIS sempurna, bukan elastis sempurna)."
+      "detailedExplanation": "Bedah tiap opsi (Kurva LRAS):\n• A (BENAR): Output jangka panjang $\\bar{Y} = F(\\bar{K}, \\bar{L})$ hanya ditentukan modal, tenaga kerja, dan teknologi.\n• B (Salah): Output jangka panjang TIDAK bergantung pada tingkat harga $P$.\n• C (Salah): Tingkat harga ditentukan oleh perpotongan $AD$ dan $LRAS$.\n• D (Salah): Kurva $LRAS$ berbentuk vertikal (INELASTIS sempurna, bukan elastis sempurna).",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b9-8",
@@ -653,7 +699,8 @@
       ],
       "answer": 2,
       "explanation": "1. Kebijakan stabilisasi (fiskal/moneter) dirancang untuk meredam fluktuasi siklus bisnis JANGKA PENDEK.\n2. Pertumbuhan jangka panjang ditentukan oleh akumulasi modal dan teknologi, bukan kebijakan stabilisasi.",
-      "detailedExplanation": "Bedah tiap opsi (Guncangan & Kebijakan Stabilisasi):\n• A (Benar): Guncangan (shock) adalah perubahan eksogen yang menggeser $AD$ atau $AS$.\n• B (Benar): Terbagi menjadi demand shock dan supply shock.\n• C (TIDAK TEPAT): Kebijakan stabilisasi ditujukan untuk meredam fluktuasi JANGKA PENDEK (siklus bisnis), bukan jangka panjang.\n• D (Benar): Tujuannya menjaga $Y$ dekat dengan $\\bar{Y}$ dan $u$ dekat dengan $u^n$."
+      "detailedExplanation": "Bedah tiap opsi (Guncangan & Kebijakan Stabilisasi):\n• A (Benar): Guncangan (shock) adalah perubahan eksogen yang menggeser $AD$ atau $AS$.\n• B (Benar): Terbagi menjadi demand shock dan supply shock.\n• C (TIDAK TEPAT): Kebijakan stabilisasi ditujukan untuk meredam fluktuasi JANGKA PENDEK (siklus bisnis), bukan jangka panjang.\n• D (Benar): Tujuannya menjaga $Y$ dekat dengan $\\bar{Y}$ dan $u$ dekat dengan $u^n$.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b9-9",
@@ -668,7 +715,8 @@
         "Adanya serikat buruh"
       ],
       "answer": 2,
-      "explanation": "1. Penggunaan kartu ATM menurunkan permintaan uang tunai sehingga perputaran uang ($V$) naik.\n2. Dari $MV = PY$, kenaikan $V$ menggeser kurva $AD$ ke kanan (demand shock). Opsi lain adalah supply shock."
+      "explanation": "1. Penggunaan kartu ATM menurunkan permintaan uang tunai sehingga perputaran uang ($V$) naik.\n2. Dari $MV = PY$, kenaikan $V$ menggeser kurva $AD$ ke kanan (demand shock). Opsi lain adalah supply shock.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b9-10",
@@ -684,7 +732,8 @@
       ],
       "answer": 3,
       "explanation": "1. Adverse supply shock menggeser $SRAS$ ke atas ($Y \\downarrow, P \\uparrow$).\n2. Jika BI mengakomodasi dengan menaikkan $M$ ($AD$ geser kanan), output kembali ke $\\bar{Y}$ (tidak berubah dari awal), tetapi tingkat harga ($P$) meningkat lebih tinggi.",
-      "explanationImage": "./assets/graphs/adas_shock.png"
+      "explanationImage": "./assets/graphs/adas_shock.png",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b10-1",
@@ -699,7 +748,8 @@
         "$Y - C - T$"
       ],
       "answer": 1,
-      "explanation": "1. Dalam perekonomian tertutup: $Y = C + I + G$.\n2. Tabungan nasional $S = (Y - T - C) + (T - G) = Y - C - G$."
+      "explanation": "1. Dalam perekonomian tertutup: $Y = C + I + G$.\n2. Tabungan nasional $S = (Y - T - C) + (T - G) = Y - C - G$.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b10-2",
@@ -714,7 +764,8 @@
         "Tidak ada yang benar"
       ],
       "answer": 1,
-      "explanation": "1. Insentif investasi (misal tax credit investasi) menggeser kurva permintaan investasi $I(r)$ ke kanan.\n2. Di pasar dana pinjaman, pergeseran $I(r)$ ke kanan menaikkan suku bunga ($r \\uparrow$) sekaligus menaikkan investasi ($I \\uparrow$)."
+      "explanation": "1. Insentif investasi (misal tax credit investasi) menggeser kurva permintaan investasi $I(r)$ ke kanan.\n2. Di pasar dana pinjaman, pergeseran $I(r)$ ke kanan menaikkan suku bunga ($r \\uparrow$) sekaligus menaikkan investasi ($I \\uparrow$).",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b10-3",
@@ -730,7 +781,8 @@
       ],
       "answer": 3,
       "explanation": "1. Kenaikan pajak, resesi negara mitra ($NX \\downarrow$), dan kenaikan tabungan ($C \\downarrow$) semuanya menggeser $AD$ ke kiri.\n2. Pembelian obligasi oleh BI menambah $M$ sehingga menggeser $AD$ ke KANAN.",
-      "detailedExplanation": "Bedah tiap opsi (penggeser kurva AD ke kiri):\n• A (Geser AD ke kiri): Pajak naik ($T \\uparrow$) menurunkan pendapatan disposabel $Y_d$ dan konsumsi ($C \\downarrow$).\n• B (Geser AD ke kiri): Resesi negara mitra menurunkan ekspor Indonesia ($NX \\downarrow$).\n• C (Geser AD ke kiri): Menabung lebih banyak berarti konsumsi turun ($C \\downarrow$).\n• D (KECUALI — Geser AD ke KANAN): BI membeli obligasi menyuntikkan uang ke masyarakat ($M \\uparrow$), menaikkan $M/P$ sehingga $AD$ bergeser ke kanan. Agar menggeser $AD$ ke kiri, BI harus MENJUAL obligasi."
+      "detailedExplanation": "Bedah tiap opsi (penggeser kurva AD ke kiri):\n• A (Geser AD ke kiri): Pajak naik ($T \\uparrow$) menurunkan pendapatan disposabel $Y_d$ dan konsumsi ($C \\downarrow$).\n• B (Geser AD ke kiri): Resesi negara mitra menurunkan ekspor Indonesia ($NX \\downarrow$).\n• C (Geser AD ke kiri): Menabung lebih banyak berarti konsumsi turun ($C \\downarrow$).\n• D (KECUALI — Geser AD ke KANAN): BI membeli obligasi menyuntikkan uang ke masyarakat ($M \\uparrow$), menaikkan $M/P$ sehingga $AD$ bergeser ke kanan. Agar menggeser $AD$ ke kiri, BI harus MENJUAL obligasi.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b10-4",
@@ -745,7 +797,8 @@
         "Aggregate demand naik, dan BI dapat menanggulanginya dengan menurunkan uang beredar"
       ],
       "answer": 0,
-      "explanation": "1. Memburuknya pasar modal menurunkan kekayaan rumah tangga ($C \\downarrow$) sehingga $AD$ bergeser ke kiri.\n2. BI dapat menstabilkan $AD$ kembali ke kanan dengan menaikkan jumlah uang beredar ($M \\uparrow$)."
+      "explanation": "1. Memburuknya pasar modal menurunkan kekayaan rumah tangga ($C \\downarrow$) sehingga $AD$ bergeser ke kiri.\n2. BI dapat menstabilkan $AD$ kembali ke kanan dengan menaikkan jumlah uang beredar ($M \\uparrow$).",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b10-5",
@@ -760,7 +813,8 @@
         "$550\\text{ miliar}$"
       ],
       "answer": 3,
-      "explanation": "1. Multiplier belanja pemerintah: $k_G = \\frac{1}{1 - 4/5} = \\frac{1}{0{,}2} = 5$.\n2. Tambahan pendapatan: $\\Delta Y = 5 \\times 10 = 50\\text{ miliar}$.\n3. Pendapatan baru: $Y_{\\text{baru}} = 500 + 50 = 550\\text{ miliar}$."
+      "explanation": "1. Multiplier belanja pemerintah: $k_G = \\frac{1}{1 - 4/5} = \\frac{1}{0{,}2} = 5$.\n2. Tambahan pendapatan: $\\Delta Y = 5 \\times 10 = 50\\text{ miliar}$.\n3. Pendapatan baru: $Y_{\\text{baru}} = 500 + 50 = 550\\text{ miliar}$.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b10-6",
@@ -775,7 +829,8 @@
         "Kurva $AD$ bergeser ke bawah (kiri)"
       ],
       "answer": 3,
-      "explanation": "1. Penurunan $M$ menurunkan $\\frac{M}{P}$ pada setiap tingkat harga $P$.\n2. Kurva $LM$ bergeser ke kiri atas, sehingga kurva $AD$ bergeser ke kiri bawah."
+      "explanation": "1. Penurunan $M$ menurunkan $\\frac{M}{P}$ pada setiap tingkat harga $P$.\n2. Kurva $LM$ bergeser ke kiri atas, sehingga kurva $AD$ bergeser ke kiri bawah.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b10-7",
@@ -790,7 +845,8 @@
         "Konsumsi naik jika investasi naik"
       ],
       "answer": 2,
-      "explanation": "1. Dari $C = 0{,}16(Y - T)$, turunan terhadap pajak adalah $\\frac{\\partial C}{\\partial T} = -0{,}16 < 0$.\n2. Maka jika pajak diturunkan ($T \\downarrow$), pendapatan disposabel naik sehingga konsumsi ($C$) meningkat."
+      "explanation": "1. Dari $C = 0{,}16(Y - T)$, turunan terhadap pajak adalah $\\frac{\\partial C}{\\partial T} = -0{,}16 < 0$.\n2. Maka jika pajak diturunkan ($T \\downarrow$), pendapatan disposabel naik sehingga konsumsi ($C$) meningkat.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b10-8",
@@ -805,7 +861,8 @@
         "$7\\%$"
       ],
       "answer": 0,
-      "explanation": "1. Keseimbangan pasar uang: $\\frac{M}{P} = L(r) \\implies 500 = 1000 - 100r$.\n2. Pindahkan ruas: $100r = 500 \\implies r = 5\\%$."
+      "explanation": "1. Keseimbangan pasar uang: $\\frac{M}{P} = L(r) \\implies 500 = 1000 - 100r$.\n2. Pindahkan ruas: $100r = 500 \\implies r = 5\\%$.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b10-9",
@@ -820,7 +877,8 @@
         "Multiplier $4$, $MPS = 0{,}75$"
       ],
       "answer": 0,
-      "explanation": "1. Multiplier: $k_G = \\frac{\\Delta Y}{\\Delta G} = \\frac{100}{25} = 4$.\n2. Karena $k_G = \\frac{1}{1 - MPC} = \\frac{1}{MPS}$, maka $MPS = \\frac{1}{4} = 0{,}25$."
+      "explanation": "1. Multiplier: $k_G = \\frac{\\Delta Y}{\\Delta G} = \\frac{100}{25} = 4$.\n2. Karena $k_G = \\frac{1}{1 - MPC} = \\frac{1}{MPS}$, maka $MPS = \\frac{1}{4} = 0{,}25$.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b11-1",
@@ -835,7 +893,8 @@
         "Tingkat pengangguran ($u$)"
       ],
       "answer": 1,
-      "explanation": "1. Dalam model IS-LM jangka pendek, variabel endogen adalah $Y$ dan $r$.\n2. Variabel eksogen (ditetapkan di luar model) adalah $G, T, M$, dan tingkat harga $P$ (kaku di jangka pendek)."
+      "explanation": "1. Dalam model IS-LM jangka pendek, variabel endogen adalah $Y$ dan $r$.\n2. Variabel eksogen (ditetapkan di luar model) adalah $G, T, M$, dan tingkat harga $P$ (kaku di jangka pendek).",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b11-2",
@@ -850,7 +909,8 @@
         "Penawaran uang ($M$)"
       ],
       "answer": 0,
-      "explanation": "1. Perpotongan kurva IS dan LM menentukan dua variabel endogen: pendapatan nasional ($Y$) dan tingkat suku bunga ($r$).\n2. Sedangkan $P, G, M$ adalah variabel eksogen."
+      "explanation": "1. Perpotongan kurva IS dan LM menentukan dua variabel endogen: pendapatan nasional ($Y$) dan tingkat suku bunga ($r$).\n2. Sedangkan $P, G, M$ adalah variabel eksogen.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b11-3",
@@ -865,7 +925,8 @@
         "Penurunan harga akan menurunkan nilai riil uang yang dipegang sehingga kekayaan meningkat"
       ],
       "answer": 1,
-      "explanation": "1. Efek Pigou: $P \\downarrow \\implies \\frac{M}{P} \\uparrow$ (nilai riil kekayaan uang meningkat).\n2. Konsumen merasa lebih kaya sehingga konsumsi ($C$) dan permintaan agregat ($AD$) meningkat."
+      "explanation": "1. Efek Pigou: $P \\downarrow \\implies \\frac{M}{P} \\uparrow$ (nilai riil kekayaan uang meningkat).\n2. Konsumen merasa lebih kaya sehingga konsumsi ($C$) dan permintaan agregat ($AD$) meningkat.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b11-4",
@@ -880,7 +941,8 @@
         "Pengeluaran pemerintah dan money supply ditingkatkan"
       ],
       "answer": 2,
-      "explanation": "1. Kenaikan pajak ($T \\uparrow$) menggeser kurva $IS$ ke kiri (kontraksi fiskal).\n2. Kenaikan suku bunga ($r \\uparrow$) menggeser kurva $LM$ ke kiri (kontraksi moneter).\n3. Keduanya bersama-sama menekan output $Y$ turun tajam (anti-pertumbuhan)."
+      "explanation": "1. Kenaikan pajak ($T \\uparrow$) menggeser kurva $IS$ ke kiri (kontraksi fiskal).\n2. Kenaikan suku bunga ($r \\uparrow$) menggeser kurva $LM$ ke kiri (kontraksi moneter).\n3. Keduanya bersama-sama menekan output $Y$ turun tajam (anti-pertumbuhan).",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b11-5",
@@ -895,7 +957,8 @@
         "Pilihan d dan a"
       ],
       "answer": 3,
-      "explanation": "1. Baik (a) maupun (d) menggabungkan ekspansi fiskal ($IS$ geser kanan) dan ekspansi moneter ($LM$ geser kanan).\n2. Pergeseran serentak kedua kurva ke kanan mendorong pertumbuhan output ($Y$) paling besar."
+      "explanation": "1. Baik (a) maupun (d) menggabungkan ekspansi fiskal ($IS$ geser kanan) dan ekspansi moneter ($LM$ geser kanan).\n2. Pergeseran serentak kedua kurva ke kanan mendorong pertumbuhan output ($Y$) paling besar.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b11-6",
@@ -910,7 +973,8 @@
         "Pilihan d"
       ],
       "answer": 2,
-      "explanation": "1. Pilihan (c) menaikkan pajak ($IS$ geser kiri) sekaligus menaikkan suku bunga ($LM$ geser kiri).\n2. Output turun tajam ($Y \\downarrow$), sehingga pengangguran meningkat paling besar (Hukum Okun)."
+      "explanation": "1. Pilihan (c) menaikkan pajak ($IS$ geser kiri) sekaligus menaikkan suku bunga ($LM$ geser kiri).\n2. Output turun tajam ($Y \\downarrow$), sehingga pengangguran meningkat paling besar (Hukum Okun).",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b11-7",
@@ -926,7 +990,8 @@
       ],
       "answer": 2,
       "explanation": "1. Pemotongan pajak menggeser $IS$ ke kanan ($r \\uparrow$).\n2. Uang ketat The Fed menggeser $LM$ ke kiri ($r \\uparrow$).\n3. Keduanya sama-sama mendorong suku bunga ($r$) naik tajam sehingga investasi swasta ($I$) turun.",
-      "explanationImage": "./assets/graphs/islm_fiscal.png"
+      "explanationImage": "./assets/graphs/islm_fiscal.png",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b11-8",
@@ -942,7 +1007,8 @@
       ],
       "answer": 0,
       "explanation": "1. Kenaikan $M$ dengan $P$ tetap menaikkan $\\frac{M}{P}$, menggeser kurva $LM$ ke kanan.\n2. Suku bunga turun ($r \\downarrow$), mendorong investasi naik ($I \\uparrow$) dan output meningkat ($Y \\uparrow$).",
-      "explanationImage": "./assets/graphs/islm_monetary.png"
+      "explanationImage": "./assets/graphs/islm_monetary.png",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b11-9",
@@ -957,7 +1023,8 @@
         "Harga naik, real money balances turun, suku bunga naik, output konstan"
       ],
       "answer": 2,
-      "explanation": "1. Jangka pendek: $T \\uparrow$ menggeser $IS$ ke kiri sehingga $Y < \\bar{Y}$.\n2. Jangka panjang: harga turun ($P \\downarrow$), menaikkan $\\frac{M}{P}$ sehingga $LM$ bergeser ke kanan.\n3. Keseimbangan jangka panjang: output kembali ke $\\bar{Y}$ (konstan), sementara $P$ dan $r$ lebih rendah."
+      "explanation": "1. Jangka pendek: $T \\uparrow$ menggeser $IS$ ke kiri sehingga $Y < \\bar{Y}$.\n2. Jangka panjang: harga turun ($P \\downarrow$), menaikkan $\\frac{M}{P}$ sehingga $LM$ bergeser ke kanan.\n3. Keseimbangan jangka panjang: output kembali ke $\\bar{Y}$ (konstan), sementara $P$ dan $r$ lebih rendah.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b12-1",
@@ -973,7 +1040,8 @@
       ],
       "answer": 3,
       "explanation": "1. Pencetakan uang meningkatkan $M$ sehingga $LM^*$ bergeser ke kanan.\n2. Tekanan $r < r^*$ memicu capital outflow yang mendepresiasi rupiah ($e \\downarrow$).\n3. Depresiasi meningkatkan $NX$ dan output $Y$. Semua jawaban benar.",
-      "explanationImage": "./assets/graphs/mf_floating.png"
+      "explanationImage": "./assets/graphs/mf_floating.png",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b12-2",
@@ -988,7 +1056,8 @@
         "Mencetak uang lebih banyak"
       ],
       "answer": 0,
-      "explanation": "1. Menahan depresiasi rupiah membutuhkan pengurangan jumlah uang beredar ($M \\downarrow$) dan kenaikan suku bunga domestik.\n2. Instrumennya adalah menaikkan suku bunga acuan/SBI dan menjual SBI ke masyarakat."
+      "explanation": "1. Menahan depresiasi rupiah membutuhkan pengurangan jumlah uang beredar ($M \\downarrow$) dan kenaikan suku bunga domestik.\n2. Instrumennya adalah menaikkan suku bunga acuan/SBI dan menjual SBI ke masyarakat.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b12-3",
@@ -1004,7 +1073,8 @@
       ],
       "answer": 1,
       "explanation": "1. Pembatasan impor menggeser $IS^*$ ke kanan; karena $LM^*$ vertikal, $Y$ konstan dan kurs menguat ($e \\uparrow$).\n2. Apresiasi kurs menekan ekspor kembali sehingga $NX$ akhir tidak berubah (bukan surplus permanen).",
-      "detailedExplanation": "Bedah tiap opsi (Pembatasan impor pada kurs mengambang):\n• A (Benar terjadi): $IS^*$ bergeser ke kanan sehingga kurs rupiah menguat ($e \\uparrow$).\n• B (KECUALI): Neraca perdagangan TIDAK menjadi surplus permanen, karena apresiasi kurs menekan ekspor kembali sehingga $NX$ akhir tetap.\n• C (Benar terjadi): Penurunan impor pada setiap tingkat kurs menggeser kurva $IS^*$ ke kanan.\n• D (Benar terjadi): Karena kurva $LM^*$ vertikal pada kurs mengambang, output $Y$ tetap konstan."
+      "detailedExplanation": "Bedah tiap opsi (Pembatasan impor pada kurs mengambang):\n• A (Benar terjadi): $IS^*$ bergeser ke kanan sehingga kurs rupiah menguat ($e \\uparrow$).\n• B (KECUALI): Neraca perdagangan TIDAK menjadi surplus permanen, karena apresiasi kurs menekan ekspor kembali sehingga $NX$ akhir tetap.\n• C (Benar terjadi): Penurunan impor pada setiap tingkat kurs menggeser kurva $IS^*$ ke kanan.\n• D (Benar terjadi): Karena kurva $LM^*$ vertikal pada kurs mengambang, output $Y$ tetap konstan.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b12-4",
@@ -1019,7 +1089,8 @@
         "Terjadi apresiasi kurs"
       ],
       "answer": 1,
-      "explanation": "1. Ketidakstabilan politik menaikkan premi risiko ($\\theta \\uparrow$).\n2. Suku bunga domestik menjadi $r = r^* + \\theta$, sehingga $r$ meningkat dan investasi turun."
+      "explanation": "1. Ketidakstabilan politik menaikkan premi risiko ($\\theta \\uparrow$).\n2. Suku bunga domestik menjadi $r = r^* + \\theta$, sehingga $r$ meningkat dan investasi turun.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b12-5",
@@ -1034,7 +1105,8 @@
         "Semua benar"
       ],
       "answer": 3,
-      "explanation": "1. Dalam small open economy dengan mobilitas modal sempurna, $r = r^*$ (eksogen).\n2. Keseimbangan eksternal menghubungkan arus barang ($NX$) dan arus modal ($S - I$). Semua pernyataan benar."
+      "explanation": "1. Dalam small open economy dengan mobilitas modal sempurna, $r = r^*$ (eksogen).\n2. Keseimbangan eksternal menghubungkan arus barang ($NX$) dan arus modal ($S - I$). Semua pernyataan benar.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b12-6",
@@ -1049,7 +1121,8 @@
         "Kurang fleksibel; butuh cadangan devisa besar; peluang spekulasi besar"
       ],
       "answer": 1,
-      "explanation": "1. Pada sistem kurs mengambang, nilai tukar bergerak bebas mengikuti permintaan dan penawaran pasar valas.\n2. Kelebihannya fleksibilitas tinggi; kelemahannya rentan spekulasi dan volatilitas kurs."
+      "explanation": "1. Pada sistem kurs mengambang, nilai tukar bergerak bebas mengikuti permintaan dan penawaran pasar valas.\n2. Kelebihannya fleksibilitas tinggi; kelemahannya rentan spekulasi dan volatilitas kurs.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b12-7",
@@ -1064,7 +1137,8 @@
         "Otoritas moneter tidak perlu intervensi dan kurs selalu berubah"
       ],
       "answer": 2,
-      "explanation": "1. Kurs tetap menghilangkan independensi kebijakan moneter dan kurang fleksibel merespons guncangan eksternal.\n2. Bank sentral juga wajib menjaga cadangan devisa yang besar agar sanggup mempertahankan patokan kurs ($\\bar{e}$)."
+      "explanation": "1. Kurs tetap menghilangkan independensi kebijakan moneter dan kurang fleksibel merespons guncangan eksternal.\n2. Bank sentral juga wajib menjaga cadangan devisa yang besar agar sanggup mempertahankan patokan kurs ($\\bar{e}$).",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b12-8",
@@ -1080,7 +1154,8 @@
       ],
       "answer": 2,
       "explanation": "1. Karena $1\\text{ USD} = 9.575\\text{ IDR}$, maka nilai per unit dolar lebih tinggi daripada rupiah.\n2. Jadi pernyataan 'nilai dolar lebih rendah dibandingkan rupiah' salah.",
-      "detailedExplanation": "Bedah tiap opsi ($1\\text{ USD} = \\text{Rp } 9.575$):\n• A (Benar): Kebalikannya adalah $\\text{Rp } 1 = \\text{US\\$ } \\frac{1}{9.575}$.\n• B (Benar): $2 \\times 9.575 = \\text{Rp } 19.150$.\n• C (KECUALI / Salah): Nilai 1 unit dolar jelas lebih TINGGI dari 1 unit rupiah.\n• D (Benar): Dibutuhkan 9.575 rupiah untuk menukar 1 dolar."
+      "detailedExplanation": "Bedah tiap opsi ($1\\text{ USD} = \\text{Rp } 9.575$):\n• A (Benar): Kebalikannya adalah $\\text{Rp } 1 = \\text{US\\$ } \\frac{1}{9.575}$.\n• B (Benar): $2 \\times 9.575 = \\text{Rp } 19.150$.\n• C (KECUALI / Salah): Nilai 1 unit dolar jelas lebih TINGGI dari 1 unit rupiah.\n• D (Benar): Dibutuhkan 9.575 rupiah untuk menukar 1 dolar.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b12-9",
@@ -1096,7 +1171,8 @@
       ],
       "answer": 3,
       "explanation": "1. Investor asing masuk, wisatawan asing masuk, dan impor berkurang semuanya menambah permintaan Rupiah (Rupiah menguat).\n2. Sebaliknya, wisatawan domestik ke luar negeri meningkatkan permintaan valas sehingga Rupiah MELEMAH.",
-      "detailedExplanation": "Bedah tiap opsi (penguatan nilai tukar Rupiah):\n• A (Menguatkan Rupiah): Investor asing menukar valas ke Rupiah (permintaan Rupiah naik).\n• B (Menguatkan Rupiah): Importir berkurang menurunkan permintaan valas / penawaran Rupiah.\n• C (Menguatkan Rupiah): Wisatawan asing menukar valas ke Rupiah.\n• D (KECUALI): Wisatawan domestik ke luar negeri justru membeli valas (menjual Rupiah) sehingga menekan Rupiah MELEMAH."
+      "detailedExplanation": "Bedah tiap opsi (penguatan nilai tukar Rupiah):\n• A (Menguatkan Rupiah): Investor asing menukar valas ke Rupiah (permintaan Rupiah naik).\n• B (Menguatkan Rupiah): Importir berkurang menurunkan permintaan valas / penawaran Rupiah.\n• C (Menguatkan Rupiah): Wisatawan asing menukar valas ke Rupiah.\n• D (KECUALI): Wisatawan domestik ke luar negeri justru membeli valas (menjual Rupiah) sehingga menekan Rupiah MELEMAH.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b12-10",
@@ -1111,7 +1187,8 @@
         "Selisih suku bunga antar dua negara"
       ],
       "answer": 0,
-      "explanation": "1. Kurs nominal ($e$) adalah harga relatif mata uang suatu negara yang dinyatakan dalam satuan mata uang negara lain."
+      "explanation": "1. Kurs nominal ($e$) adalah harga relatif mata uang suatu negara yang dinyatakan dalam satuan mata uang negara lain.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b13-1",
@@ -1126,7 +1203,8 @@
         "Meningkatkan biaya untuk mengatasi inflasi"
       ],
       "answer": 1,
-      "explanation": "1. Persamaan Kurva Phillips: $\\pi = E[\\pi] - \\beta(u - u^n) + v$.\n2. Menurut teori ekspektasi rasional, jika bank sentral kredibel menurunkan ekspektasi inflasi ($E[\\pi] \\downarrow$), maka inflasi aktual $\\pi$ bisa turun tanpa menaikkan pengangguran ($u = u^n$)."
+      "explanation": "1. Persamaan Kurva Phillips: $\\pi = E[\\pi] - \\beta(u - u^n) + v$.\n2. Menurut teori ekspektasi rasional, jika bank sentral kredibel menurunkan ekspektasi inflasi ($E[\\pi] \\downarrow$), maka inflasi aktual $\\pi$ bisa turun tanpa menaikkan pengangguran ($u = u^n$).",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b13-2",
@@ -1142,7 +1220,8 @@
       ],
       "answer": 2,
       "explanation": "1. Pada model sticky-wage, yang kaku/lambat menyesuaikan adalah UPAH NOMINAL ($W$) karena kontrak kerja.\n2. Justru karena $W$ kaku, upah RIIL ($\\frac{W}{P}$) langsung berubah cepat saat harga $P$ berubah.",
-      "detailedExplanation": "Bedah tiap opsi (Penawaran Agregat):\n• A (Benar): Di jangka pendek pergeseran $AD$ membuat $Y \\neq \\bar{Y}$.\n• B (Benar): Pada sticky-price model, perusahaan lambat mengubah harga karena menu costs.\n• C (SALAH): Pada sticky-wage model, yang lambat menyesuaikan adalah UPAH NOMINAL ($W$), bukan upah riil ($W/P$). Upah riil justru langsung berubah saat $P$ berubah.\n• D (Benar): Di jangka panjang pergeseran $AD$ hanya mengubah $P$, sementara $Y = \\bar{Y}$."
+      "detailedExplanation": "Bedah tiap opsi (Penawaran Agregat):\n• A (Benar): Di jangka pendek pergeseran $AD$ membuat $Y \\neq \\bar{Y}$.\n• B (Benar): Pada sticky-price model, perusahaan lambat mengubah harga karena menu costs.\n• C (SALAH): Pada sticky-wage model, yang lambat menyesuaikan adalah UPAH NOMINAL ($W$), bukan upah riil ($W/P$). Upah riil justru langsung berubah saat $P$ berubah.\n• D (Benar): Di jangka panjang pergeseran $AD$ hanya mengubah $P$, sementara $Y = \\bar{Y}$.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b13-3",
@@ -1157,7 +1236,8 @@
         "Menurunkan upah riil sehingga pengangguran meningkat"
       ],
       "answer": 0,
-      "explanation": "1. Fenomena hysteresis menjelaskan bagaimana resesi berkepanjangan dapat menaikkan $u^n$ secara permanen.\n2. Pekerja yang menganggur lama kehilangan keterampilan dan jaringan kerja, sehingga makin sulit mendapat pekerjaan baru."
+      "explanation": "1. Fenomena hysteresis menjelaskan bagaimana resesi berkepanjangan dapat menaikkan $u^n$ secara permanen.\n2. Pekerja yang menganggur lama kehilangan keterampilan dan jaringan kerja, sehingga makin sulit mendapat pekerjaan baru.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b13-4",
@@ -1173,7 +1253,8 @@
       ],
       "answer": 0,
       "explanation": "1. Model harga kaku menjelaskan kekakuan harga lewat menu costs, kontrak jangka panjang, dan keengganan mengganggu pelanggan.\n2. Perfect information bukan merupakan penyebab kekakuan harga dalam model ini.",
-      "detailedExplanation": "Bedah tiap opsi (Model Harga Kaku / Sticky-Price):\n• A (KECUALI): Perfect information bukan asumsi/penyebab kekakuan harga dalam sticky-price model.\n• B (Benar): Menu costs membuat perusahaan enggan sering mengubah harga.\n• C (Benar): Kontrak jangka panjang mengunci harga jual.\n• D (Benar): Karena harga kaku, perusahaan merespons perubahan permintaan dengan mengubah jumlah produksi ($Y$)."
+      "detailedExplanation": "Bedah tiap opsi (Model Harga Kaku / Sticky-Price):\n• A (KECUALI): Perfect information bukan asumsi/penyebab kekakuan harga dalam sticky-price model.\n• B (Benar): Menu costs membuat perusahaan enggan sering mengubah harga.\n• C (Benar): Kontrak jangka panjang mengunci harga jual.\n• D (Benar): Karena harga kaku, perusahaan merespons perubahan permintaan dengan mengubah jumlah produksi ($Y$).",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b13-5",
@@ -1189,7 +1270,8 @@
       ],
       "answer": 0,
       "explanation": "1. Pada jangka pendek, harga bersifat kaku ($P$ tetap/lambat berubah) sehingga OUTPUT justru BERUBAH ($Y \\neq \\bar{Y}$), bukan tetap.\n2. Pada jangka panjang barulah harga fleksibel dan output tetap di $\\bar{Y}$ ($LRAS$ vertikal).",
-      "detailedExplanation": "Bedah tiap opsi (Jangka Pendek vs Jangka Panjang):\n• A (KECUALI / Salah): Pada jangka pendek harga memang kaku, TETAPI output BERUBAH (tidak tetap). Output tetap di $\\bar{Y}$ hanya terjadi di jangka panjang.\n• B (Benar): Kurva $LRAS$ vertikal (inelastis sempurna).\n• C (Benar): Pada jangka panjang harga fleksibel penuh dan output tetap di $\\bar{Y}$."
+      "detailedExplanation": "Bedah tiap opsi (Jangka Pendek vs Jangka Panjang):\n• A (KECUALI / Salah): Pada jangka pendek harga memang kaku, TETAPI output BERUBAH (tidak tetap). Output tetap di $\\bar{Y}$ hanya terjadi di jangka panjang.\n• B (Benar): Kurva $LRAS$ vertikal (inelastis sempurna).\n• C (Benar): Pada jangka panjang harga fleksibel penuh dan output tetap di $\\bar{Y}$.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b13-6",
@@ -1204,7 +1286,8 @@
         "Dua dari jawaban di atas benar (a dan c)"
       ],
       "answer": 3,
-      "explanation": "1. Dengan upah nominal $W$ konstan, kenaikan $P$ menurunkan upah riil $\\frac{W}{P}$ (pernyataan a benar).\n2. Upah riil lebih murah mendorong perusahaan merekrut lebih banyak tenaga kerja ($L \\uparrow$) sehingga output naik ($Y \\uparrow$) (pernyataan c benar)."
+      "explanation": "1. Dengan upah nominal $W$ konstan, kenaikan $P$ menurunkan upah riil $\\frac{W}{P}$ (pernyataan a benar).\n2. Upah riil lebih murah mendorong perusahaan merekrut lebih banyak tenaga kerja ($L \\uparrow$) sehingga output naik ($Y \\uparrow$) (pernyataan c benar).",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b13-7",
@@ -1220,7 +1303,8 @@
       ],
       "answer": 3,
       "explanation": "1. Kenaikan BBM dan TDL menaikkan biaya produksi sehingga kurva $SRAS$ bergeser ke kiri atas.\n2. Ekonomi mengalami stagflasi: output turun ($Y \\downarrow$), pengangguran naik, dan inflasi meningkat ($P \\uparrow$).",
-      "explanationImage": "./assets/graphs/adas_shock.png"
+      "explanationImage": "./assets/graphs/adas_shock.png",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b13-8",
@@ -1235,7 +1319,8 @@
         "$u^n = 0{,}05$ ($5\\%$)"
       ],
       "answer": 0,
-      "explanation": "1. Bentuk umum Kurva Phillips: $\\pi - \\pi_{-1} = -\\beta(u - u^n)$.\n2. Dari $\\pi - \\pi_{-1} = -0{,}5(u - 0{,}06)$, langsung terlihat $u^n = 0{,}06$ atau $6\\%$."
+      "explanation": "1. Bentuk umum Kurva Phillips: $\\pi - \\pi_{-1} = -\\beta(u - u^n)$.\n2. Dari $\\pi - \\pi_{-1} = -0{,}5(u - 0{,}06)$, langsung terlihat $u^n = 0{,}06$ atau $6\\%$.",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b13-9",
@@ -1251,7 +1336,8 @@
       ],
       "answer": 2,
       "explanation": "1. Substitusi $\\Delta\\pi = -0{,}05$: $-0{,}05 = -0{,}5(u - 0{,}06) \\implies u - 0{,}06 = 0{,}10 \\implies u = 0{,}16$.\n2. Menurut Hukum Okun, tambahan pengangguran $10\\%$ mengurangi PDB sebesar $2 \\times 10\\% = 20\\%$.\n3. Rasio pengorbanan $= \\frac{20\\%}{5\\%} = 4$.",
-      "explanationImage": "./assets/graphs/phillips_curve.png"
+      "explanationImage": "./assets/graphs/phillips_curve.png",
+      "source": "Modul Praktikum 2025"
     },
     {
       "id": "mp-b13-10",
@@ -1267,7 +1353,8 @@
       ],
       "answer": 0,
       "explanation": "1. Menurunkan inflasi dari $10\\%$ ke $5\\%$ membutuhkan kontraksi $AD$ (disinflasi).\n2. Berdasarkan Kurva Phillips jangka pendek, penurunan inflasi memiliki trade-off kenaikan pengangguran di jangka pendek ($u > u^n$).",
-      "explanationImage": "./assets/graphs/phillips_curve.png"
+      "explanationImage": "./assets/graphs/phillips_curve.png",
+      "source": "Modul Praktikum 2025"
     }
   ]
 }
