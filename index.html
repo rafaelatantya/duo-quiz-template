@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#58CC02" />
-  <title>DuoMacro — Latihan Makroekonomi</title>
+  <title>quiz.atantya.com — Latihan Soal Interaktif</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,8 +13,8 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- ==================== HOME / FILTER SCREEN ==================== -->
-    <section id="screen-home" class="screen active">
+    <!-- ==================== COURSE / EXAM SELECTOR SCREEN ==================== -->
+    <section id="screen-courses" class="screen active">
       <header class="top-header">
         <div class="brand">
           <div class="mascot-badge" aria-hidden="true">
@@ -33,8 +33,36 @@
             </svg>
           </div>
           <div>
-            <h1 id="app-title" class="brand-title">Makroekonomi</h1>
-            <p id="app-subtitle" class="brand-sub">Latihan Soal ala Duolingo</p>
+            <h1 id="site-title" class="brand-title">quiz.atantya.com</h1>
+            <p id="site-subtitle" class="brand-sub">Pilih Mata Kuliah &amp; Jenis Ujian</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-sound-courses" class="icon-btn" title="Suara" aria-label="Toggle suara">🔊</button>
+          <button id="btn-open-progress-courses" class="icon-btn" title="Export / Import Progress" aria-label="Progress">💾</button>
+        </div>
+      </header>
+
+      <main class="courses-content">
+        <div class="courses-intro">
+          <h2>Mau latihan ujian apa hari ini?</h2>
+          <p>UTS dan UAS dipisahkan agar kamu bisa fokus pada materi ujian yang sedang dihadapi. Progress tiap ujian tersimpan terpisah.</p>
+        </div>
+
+        <div id="course-deck-list" class="course-deck-list">
+          <!-- Populated from courses.json -->
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== DECK HOME / FILTER SCREEN ==================== -->
+    <section id="screen-home" class="screen">
+      <header class="top-header">
+        <div class="brand">
+          <button id="btn-back-courses" class="icon-btn" title="Ganti Mata Kuliah / Ujian" aria-label="Kembali ke daftar ujian">←</button>
+          <div>
+            <h1 id="app-title" class="brand-title">Teori Makroekonomi I</h1>
+            <p id="app-subtitle" class="brand-sub">UTS • EKO203</p>
           </div>
         </div>
         <div class="header-actions">
@@ -43,7 +71,7 @@
         </div>
       </header>
 
-      <!-- Stats Strip -->
+      <!-- Stats Strip (Per-Deck) -->
       <div class="stats-strip">
         <div class="stat-pill stat-streak">
           <span class="stat-icon">🔥</span>
@@ -225,7 +253,7 @@
           </svg>
         </div>
         <h2 class="summary-title">Latihan Selesai!</h2>
-        <p id="summary-subtitle" class="summary-sub">Kerja bagus menaklukkan materi Makroekonomi.</p>
+        <p id="summary-subtitle" class="summary-sub">Kerja bagus menaklukkan materi ujian.</p>
 
         <div class="summary-cards">
           <div class="sum-card sum-xp">
@@ -248,7 +276,7 @@
           ULANGI SOAL YANG SALAH
         </button>
         <button id="btn-back-home" class="btn-3d btn-green btn-block">
-          KEMBALI KE BERANDA
+          KEMBALI KE MENU UJIAN
         </button>
       </footer>
     </section>
@@ -261,12 +289,12 @@
           <button id="btn-close-modal" class="close-btn" aria-label="Tutup">✕</button>
         </div>
         <p class="modal-desc">
-          Progress kamu tersimpan otomatis secara offline di browser ini. Kamu bisa meng-export ke file JSON untuk backup atau pindah HP/PC.
+          Progress UTS dan UAS tersimpan terpisah secara offline di browser ini. Export ke JSON untuk backup atau pindah perangkat.
         </p>
 
         <div class="modal-actions">
           <button id="btn-export-json" class="btn-3d btn-blue btn-block">
-            ⬇️ EXPORT PROGRESS (.JSON)
+            ⬇️ EXPORT SEMUA PROGRESS (.JSON)
           </button>
 
           <label class="btn-3d btn-outline btn-block file-btn-label">

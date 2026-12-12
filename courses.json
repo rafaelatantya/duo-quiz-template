@@ -1,0 +1,28 @@
+{
+  "siteTitle": "quiz.atantya.com",
+  "siteSubtitle": "Latihan Soal Interaktif ala Duolingo",
+  "decks": [
+    {
+      "id": "makro1-uts",
+      "course": "Teori Makroekonomi I",
+      "code": "EKO203",
+      "examType": "UTS",
+      "badge": "UTS",
+      "title": "Teori Makroekonomi I — UTS",
+      "subtitle": "Pendapatan Nasional, Pasar Tenaga Kerja, Model Solow & Ekonomi Terbuka",
+      "dataFile": "./data/makro1-uts.json",
+      "accent": "green"
+    },
+    {
+      "id": "makro1-uas",
+      "course": "Teori Makroekonomi I",
+      "code": "EKO203",
+      "examType": "UAS",
+      "badge": "UAS",
+      "title": "Teori Makroekonomi I — UAS",
+      "subtitle": "Model IS-LM, Mundell-Fleming, AD-AS, Kurva Phillips & Stabilisasi",
+      "dataFile": "./data/makro1-uas.json",
+      "accent": "blue"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'duomacro-v1';
+const CACHE_NAME = 'quiz-atantya-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,9 @@ const ASSETS = [
   './app.js',
   './audio.js',
   './storage.js',
-  './question.json',
+  './courses.json',
+  './data/makro1-uts.json',
+  './data/makro1-uas.json',
   './manifest.json'
 ];
 

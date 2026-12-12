@@ -1,20 +1,23 @@
 import { sound } from './audio.js';
 import {
-  loadProgress,
-  saveProgress,
+  loadStore,
+  saveStore,
+  getDeckProgress,
   recordAttempt,
   getQuestionStatus,
-  exportProgressToFile,
-  parseImportedProgress,
-  resetProgress
+  exportStoreToFile,
+  parseImportedStore,
+  resetAllProgress
 } from './storage.js';
 
 // ==================== STATE ====================
 const state = {
+  catalog: null,
+  deckCache: {}, // deckId -> loaded question bank JSON
+  activeDeckId: null,
   bank: null,
-  progress: loadProgress(),
+  store: loadStore(),
   selectedChapters: new Set(),
-  // Active quiz session
   session: {
     queue: [],
     index: 0,
@@ -23,7 +26,7 @@ const state = {
     sessionXp: 0,
     checked: false,
     userAnswer: null,
-    matchingChoices: [] // shuffled right-side strings for current matching question
+    matchingChoices: []
   }
 };
 
@@ -46,6 +49,7 @@ const CORRECT_PRAISES = [
 const $ = (id) => document.getElementById(id);
 
 const screens = {
+  courses: $('screen-courses'),
   home: $('screen-home'),
   quiz: $('screen-quiz'),
   summary: $('screen-summary')
@@ -70,6 +74,7 @@ function showScreen(name) {
 
 function syncSoundIcons() {
   const icon = sound.isMuted() ? '🔇' : '🔊';
+  $('btn-sound-courses').textContent = icon;
   $('btn-sound-home').textContent = icon;
   $('btn-sound-quiz').textContent = icon;
 }
@@ -77,13 +82,96 @@ function syncSoundIcons() {
 function toggleMute() {
   const next = !sound.isMuted();
   sound.setMuted(next);
-  state.progress.muted = next;
-  saveProgress(state.progress);
+  state.store.muted = next;
+  saveStore(state.store);
   syncSoundIcons();
   if (!next) sound.playClick();
 }
 
-// ==================== HOME RENDERING & FILTERING ====================
+// ==================== COURSE / EXAM SELECTOR ====================
+async function loadDeckBank(deck) {
+  if (state.deckCache[deck.id]) return state.deckCache[deck.id];
+  const res = await fetch(deck.dataFile, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  state.deckCache[deck.id] = data;
+  return data;
+}
+
+async function renderCoursesScreen() {
+  const listEl = $('course-deck-list');
+  listEl.innerHTML = '';
+
+  if (state.catalog.siteTitle) $('site-title').textContent = state.catalog.siteTitle;
+  if (state.catalog.siteSubtitle) $('site-subtitle').textContent = state.catalog.siteSubtitle;
+
+  // Preload deck question counts so we can show accurate progress bars on each card
+  await Promise.all(
+    state.catalog.decks.map((d) => loadDeckBank(d).catch(() => null))
+  );
+
+  state.catalog.decks.forEach((deck) => {
+    const bank = state.deckCache[deck.id];
+    const totalQs = bank ? bank.questions.length : 0;
+    const mastered = bank
+      ? bank.questions.filter((q) => getQuestionStatus(state.store, deck.id, q.id) === 'correct').length
+      : 0;
+    const pct = totalQs ? Math.round((mastered / totalQs) * 100) : 0;
+    const dp = getDeckProgress(state.store, deck.id);
+
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `deck-card accent-${deck.accent || 'green'}`;
+    card.innerHTML = `
+      <div class="deck-card-top">
+        <span class="deck-course-code">${deck.code} • ${deck.course}</span>
+        <span class="deck-exam-badge">${deck.badge}</span>
+      </div>
+      <h3 class="deck-title">${deck.title}</h3>
+      <p class="deck-sub">${deck.subtitle}</p>
+      <div class="deck-footer-row">
+        <div class="deck-bar"><div class="deck-bar-fill" style="width:${pct}%"></div></div>
+        <span class="deck-stats-text">${mastered}/${totalQs} benar • ⚡${dp.xp || 0}</span>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      sound.playClick();
+      openDeck(deck.id);
+    });
+
+    listEl.appendChild(card);
+  });
+
+  showScreen('courses');
+}
+
+async function openDeck(deckId) {
+  const deck = state.catalog.decks.find((d) => d.id === deckId);
+  if (!deck) return;
+
+  try {
+    const bank = await loadDeckBank(deck);
+    state.activeDeckId = deck.id;
+    state.bank = bank;
+    window.location.hash = deck.id;
+
+    $('app-title').textContent = deck.title;
+    $('app-subtitle').textContent = `${deck.code} • ${deck.examType} (${bank.questions.length} soal)`;
+
+    // Select all chapters of this deck by default
+    state.selectedChapters = new Set(bank.chapters.map((c) => c.id));
+    $('filter-unanswered').checked = true;
+    $('filter-wrong').checked = true;
+    $('filter-correct').checked = true;
+
+    renderHome();
+  } catch (err) {
+    alert(`Gagal memuat soal ${deck.title}: ${err.message}`);
+  }
+}
+
+// ==================== DECK HOME & FILTERING ====================
 function getActiveStatusSet() {
   const set = new Set();
   if ($('filter-unanswered').checked) set.add('unanswered');
@@ -93,32 +181,32 @@ function getActiveStatusSet() {
 }
 
 function getFilteredQuestions() {
-  if (!state.bank) return [];
+  if (!state.bank || !state.activeDeckId) return [];
   const statuses = getActiveStatusSet();
   return state.bank.questions.filter((q) => {
     if (!state.selectedChapters.has(q.chapterId)) return false;
-    const st = getQuestionStatus(state.progress, q.id);
+    const st = getQuestionStatus(state.store, state.activeDeckId, q.id);
     return statuses.has(st);
   });
 }
 
 function updateStatsAndCounts() {
-  if (!state.bank) return;
+  if (!state.bank || !state.activeDeckId) return;
   const allQs = state.bank.questions;
-  const mastered = allQs.filter((q) => getQuestionStatus(state.progress, q.id) === 'correct').length;
+  const dp = getDeckProgress(state.store, state.activeDeckId);
+  const mastered = allQs.filter((q) => getQuestionStatus(state.store, state.activeDeckId, q.id) === 'correct').length;
 
-  $('stat-streak').textContent = state.progress.streak || 0;
-  $('stat-xp').textContent = state.progress.xp || 0;
+  $('stat-streak').textContent = dp.streak || 0;
+  $('stat-xp').textContent = dp.xp || 0;
   $('stat-mastered').textContent = `${mastered}/${allQs.length}`;
 
-  // Counts within selected chapters
   const inChapters = allQs.filter((q) => state.selectedChapters.has(q.chapterId));
   let cUnanswered = 0;
   let cWrong = 0;
   let cCorrect = 0;
 
   inChapters.forEach((q) => {
-    const st = getQuestionStatus(state.progress, q.id);
+    const st = getQuestionStatus(state.store, state.activeDeckId, q.id);
     if (st === 'unanswered') cUnanswered++;
     else if (st === 'wrong') cWrong++;
     else if (st === 'correct') cCorrect++;
@@ -143,7 +231,7 @@ function renderChapters() {
 
   state.bank.chapters.forEach((ch) => {
     const chQs = state.bank.questions.filter((q) => q.chapterId === ch.id);
-    const doneCorrect = chQs.filter((q) => getQuestionStatus(state.progress, q.id) === 'correct').length;
+    const doneCorrect = chQs.filter((q) => getQuestionStatus(state.store, state.activeDeckId, q.id) === 'correct').length;
     const pct = chQs.length ? Math.round((doneCorrect / chQs.length) * 100) : 0;
     const isSelected = state.selectedChapters.has(ch.id);
 
@@ -236,7 +324,6 @@ function renderCurrentQuestion() {
   state.session.checked = false;
   state.session.userAnswer = null;
 
-  // Progress bar
   const pct = Math.round((index / queue.length) * 100);
   $('quiz-progress-fill').style.width = `${pct}%`;
   $('quiz-session-xp').textContent = sessionXp;
@@ -446,7 +533,7 @@ function checkCurrentAnswer() {
   }
 
   state.session.checked = true;
-  recordAttempt(state.progress, q.id, isCorrect);
+  recordAttempt(state.store, state.activeDeckId, q.id, isCorrect);
 
   const footer = $('quiz-footer');
   const nextBtn = $('btn-next');
@@ -504,7 +591,7 @@ function finishSession() {
   if (acc === 100) {
     $('summary-subtitle').textContent = 'Sempurna! Semua soal berhasil kamu taklukkan!';
   } else if (acc >= 70) {
-    $('summary-subtitle').textContent = 'Mantap! Pemahaman Makroekonomi kamu makin kuat.';
+    $('summary-subtitle').textContent = 'Mantap! Pemahaman materi ujian kamu makin kuat.';
   } else {
     $('summary-subtitle').textContent = 'Terus berlatih! Ulangi soal yang salah agar makin paham.';
   }
@@ -522,8 +609,16 @@ function finishSession() {
 
 // ==================== EVENT LISTENERS ====================
 function bindEvents() {
+  $('btn-sound-courses').addEventListener('click', toggleMute);
   $('btn-sound-home').addEventListener('click', toggleMute);
   $('btn-sound-quiz').addEventListener('click', toggleMute);
+
+  $('btn-back-courses').addEventListener('click', () => {
+    sound.playClick();
+    state.activeDeckId = null;
+    history.replaceState(null, '', window.location.pathname);
+    renderCoursesScreen();
+  });
 
   // Chapter select all / none
   $('btn-chapters-all').addEventListener('click', () => {
@@ -601,11 +696,14 @@ function bindEvents() {
   const modal = $('modal-progress');
   const statusMsg = $('modal-status-msg');
 
-  $('btn-open-progress').addEventListener('click', () => {
+  const openModal = () => {
     sound.playClick();
     statusMsg.classList.add('hidden');
     modal.classList.remove('hidden');
-  });
+  };
+
+  $('btn-open-progress-courses').addEventListener('click', openModal);
+  $('btn-open-progress').addEventListener('click', openModal);
 
   $('btn-close-modal').addEventListener('click', () => {
     sound.playClick();
@@ -618,7 +716,7 @@ function bindEvents() {
 
   $('btn-export-json').addEventListener('click', () => {
     sound.playClick();
-    exportProgressToFile(state.progress);
+    exportStoreToFile(state.store);
     statusMsg.textContent = '✅ File progress berhasil di-export!';
     statusMsg.style.color = 'var(--duo-green-dark)';
     statusMsg.classList.remove('hidden');
@@ -629,12 +727,13 @@ function bindEvents() {
     if (!file) return;
     try {
       const text = await file.text();
-      const imported = parseImportedProgress(text);
-      state.progress = imported;
-      saveProgress(state.progress);
-      sound.setMuted(Boolean(state.progress.muted));
+      const imported = parseImportedStore(text);
+      state.store = imported;
+      saveStore(state.store);
+      sound.setMuted(Boolean(state.store.muted));
       syncSoundIcons();
-      renderHome();
+      if (state.activeDeckId) renderHome();
+      else renderCoursesScreen();
       sound.playCorrect();
       statusMsg.textContent = '✅ Progress berhasil di-import!';
       statusMsg.style.color = 'var(--duo-green-dark)';
@@ -650,10 +749,11 @@ function bindEvents() {
   });
 
   $('btn-reset-progress').addEventListener('click', () => {
-    if (!confirm('Yakin ingin menghapus semua progress latihan?')) return;
-    state.progress = resetProgress();
+    if (!confirm('Yakin ingin menghapus semua progress UTS & UAS?')) return;
+    state.store = resetAllProgress();
     sound.playClick();
-    renderHome();
+    if (state.activeDeckId) renderHome();
+    else renderCoursesScreen();
     statusMsg.textContent = '🗑️ Semua progress telah direset.';
     statusMsg.style.color = 'var(--text-muted)';
     statusMsg.classList.remove('hidden');
@@ -662,31 +762,29 @@ function bindEvents() {
 
 // ==================== INIT ====================
 async function init() {
-  sound.setMuted(Boolean(state.progress.muted));
+  sound.setMuted(Boolean(state.store.muted));
   syncSoundIcons();
   bindEvents();
 
   try {
-    const res = await fetch('./question.json', { cache: 'no-cache' });
+    const res = await fetch('./courses.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    state.bank = await res.json();
+    state.catalog = await res.json();
 
-    if (state.bank.meta?.title) $('app-title').textContent = state.bank.meta.title;
-    if (state.bank.meta?.subtitle) $('app-subtitle').textContent = state.bank.meta.subtitle;
-
-    // Select all chapters by default
-    state.bank.chapters.forEach((c) => state.selectedChapters.add(c.id));
-    renderHome();
+    const hashDeck = window.location.hash.replace('#', '');
+    if (hashDeck && state.catalog.decks.some((d) => d.id === hashDeck)) {
+      await openDeck(hashDeck);
+    } else {
+      await renderCoursesScreen();
+    }
   } catch (err) {
-    $('chapter-list').innerHTML = `
+    $('course-deck-list').innerHTML = `
       <div style="padding:16px;border-radius:14px;background:#FFDFE0;color:#A81C1C;font-weight:700;font-size:14px;">
-        Gagal memuat <code>question.json</code> (${err.message}).<br/>
-        Pastikan kamu membuka aplikasi melalui server lokal atau GitHub Pages.
+        Gagal memuat <code>courses.json</code> (${err.message}).
       </div>
     `;
   }
 
-  // Register offline Service Worker
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }

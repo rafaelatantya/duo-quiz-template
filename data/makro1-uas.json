@@ -1,0 +1,496 @@
+{
+  "meta": {
+    "id": "makro1-uas",
+    "title": "Teori Makroekonomi I — UAS",
+    "subtitle": "EKO203 • Bank Soal UAS IPB University"
+  },
+  "chapters": [
+    {
+      "id": "uas-bab-1",
+      "title": "Bab 1: Model IS-LM & Kebijakan (Tertutup)",
+      "description": "Kurva IS, kurva LM, crowding out, multiplier, kebijakan fiskal & moneter"
+    },
+    {
+      "id": "uas-bab-2",
+      "title": "Bab 2: Mundell-Fleming & Kurs",
+      "description": "Kurs mengambang vs tetap, arus modal, tarif impor, dan premi risiko"
+    },
+    {
+      "id": "uas-bab-3",
+      "title": "Bab 3: Model AD-AS & Guncangan Ekonomi",
+      "description": "Kemiringan AD & AS, guncangan pandemi/supply shock, dan penyesuaian jangka panjang"
+    },
+    {
+      "id": "uas-bab-4",
+      "title": "Bab 4: Kurva Phillips, Siklus & Pertumbuhan",
+      "description": "Trade-off inflasi-pengangguran, ekspansi/resesi, dan pertumbuhan jangka panjang"
+    }
+  ],
+  "questions": [
+    {
+      "id": "uas-mc-1",
+      "chapterId": "uas-bab-2",
+      "type": "single_choice",
+      "prompt": "Pada negara yang menganut nilai kurs mengambang (floating), saat bank sentral menurunkan reserve requirement (GWM):",
+      "hint": "Penurunan GWM adalah ekspansi moneter: M naik → r turun → arus modal keluar (capital outflow) → kurs terdepresiasi → NX naik.",
+      "options": [
+        "Jumlah uang beredar akan meningkat",
+        "Suku bunga domestik akan turun",
+        "Adanya capital flight akan mendepresiasi rupiah sehingga net ekspor naik",
+        "Semua jawaban benar"
+      ],
+      "answer": 3,
+      "explanation": "Semua jawaban benar. Penurunan GWM meningkatkan jumlah uang beredar, menekan suku bunga domestik, memicu arus modal keluar yang mendepresiasi mata uang, sehingga ekspor netto meningkat."
+    },
+    {
+      "id": "uas-mc-2",
+      "chapterId": "uas-bab-3",
+      "type": "single_choice",
+      "prompt": "Pandemi Covid-19 menyebabkan masalah kesehatan masyarakat yang mengguncang AD dan AS sekaligus. Hal tersebut menimbulkan dampak terhadap ekonomi Indonesia, KECUALI:",
+      "hint": "Saat pandemi pendapatan turun dan konsumsi/aktivitas ekonomi terganggu; periksa mana yang bukan dampak langsung kontraksi AD & AS.",
+      "options": [
+        "Penurunan AD menyebabkan para produsen RI menyesuaikan produksinya sehingga AS mengalami penurunan",
+        "Penurunan pertumbuhan ekonomi Tiongkok dan negara terdampak Covid sehingga menyebabkan AD RI mengalami penurunan",
+        "PDB dan inflasi mengalami penurunan",
+        "Peningkatan tabungan masyarakat"
+      ],
+      "answer": 3,
+      "explanation": "Guncangan negatif AD-AS akibat pandemi menekan output (PDB), ekspor, dan produksi, bukan mendorong peningkatan tabungan masyarakat secara agregat."
+    },
+    {
+      "id": "uas-mc-3",
+      "chapterId": "uas-bab-1",
+      "type": "single_choice",
+      "prompt": "Kebijakan moneter ekspansif dalam jangka pendek akan menyebabkan suku bunga dan investasi berubah sebagai berikut:",
+      "hint": "Ekspansi moneter menggeser kurva LM ke kanan.",
+      "options": [
+        "Menurun, meningkat",
+        "Meningkat, menurun",
+        "Meningkat, meningkat",
+        "Menurun, menurun"
+      ],
+      "answer": 0,
+      "explanation": "Kebijakan moneter ekspansif menggeser LM ke kanan sehingga suku bunga (r) MENURUN dan investasi (I) MENINGKAT."
+    },
+    {
+      "id": "uas-mc-4",
+      "chapterId": "uas-bab-1",
+      "type": "single_choice",
+      "prompt": "Dalam model IS-LM perekonomian tertutup, ekspansi fiskal akan menghasilkan keseimbangan pada:",
+      "hint": "Ekspansi fiskal menggeser kurva IS ke kanan sepanjang kurva LM yang miring ke atas.",
+      "options": [
+        "Tingkat pendapatan nasional (Y) dan tingkat suku bunga (r) lebih tinggi",
+        "Tingkat pendapatan nasional (Y) dan tingkat suku bunga (r) lebih rendah",
+        "Tingkat pendapatan nasional (Y) lebih tinggi dan tingkat suku bunga (r) lebih rendah",
+        "Tingkat pendapatan nasional (Y) lebih rendah dan tingkat suku bunga (r) lebih tinggi"
+      ],
+      "answer": 0,
+      "explanation": "Pergeseran IS ke kanan meningkatkan pendapatan nasional (Y) sekaligus meningkatkan suku bunga (r)."
+    },
+    {
+      "id": "uas-mc-5",
+      "chapterId": "uas-bab-4",
+      "type": "single_choice",
+      "prompt": "Diketahui fungsi produksi per pekerja y = Ak, di mana A adalah konstanta yang bernilai positif. Oleh karena itu, nilai marginal product of capital (MPK):",
+      "hint": "Turunan pertama y = Ak terhadap k adalah dy/dk = A (konstanta).",
+      "options": [
+        "Meningkat ketika k meningkat",
+        "Konstan ketika k meningkat",
+        "Menurun ketika k meningkat",
+        "Tidak dapat ditentukan"
+      ],
+      "answer": 1,
+      "explanation": "Karena y = Ak (model pertumbuhan endogen AK), maka MPK = dy/dk = A yang bernilai KONSTAN ketika k meningkat."
+    },
+    {
+      "id": "uas-mc-6",
+      "chapterId": "uas-bab-4",
+      "type": "single_choice",
+      "prompt": "Menurut teori pertumbuhan Solow, peningkatan standar kehidupan masyarakat secara persisten (berkelanjutan dalam jangka panjang) hanya dapat disebabkan oleh:",
+      "hint": "Akumulasi modal saja akhirnya berhenti di steady state; apa yang bisa terus menggeser output per pekerja?",
+      "options": [
+        "Tingkat tabungan",
+        "Pertumbuhan populasi",
+        "Akumulasi kapital",
+        "Kemajuan teknologi"
+      ],
+      "answer": 3,
+      "explanation": "Dalam Model Solow, hanya kemajuan teknologi (g) yang mampu menghasilkan pertumbuhan output per pekerja dan standar hidup secara persisten."
+    },
+    {
+      "id": "uas-mc-7",
+      "chapterId": "uas-bab-4",
+      "type": "single_choice",
+      "prompt": "Peningkatan dari penjualan retail secara terus-menerus adalah indikasi dari:",
+      "hint": "Penjualan ritel mencerminkan kuatnya konsumsi rumah tangga.",
+      "options": [
+        "Perekonomian menuju titik lembah",
+        "Resesi perekonomian",
+        "Ekspansi di dalam perekonomian",
+        "Perekonomian under capacity"
+      ],
+      "answer": 2,
+      "explanation": "Kenaikan penjualan ritel secara konsisten menunjukkan menguatnya permintaan agregat dan fase ekspansi ekonomi."
+    },
+    {
+      "id": "uas-mc-8",
+      "chapterId": "uas-bab-3",
+      "type": "single_choice",
+      "prompt": "Bank Indonesia telah menurunkan suku bunga acuan BI 7-Days Reverse Repo Rate (BI7DRRR) menjadi 3,5% untuk mengatasi resesi akibat pandemi Covid-19. Hal tersebut diharapkan akan:",
+      "hint": "Penurunan suku bunga acuan adalah ekspansi moneter yang menggeser kurva AD ke kanan.",
+      "options": [
+        "Meningkatkan tingkat harga dan exchange rate",
+        "Meningkatkan pendapatan nasional dan exchange rate",
+        "Meningkatkan pendapatan nasional dan tingkat harga",
+        "Meningkatkan investasi dan pengangguran"
+      ],
+      "answer": 2,
+      "explanation": "Ekspansi moneter menggeser kurva AD ke kanan, sehingga meningkatkan pendapatan nasional (Y) dan tingkat harga (P)."
+    },
+    {
+      "id": "uas-mc-9",
+      "chapterId": "uas-bab-2",
+      "type": "single_choice",
+      "prompt": "Jika suku bunga pasar uang domestik (JIBOR) lebih tinggi daripada suku bunga internasional (LIBOR), dengan asumsi yang lain tetap, maka akan terjadi:",
+      "hint": "Imbal hasil aset domestik lebih menarik bagi investor luar negeri.",
+      "options": [
+        "Akan terjadi peningkatan capital inflow ke Indonesia",
+        "Akan terjadi peningkatan investasi",
+        "Akan terjadi peningkatan capital outflow dari Indonesia",
+        "Nilai tukar Rupiah akan melemah terhadap Dolar"
+      ],
+      "answer": 0,
+      "explanation": "Ketika suku bunga domestik lebih tinggi dari suku bunga internasional, investor asing tertarik membeli aset domestik sehingga terjadi capital inflow ke Indonesia."
+    },
+    {
+      "id": "uas-mc-10",
+      "chapterId": "uas-bab-1",
+      "type": "single_choice",
+      "prompt": "Jika diketahui Fungsi Konsumsi: C = 40 + 0,6Y (dalam milyar rupiah) dan Fungsi Investasi: I = 80 − 4r. Berdasarkan fungsi-fungsi tersebut akan diperoleh fungsi IS berikut:",
+      "hint": "Gunakan keseimbangan Y = C + I → Y = 40 + 0,6Y + 80 − 4r → 0,4Y = 120 − 4r.",
+      "options": [
+        "Y = 300 − r",
+        "Y = 300 − 10r",
+        "Y = 200 − 10r",
+        "Y = 100 − r"
+      ],
+      "answer": 1,
+      "explanation": "Y = (40 + 0,6Y) + (80 − 4r) ⇒ 0,4Y = 120 − 4r ⇒ Y = 300 − 10r."
+    },
+    {
+      "id": "uas-mc-11",
+      "chapterId": "uas-bab-3",
+      "type": "single_choice",
+      "prompt": "Kebijakan ekspansi moneter akan memberikan dampak sebagai berikut:",
+      "hint": "Dari MV = PY, ketika M naik pada setiap tingkat harga P, output yang diminta (Y) meningkat.",
+      "options": [
+        "Peningkatan jumlah uang beredar akan menggeser kurva permintaan agregat ke kanan karena untuk setiap tingkat harga, jumlah barang yang diminta meningkat",
+        "Penurunan jumlah uang beredar akan menggeser kurva permintaan agregat ke kiri karena ketika harga mengalami peningkatan jumlah barang yang diminta meningkat",
+        "Peningkatan jumlah uang beredar akan menggeser kurva permintaan agregat ke kanan karena ketika harga mengalami penurunan jumlah barang yang diminta meningkat",
+        "Penurunan jumlah uang beredar akan menggeser kurva permintaan agregat ke kiri karena ketika harga mengalami peningkatan jumlah barang yang diminta menurun"
+      ],
+      "answer": 0,
+      "explanation": "Ekspansi moneter meningkatkan M sehingga pada setiap tingkat harga (P), keseimbangan uang riil (M/P) lebih tinggi dan menggeser kurva AD ke kanan."
+    },
+    {
+      "id": "uas-mc-12",
+      "chapterId": "uas-bab-1",
+      "type": "single_choice",
+      "prompt": "Berdasarkan teori kuantitas uang, hasil dari bank sentral melakukan kebijakan operasi pasar terbuka untuk MEMBELI surat berharga dari masyarakat adalah:",
+      "hint": "Membeli surat berharga menyuntikkan uang ke masyarakat (M naik), yang mendorong permintaan dan output jangka pendek.",
+      "options": [
+        "Mendorong pertumbuhan ekonomi dan perluasan kesempatan kerja",
+        "Mendorong pertumbuhan ekonomi dan penurunan tingkat inflasi",
+        "Menekan pertumbuhan ekonomi dan inflasi",
+        "Menekan pertumbuhan ekonomi dan meningkatkan suku bunga"
+      ],
+      "answer": 0,
+      "explanation": "Operasi pasar terbuka dengan membeli surat berharga menambah jumlah uang beredar (ekspansi moneter), mendorong pertumbuhan ekonomi dan perluasan kesempatan kerja."
+    },
+    {
+      "id": "uas-mc-13",
+      "chapterId": "uas-bab-3",
+      "type": "single_choice",
+      "prompt": "Perbedaan output nasional kondisi mapan (natural level) dengan aktual dapat terjadi karena:",
+      "hint": "Dalam model AS jangka pendek (sticky price/imperfect info) maupun guncangan cuaca/supply shock (El Nino/La Nina), output aktual bisa menyimpang dari output natural.",
+      "options": [
+        "Perbedaan harga aktual dan ekspektasi",
+        "Kondisi La Nina",
+        "Kondisi El Nino",
+        "Semua jawaban benar"
+      ],
+      "answer": 3,
+      "explanation": "Penyimpangan output aktual dari tingkat alamiahnya dapat disebabkan oleh perbedaan harga aktual vs ekspektasi maupun guncangan penawaran seperti El Nino dan La Nina."
+    },
+    {
+      "id": "uas-mc-14",
+      "chapterId": "uas-bab-2",
+      "type": "single_choice",
+      "prompt": "Pada kondisi perekonomian terbuka kecil dan kurs tetap (fixed exchange rate), penurunan tarif impor menyebabkan:",
+      "hint": "Penurunan tarif impor meningkatkan impor → NX turun → IS* bergeser ke kiri → tekanan depresiasi → BI menyerap rupiah (money supply turun) → LM* bergeser ke kiri → Y turun.",
+      "options": [
+        "Pendapatan nasional menurun karena penguatan nilai tukar diikuti dengan penurunan money supply",
+        "Pendapatan nasional meningkat karena penguatan nilai tukar diikuti dengan peningkatan money supply",
+        "Pendapatan nasional meningkat karena pelemahan nilai tukar diikuti dengan peningkatan money supply",
+        "Pendapatan nasional menurun karena pelemahan nilai tukar diikuti dengan penurunan money supply"
+      ],
+      "answer": 3,
+      "explanation": "Penurunan tarif impor menggeser IS* ke kiri sehingga kurs tertekan melemah. Untuk menjaga kurs tetap, bank sentral menjual valas/menyerap rupiah (money supply turun), menggeser LM* ke kiri sehingga Y turun."
+    },
+    {
+      "id": "uas-mc-15",
+      "chapterId": "uas-bab-3",
+      "type": "single_choice",
+      "prompt": "Kemiringan kurva AS yang positif menunjukkan tiga kemungkinan kondisi makroekonomi, KECUALI:",
+      "hint": "Kurva AS mengaitkan tingkat harga (P) dan output (Y) — bukan neraca pembayaran.",
+      "options": [
+        "Defisit neraca pembayaran",
+        "Resesi atau krisis",
+        "Kondisi kerja penuh",
+        "Tekanan inflasi"
+      ],
+      "answer": 0,
+      "explanation": "Kurva AS menggambarkan hubungan output (resesi, kerja penuh) dan tingkat harga (tekanan inflasi), bukan defisit neraca pembayaran."
+    },
+    {
+      "id": "uas-mc-16",
+      "chapterId": "uas-bab-3",
+      "type": "single_choice",
+      "prompt": "Dalam jangka pendek, hubungan positif tingkat harga dan pendapatan nasional (kurva SRAS miring ke atas) dapat diterangkan oleh model-model berikut, KECUALI:",
+      "hint": "Tiga model klasik penjelas SRAS miring ke atas di Mankiw: Sticky-Wage, Sticky-Price, dan Imperfect-Information.",
+      "options": [
+        "Informasi tidak sempurna (imperfect information)",
+        "Persaingan tidak sempurna",
+        "Harga yang kaku (sticky prices)",
+        "Upah yang kaku (sticky wages)"
+      ],
+      "answer": 1,
+      "explanation": "Tiga penjelasan utama kemiringan positif SRAS adalah sticky wages, sticky prices, dan imperfect information — bukan persaingan tidak sempurna semata."
+    },
+    {
+      "id": "uas-mc-17",
+      "chapterId": "uas-bab-4",
+      "type": "single_choice",
+      "prompt": "Analisis dari Kurva Phillips menyatakan bahwa apabila pembuat kebijakan ingin menurunkan pengangguran di jangka pendek maka permintaan agregat bergeser ke ____ dengan trade-off ____ inflasi.",
+      "hint": "Menurunkan pengangguran butuh ekspansi AD (geser ke kanan), yang memicu kenaikan inflasi.",
+      "options": [
+        "kiri; penurunan",
+        "kanan; peningkatan",
+        "kiri; peningkatan",
+        "kanan; penurunan"
+      ],
+      "answer": 1,
+      "explanation": "Untuk menurunkan pengangguran jangka pendek, kurva AD digeser ke KANAN, dengan trade-off PENINGKATAN inflasi."
+    },
+    {
+      "id": "uas-mc-18",
+      "chapterId": "uas-bab-2",
+      "type": "single_choice",
+      "prompt": "Pada kondisi perekonomian terbuka kecil dan kurs tetap (fixed exchange rate), adanya ekspansi fiskal akan menyebabkan:",
+      "hint": "Ekspansi fiskal menggeser IS* ke kanan → kurs tertekan menguat → pialang menjual dolar ke BI untuk dapat rupiah → M naik → LM* geser kanan → Y meningkat.",
+      "options": [
+        "Pendapatan nasional menurun karena para pialang akan membeli dolar kepada BI ketika kurs melemah",
+        "Pendapatan nasional menurun karena para pialang akan menjual dolar kepada BI ketika kurs melemah",
+        "Pendapatan nasional meningkat karena para pialang akan membeli dolar kepada BI ketika kurs menguat",
+        "Pendapatan nasional meningkat karena para pialang akan menjual dolar kepada BI ketika kurs menguat"
+      ],
+      "answer": 3,
+      "explanation": "Ekspansi fiskal menekan kurs menguat; pialang menjual dolar ke BI untuk memperoleh rupiah sehingga jumlah uang beredar (M) naik, LM* bergeser ke kanan, dan Y meningkat."
+    },
+    {
+      "id": "uas-mc-19",
+      "chapterId": "uas-bab-3",
+      "type": "single_choice",
+      "prompt": "Guncangan pada agregat supply jangka pendek karena kondisi pandemi Covid-19, lalu adanya kebijakan mempertahankan agregat demand, dalam jangka panjang kondisi ekonomi akan kembali pada kondisi full employment yang diikuti dengan:",
+      "hint": "Jika AD dipertahankan tetap (tidak diakomodasi ekspansi), ekonomi kembali ke full employment lewat penurunan upah dan harga (SRAS bergeser kembali ke bawah).",
+      "options": [
+        "Tingkat harga output yang lebih rendah karena dalam jangka panjang karena adanya penurunan tingkat upah",
+        "Tingkat harga output yang relatif tinggi karena dalam jangka panjang informasi sempurna, semua masyarakat menyadari stagflasi, tenaga kerja meminta upah yang tinggi sehingga harga input atau output relatif tinggi",
+        "Tingkat harga output yang relatif rendah karena dalam jangka panjang informasi sempurna, semua masyarakat menyadari kondisi ekonomi tidak stabil sehingga semua harga input relatif rendah",
+        "Tingkat harga output yang relatif tinggi karena dalam jangka panjang informasi sempurna, semua masyarakat menyadari kondisi ekonomi tidak stabil sehingga semua harga input relatif tinggi"
+      ],
+      "answer": 0,
+      "explanation": "Bila AD dipertahankan konstan setelah adverse supply shock, pengangguran yang tinggi menekan upah dan harga turun dalam jangka panjang sehingga SRAS bergeser kembali ke bawah menuju full employment dengan harga lebih rendah."
+    },
+    {
+      "id": "uas-tf-1",
+      "chapterId": "uas-bab-1",
+      "type": "true_false",
+      "prompt": "Berdasarkan analisis model IS-LM di perekonomian tertutup, perubahan pada salah satu variabel di pasar barang akan menyebabkan pergeseran pada kurva IS, sedangkan perubahan pada money supply di pasar uang akan menyebabkan pergeseran pada kurva LM yang pada akhirnya akan berdampak pada pergeseran kurva agregat supply.",
+      "hint": "Model IS-LM menurunkan kurva Permintaan Agregat (AD), bukan Penawaran Agregat (AS).",
+      "answer": false,
+      "explanation": "Salah. Pergeseran kurva IS maupun LM berdampak pada pergeseran kurva Permintaan Agregat (AD), bukan Penawaran Agregat (AS)."
+    },
+    {
+      "id": "uas-tf-2",
+      "chapterId": "uas-bab-1",
+      "type": "true_false",
+      "prompt": "Jika investasi lebih responsif terhadap perubahan suku bunga, efek crowding out akan lebih besar, oleh karena itu kebijakan fiskal ekspansif akan kurang efektif dalam meningkatkan Produk Domestik Bruto (PDB).",
+      "hint": "Semakin sensitif investasi terhadap r, semakin besar penurunan I saat r naik akibat ekspansi fiskal.",
+      "answer": true,
+      "explanation": "Benar. Investasi yang sangat sensitif terhadap suku bunga membuat kenaikan r akibat ekspansi fiskal memangkas investasi lebih banyak (crowding out besar), sehingga efektivitas kebijakan fiskal berkurang."
+    },
+    {
+      "id": "uas-tf-3",
+      "chapterId": "uas-bab-1",
+      "type": "true_false",
+      "prompt": "Adanya pandemi Covid-19 yang melanda dunia berakibat pada berkontraksinya perekonomian. Dalam rangka pemulihan perekonomian, pemerintah di semua negara termasuk Indonesia melakukan kebijakan fiskal maupun moneter yang bersifat ekspansif melalui peningkatan G dan penurunan pajak.",
+      "hint": "Peningkatan G dan penurunan pajak adalah instrumen kebijakan FISKAL (bukan moneter).",
+      "answer": false,
+      "explanation": "Salah. Peningkatan G dan penurunan pajak adalah instrumen kebijakan FISKAL ekspansif, bukan kebijakan moneter (kebijakan moneter dilakukan bank sentral lewat suku bunga/uang beredar)."
+    },
+    {
+      "id": "uas-tf-4",
+      "chapterId": "uas-bab-1",
+      "type": "true_false",
+      "prompt": "Peningkatan transfer payment pada pendekatan IS-LM di perekonomian tertutup akan mendorong peningkatan suku bunga domestik.",
+      "hint": "Kenaikan transfer payment menaikkan pendapatan disposabel → konsumsi C naik → IS bergeser ke kanan → Y dan r naik.",
+      "answer": true,
+      "explanation": "Benar. Peningkatan transfer payment meningkatkan pendapatan disposabel dan konsumsi, menggeser kurva IS ke kanan sehingga suku bunga domestik (r) naik."
+    },
+    {
+      "id": "uas-tf-5",
+      "chapterId": "uas-bab-3",
+      "type": "true_false",
+      "prompt": "Pada model wage rigidity (sticky wage), peningkatan tingkat harga akan menurunkan upah riil, perusahaan mempekerjakan tenaga kerja lebih banyak sehingga output meningkat.",
+      "hint": "Upah riil = W/P. Jika W kaku dan P naik, W/P turun sehingga tenaga kerja lebih murah bagi perusahaan.",
+      "answer": true,
+      "explanation": "Benar. Saat upah nominal (W) kaku, kenaikan P menurunkan upah riil (W/P), mendorong perusahaan merekrut lebih banyak pekerja dan menaikkan output."
+    },
+    {
+      "id": "uas-tf-6",
+      "chapterId": "uas-bab-1",
+      "type": "true_false",
+      "prompt": "Pada kondisi ekonomi sedang mengalami kontraksi, pemerintah melakukan kebijakan fiskal dengan penurunan pajak. Apabila Bank Sentral mempertahankan penawaran uang konstan, maka akan menyebabkan tingkat suku bunga dan pendapatan nasional menurun.",
+      "hint": "Penurunan pajak menggeser IS ke kanan dengan LM tetap.",
+      "answer": false,
+      "explanation": "Salah. Penurunan pajak menggeser kurva IS ke kanan; dengan LM konstan, tingkat suku bunga (r) dan pendapatan nasional (Y) justru MENINGKAT."
+    },
+    {
+      "id": "uas-tf-7",
+      "chapterId": "uas-bab-1",
+      "type": "true_false",
+      "prompt": "Pada kondisi perekonomian suatu negara di mana Bank Sentral mempertahankan pendapatan (Y) tetap, jika pemerintah melakukan kebijakan fiskal kontraktif dengan peningkatan pajak, maka Bank Sentral juga akan melakukan kebijakan moneter ekspansif.",
+      "hint": "Peningkatan pajak menggeser IS ke kiri (Y turun). Untuk mengembalikan Y ke level semula, LM harus digeser ke kanan (moneter ekspansif).",
+      "answer": true,
+      "explanation": "Benar. Untuk mengimbangi penurunan Y akibat kenaikan pajak (IS geser kiri), Bank Sentral perlu menggeser LM ke kanan melalui kebijakan moneter ekspansif."
+    },
+    {
+      "id": "uas-tf-8",
+      "chapterId": "uas-bab-1",
+      "type": "true_false",
+      "prompt": "Untuk keluar dari resesi akibat pandemi, pemerintah melakukan kebijakan fiskal ekspansif dengan meningkatkan pajak.",
+      "hint": "Meningkatkan pajak adalah kebijakan fiskal KONTRAKTIF, bukan ekspansif.",
+      "answer": false,
+      "explanation": "Salah. Kebijakan fiskal ekspansif dilakukan dengan MENURUNKAN pajak atau menaikkan belanja pemerintah, bukan menaikkan pajak."
+    },
+    {
+      "id": "uas-tf-9",
+      "chapterId": "uas-bab-1",
+      "type": "true_false",
+      "prompt": "Pembelian Surat Berharga Negara (SBN) dan penurunan Giro Wajib Minimum (GWM) akan meningkatkan money supply dan menggeser kurva LM ke kanan.",
+      "hint": "Keduanya adalah instrumen kebijakan moneter ekspansif.",
+      "answer": true,
+      "explanation": "Benar. Pembelian SBN oleh bank sentral dan penurunan GWM menambah jumlah uang beredar (M) dan menggeser kurva LM ke kanan."
+    },
+    {
+      "id": "uas-tf-10",
+      "chapterId": "uas-bab-2",
+      "type": "true_false",
+      "prompt": "Pada perekonomian terbuka, depresiasi nilai tukar rupiah merupakan dampak kebijakan fiskal ekspansif.",
+      "hint": "Dalam model Mundell-Fleming, ekspansi fiskal menaikkan permintaan uang/suku bunga, memicu capital inflow, sehingga kurs menguat (apresiasi).",
+      "answer": false,
+      "explanation": "Salah. Kebijakan fiskal ekspansif pada perekonomian terbuka cenderung menyebabkan APRESIASI nilai tukar (bukan depresiasi) karena memicu arus modal masuk."
+    },
+    {
+      "id": "uas-tf-11",
+      "chapterId": "uas-bab-2",
+      "type": "true_false",
+      "prompt": "Pada kondisi perekonomian terbuka kecil dan kurs mengambang (floating exchange rate), kebijakan moneter merupakan kebijakan yang efektif dalam mempengaruhi pertumbuhan ekonomi (output).",
+      "hint": "Pada kurs mengambang, LM* bergeser ke kanan → kurs terdepresiasi → NX naik → Y meningkat.",
+      "answer": true,
+      "explanation": "Benar. Dalam model Mundell-Fleming dengan kurs mengambang, kebijakan moneter sangat efektif memengaruhi output melalui saluran nilai tukar dan ekspor netto."
+    },
+    {
+      "id": "uas-tf-12",
+      "chapterId": "uas-bab-1",
+      "type": "true_false",
+      "prompt": "Peningkatan nilai MPC suatu negara akan mengakibatkan peningkatan nilai multiplier.",
+      "hint": "Ingat rumus multiplier belanja pemerintah: 1 / (1 − MPC).",
+      "answer": true,
+      "explanation": "Benar. Semakin besar MPC, penyebut (1 − MPC) semakin kecil sehingga nilai multiplier 1/(1 − MPC) semakin besar."
+    },
+    {
+      "id": "uas-tf-13",
+      "chapterId": "uas-bab-3",
+      "type": "true_false",
+      "prompt": "Pada saat keseimbangan jangka panjang, harga tidak fleksibel merespon gejolak perekonomian pertumbuhan ekonomi.",
+      "hint": "Harga kaku (sticky) terjadi di jangka pendek; bagaimana sifat harga di jangka panjang?",
+      "answer": false,
+      "explanation": "Salah. Dalam jangka panjang, harga bersifat FLEKSIBEL sepenuhnya sehingga kurva LRAS berbentuk vertikal pada output tingkat alamiah."
+    },
+    {
+      "id": "uas-tf-14",
+      "chapterId": "uas-bab-2",
+      "type": "true_false",
+      "prompt": "Pada model Mundell-Fleming, kebijakan fiskal tidak mempengaruhi pendapatan nasional di bawah nilai tukar mengambang. Ekspansi fiskal menyebabkan mata uang terapresiasi sehingga menurunkan ekspor neto dan menghapus dampak ekspansioner terhadap pendapatan agregat.",
+      "hint": "Ingat mekanisme IS* geser kanan dengan LM* vertikal pada kurs mengambang.",
+      "answer": true,
+      "explanation": "Benar. Pada kurs mengambang (LM* vertikal), ekspansi fiskal hanya menaikkan kurs (apresiasi) yang menurunkan NX persis sebesar dorongan fiskal, sehingga Y tidak berubah."
+    },
+    {
+      "id": "uas-tf-15",
+      "chapterId": "uas-bab-2",
+      "type": "true_false",
+      "prompt": "Pada kondisi perekonomian terbuka kecil dan kurs tetap (fixed exchange rate), adanya ekspansi fiskal pada tahap awal menyebabkan kurs menguat karena terjadi capital inflow.",
+      "hint": "IS* bergeser ke kanan menciptakan tekanan apresiasi kurs sebelum bank sentral melakukan intervensi.",
+      "answer": true,
+      "explanation": "Benar. Pada tahap awal, ekspansi fiskal memicu tekanan kenaikan suku bunga dan capital inflow sehingga mendorong penguatan kurs sebelum BI menambah money supply."
+    },
+    {
+      "id": "uas-tf-16",
+      "chapterId": "uas-bab-3",
+      "type": "true_false",
+      "prompt": "Era revolusi digital 4.0 secara umum meningkatkan permintaan terhadap barang dan jasa yang kemudian menyebabkan kondisi ekonomi booming dalam jangka pendek, sementara dalam jangka panjang adanya penyesuaian/kontraksi menyebabkan kondisi ekonomi kembali pada kondisi full employment pada tingkat harga yang relatif tinggi.",
+      "hint": "Pergeseran AD ke kanan menciptakan boom jangka pendek, lalu dalam jangka panjang SRAS bergeser ke atas kembali ke full employment dengan P lebih tinggi.",
+      "answer": true,
+      "explanation": "Benar. Lonjakan AD menciptakan boom jangka pendek; dalam jangka panjang ekonomi kembali ke full employment dengan tingkat harga yang lebih tinggi."
+    },
+    {
+      "id": "uas-tf-17",
+      "chapterId": "uas-bab-3",
+      "type": "true_false",
+      "prompt": "Dalam kondisi pandemi Covid-19 yang disertai PPKM, menyebabkan terjadinya guncangan pada agregat suplai jangka pendek, sehingga dalam jangka pendek terjadi stagflasi dan pengangguran yang tinggi.",
+      "hint": "Adverse supply shock menggeser SRAS ke atas/kiri: output turun (pengangguran naik) dan harga naik (stagflasi).",
+      "answer": true,
+      "explanation": "Benar. Pembatasan aktivitas (PPKM) mengganggu sisi penawaran (adverse supply shock), yang secara teoritis memicu stagflasi dan tingginya pengangguran."
+    },
+    {
+      "id": "uas-tf-18",
+      "chapterId": "uas-bab-3",
+      "type": "true_false",
+      "prompt": "Kurva agregat demand berslope negatif karena tingkat money supply (M) tetap sehingga untuk tingkat harga yang lebih rendah maka keseimbangan uang riilnya (M/P) juga lebih rendah yang berarti volume transaksinya lebih tinggi.",
+      "hint": "Jika M tetap dan P lebih RENDAH, apakah M/P menjadi lebih rendah atau lebih TINGGI?",
+      "answer": false,
+      "explanation": "Salah. Jika M tetap dan P lebih rendah, maka keseimbangan uang riil (M/P) menjadi lebih TINGGI (bukan lebih rendah), yang mendorong volume transaksi dan output lebih tinggi."
+    },
+    {
+      "id": "uas-tf-19",
+      "chapterId": "uas-bab-2",
+      "type": "true_false",
+      "prompt": "Pada small open economy, ketidakpastian dapat menyebabkan kenaikan premi risiko yang menyebabkan tingkat suku bunga domestik naik dan mata uang negara itu terdepresiasi.",
+      "hint": "Kenaikan premi risiko θ menaikkan r = r* + θ, menurunkan investasi & permintaan uang, serta memicu depresiasi kurs.",
+      "answer": true,
+      "explanation": "Benar. Kenaikan premi risiko meningkatkan suku bunga domestik (r = r* + θ), menurunkan permintaan uang dan investasi, serta menyebabkan depresiasi mata uang."
+    },
+    {
+      "id": "uas-tf-20",
+      "chapterId": "uas-bab-3",
+      "type": "true_false",
+      "prompt": "Kenaikan tarif dasar listrik berpotensi untuk menggeser kurva AS ke kanan bawah dan mendorong peningkatan pengangguran dan menurunkan pertumbuhan ekonomi.",
+      "hint": "Kenaikan biaya energi/listrik adalah adverse supply shock — menggeser AS ke KIRI ATAS, bukan kanan bawah.",
+      "answer": false,
+      "explanation": "Salah. Kenaikan tarif dasar listrik meningkatkan biaya produksi sehingga menggeser kurva SRAS ke KIRI ATAS (bukan kanan bawah), yang menekan output dan menaikkan harga."
+    }
+  ]
+}
