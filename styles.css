@@ -1213,3 +1213,16 @@ html, body {
   color: var(--text-muted);
   white-space: nowrap;
 }
+
+.modal-deck-picker {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-picker-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+}

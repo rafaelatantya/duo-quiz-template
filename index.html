@@ -292,21 +292,26 @@
           <button id="btn-close-modal" class="close-btn" aria-label="Tutup">✕</button>
         </div>
         <p class="modal-desc">
-          Progress UTS dan UAS tersimpan terpisah secara offline di browser ini. Export ke JSON untuk backup atau pindah perangkat.
+          Pilih <strong>1 ujian / mata kuliah</strong> untuk di-export ke file <code>.quiz_atantya</code> atau di-reset. Import file <code>.quiz_atantya</code> hanya memperbarui ujian yang sesuai.
         </p>
+
+        <div class="modal-deck-picker">
+          <label for="select-progress-deck" class="modal-picker-label">Pilih 1 Ujian / Matkul:</label>
+          <select id="select-progress-deck" class="matching-select"></select>
+        </div>
 
         <div class="modal-actions">
           <button id="btn-export-json" class="btn-3d btn-blue btn-block">
-            ⬇️ EXPORT SEMUA PROGRESS (.JSON)
+            ⬇️ EXPORT PROGRESS (.quiz_atantya)
           </button>
 
           <label class="btn-3d btn-outline btn-block file-btn-label">
-            ⬆️ IMPORT PROGRESS (.JSON)
-            <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+            ⬆️ IMPORT PROGRESS (.quiz_atantya)
+            <input type="file" id="input-import-json" accept=".quiz_atantya,application/json,.json" hidden />
           </label>
 
           <button id="btn-reset-progress" class="btn-3d btn-danger-outline btn-block">
-            🗑️ RESET SEMUA PROGRESS
+            🗑️ RESET PROGRESS UJIAN INI
           </button>
         </div>
         <p id="modal-status-msg" class="modal-status-msg hidden"></p>

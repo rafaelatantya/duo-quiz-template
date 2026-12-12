@@ -5,9 +5,9 @@ import {
   getDeckProgress,
   recordAttempt,
   getQuestionStatus,
-  exportStoreToFile,
-  parseImportedStore,
-  resetAllProgress
+  exportSingleDeckToFile,
+  importSingleDeckIntoStore,
+  resetDeckProgress
 } from './storage.js';
 
 // ==================== STATE ====================
@@ -717,6 +717,19 @@ function bindEvents() {
   const openModal = () => {
     sound.playClick();
     statusMsg.classList.add('hidden');
+    const picker = $('select-progress-deck');
+    picker.innerHTML = '';
+    if (state.catalog && state.catalog.decks) {
+      state.catalog.decks.forEach((d) => {
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = `${d.title} (${d.code})`;
+        picker.appendChild(opt);
+      });
+      if (state.activeDeckId) {
+        picker.value = state.activeDeckId;
+      }
+    }
     modal.classList.remove('hidden');
   };
 
@@ -734,8 +747,11 @@ function bindEvents() {
 
   $('btn-export-json').addEventListener('click', () => {
     sound.playClick();
-    exportStoreToFile(state.store);
-    statusMsg.textContent = '✅ File progress berhasil di-export!';
+    const deckId = $('select-progress-deck').value;
+    const deck = state.catalog?.decks.find((d) => d.id === deckId);
+    if (!deck) return;
+    const filename = exportSingleDeckToFile(state.store, deck.id, deck.title);
+    statusMsg.textContent = `✅ Berhasil export: ${filename}`;
     statusMsg.style.color = 'var(--duo-green-dark)';
     statusMsg.classList.remove('hidden');
   });
@@ -745,15 +761,11 @@ function bindEvents() {
     if (!file) return;
     try {
       const text = await file.text();
-      const imported = parseImportedStore(text);
-      state.store = imported;
-      saveStore(state.store);
-      sound.setMuted(Boolean(state.store.muted));
-      syncSoundIcons();
+      const { deckTitle } = importSingleDeckIntoStore(state.store, text);
       if (state.activeDeckId) renderHome();
       else renderCoursesScreen();
       sound.playCorrect();
-      statusMsg.textContent = '✅ Progress berhasil di-import!';
+      statusMsg.textContent = `✅ Progress "${deckTitle}" berhasil di-import!`;
       statusMsg.style.color = 'var(--duo-green-dark)';
       statusMsg.classList.remove('hidden');
     } catch (err) {
@@ -767,12 +779,15 @@ function bindEvents() {
   });
 
   $('btn-reset-progress').addEventListener('click', () => {
-    if (!confirm('Yakin ingin menghapus semua progress UTS & UAS?')) return;
-    state.store = resetAllProgress();
+    const deckId = $('select-progress-deck').value;
+    const deck = state.catalog?.decks.find((d) => d.id === deckId);
+    if (!deck) return;
+    if (!confirm(`Yakin ingin menghapus progress untuk "${deck.title}"?`)) return;
+    resetDeckProgress(state.store, deck.id);
     sound.playClick();
     if (state.activeDeckId) renderHome();
     else renderCoursesScreen();
-    statusMsg.textContent = '🗑️ Semua progress telah direset.';
+    statusMsg.textContent = `🗑️ Progress "${deck.title}" telah direset.`;
     statusMsg.style.color = 'var(--text-muted)';
     statusMsg.classList.remove('hidden');
   });

@@ -1,4 +1,4 @@
-// LocalStorage persistence (per-deck separated) + JSON Export / Import for quiz.atantya.com
+// LocalStorage persistence (per-deck separated) + single-deck .quiz_atantya Export / Import
 const STORAGE_KEY = 'quiz_atantya_progress_v2';
 
 export function getEmptyDeckProgress() {
@@ -82,64 +82,80 @@ export function getQuestionStatus(store, deckId, questionId) {
   return dp.records[questionId].status === 'correct' ? 'correct' : 'wrong';
 }
 
-export function exportStoreToFile(store) {
+function getLocalDateString() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getShortUuid() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID().replace(/-/g, '').slice(0, 8);
+  }
+  return Math.random().toString(16).slice(2, 10).padEnd(8, '0');
+}
+
+// Export ONLY a single deck to [YYYY-MM-DD]_[short_uuid].quiz_atantya
+export function exportSingleDeckToFile(store, deckId, deckTitle = '') {
+  const dp = getDeckProgress(store, deckId);
   const payload = {
     app: 'quiz.atantya.com',
+    format: 'single-deck-v1',
+    deckId,
+    deckTitle,
     exportedAt: new Date().toISOString(),
-    ...store
+    progress: {
+      xp: dp.xp || 0,
+      streak: dp.streak || 0,
+      records: dp.records || {}
+    }
   };
+
+  const filename = `${getLocalDateString()}_${getShortUuid()}.quiz_atantya`;
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const dateStr = new Date().toISOString().slice(0, 10);
   a.href = url;
-  a.download = `quiz-atantya-progress-${dateStr}.json`;
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  return filename;
 }
 
-export function parseImportedStore(jsonText) {
+// Import a single-deck .quiz_atantya file into store (only updates that deckId)
+export function importSingleDeckIntoStore(store, jsonText) {
   const parsed = JSON.parse(jsonText);
-  if (!parsed || typeof parsed !== 'object') {
-    throw new Error('Format file progress tidak valid.');
+  if (!parsed || typeof parsed !== 'object' || !parsed.deckId || !parsed.progress) {
+    throw new Error('File bukan format .quiz_atantya yang valid.');
   }
 
-  const clean = getDefaultStore();
-  clean.muted = Boolean(parsed.muted);
+  const dp = getEmptyDeckProgress();
+  dp.xp = Number.isFinite(parsed.progress.xp) ? parsed.progress.xp : 0;
+  dp.streak = Number.isFinite(parsed.progress.streak) ? parsed.progress.streak : 0;
 
-  if (parsed.decks && typeof parsed.decks === 'object') {
-    for (const [deckId, deckObj] of Object.entries(parsed.decks)) {
-      if (!deckObj || typeof deckObj !== 'object') continue;
-      const dp = getEmptyDeckProgress();
-      dp.xp = Number.isFinite(deckObj.xp) ? deckObj.xp : 0;
-      dp.streak = Number.isFinite(deckObj.streak) ? deckObj.streak : 0;
-      if (deckObj.records && typeof deckObj.records === 'object') {
-        for (const [qId, rec] of Object.entries(deckObj.records)) {
-          if (rec && (rec.status === 'correct' || rec.status === 'wrong')) {
-            dp.records[qId] = {
-              status: rec.status,
-              attempts: Number.isFinite(rec.attempts) ? rec.attempts : 1,
-              wrongCount: Number.isFinite(rec.wrongCount) ? rec.wrongCount : (rec.status === 'wrong' ? 1 : 0),
-              lastAttemptAt: rec.lastAttemptAt || new Date().toISOString()
-            };
-          }
-        }
+  if (parsed.progress.records && typeof parsed.progress.records === 'object') {
+    for (const [qId, rec] of Object.entries(parsed.progress.records)) {
+      if (rec && (rec.status === 'correct' || rec.status === 'wrong')) {
+        dp.records[qId] = {
+          status: rec.status,
+          attempts: Number.isFinite(rec.attempts) ? rec.attempts : 1,
+          wrongCount: Number.isFinite(rec.wrongCount) ? rec.wrongCount : (rec.status === 'wrong' ? 1 : 0),
+          lastAttemptAt: rec.lastAttemptAt || new Date().toISOString()
+        };
       }
-      clean.decks[deckId] = dp;
     }
-  } else {
-    throw new Error('Data deck tidak ditemukan di file JSON.');
   }
 
-  return clean;
-}
-
-export function resetAllProgress() {
-  const fresh = getDefaultStore();
-  saveStore(fresh);
-  return fresh;
+  store.decks[parsed.deckId] = dp;
+  saveStore(store);
+  return {
+    deckId: parsed.deckId,
+    deckTitle: parsed.deckTitle || parsed.deckId
+  };
 }
 
 export function resetDeckProgress(store, deckId) {
