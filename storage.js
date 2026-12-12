@@ -163,3 +163,39 @@ export function resetDeckProgress(store, deckId) {
   saveStore(store);
   return store;
 }
+
+// ==================== ONGOING SESSION (RESUME) ====================
+const ONGOING_KEY = 'quiz_atantya_ongoing_v1';
+
+export function saveOngoingSession(sessionData) {
+  try {
+    localStorage.setItem(ONGOING_KEY, JSON.stringify({
+      ...sessionData,
+      savedAt: new Date().toISOString()
+    }));
+  } catch (err) {
+    console.warn('Failed to save ongoing session:', err);
+  }
+}
+
+export function loadOngoingSession() {
+  try {
+    const raw = localStorage.getItem(ONGOING_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.deckId || !Array.isArray(parsed.queueIds) || !parsed.queueIds.length) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export function clearOngoingSession() {
+  try {
+    localStorage.removeItem(ONGOING_KEY);
+  } catch {
+    // ignore
+  }
+}

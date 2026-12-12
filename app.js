@@ -7,7 +7,10 @@ import {
   getQuestionStatus,
   exportSingleDeckToFile,
   importSingleDeckIntoStore,
-  resetDeckProgress
+  resetDeckProgress,
+  saveOngoingSession,
+  loadOngoingSession,
+  clearOngoingSession
 } from './storage.js';
 
 // ==================== STATE ====================
@@ -111,9 +114,79 @@ async function loadDeckBank(deck) {
   return data;
 }
 
+function renderResumeBanner() {
+  const banner = $('resume-banner');
+  const ongoing = loadOngoingSession();
+  if (!ongoing || !state.catalog) {
+    banner.classList.add('hidden');
+    return;
+  }
+  const deck = state.catalog.decks.find((d) => d.id === ongoing.deckId);
+  if (!deck) {
+    banner.classList.add('hidden');
+    return;
+  }
+  const currentNum = Math.min(ongoing.index + 1, ongoing.queueIds.length);
+  $('resume-meta').textContent = `${deck.title} • Soal ${currentNum}/${ongoing.queueIds.length} • ⚡${ongoing.sessionXp || 0}`;
+  banner.classList.remove('hidden');
+}
+
+async function resumeOngoingSession() {
+  const ongoing = loadOngoingSession();
+  if (!ongoing || !state.catalog) return;
+  const deck = state.catalog.decks.find((d) => d.id === ongoing.deckId);
+  if (!deck) {
+    clearOngoingSession();
+    return;
+  }
+
+  const bank = await loadDeckBank(deck);
+  const qMap = new Map(bank.questions.map((q) => [q.id, q]));
+  const queue = ongoing.queueIds.map((id) => qMap.get(id)).filter(Boolean);
+  if (!queue.length || ongoing.index >= queue.length) {
+    clearOngoingSession();
+    renderResumeBanner();
+    return;
+  }
+
+  state.activeDeckId = deck.id;
+  state.bank = bank;
+  window.location.hash = deck.id;
+  $('app-title').textContent = deck.title;
+  $('app-subtitle').textContent = `${deck.code} • ${deck.examType} (${bank.questions.length} soal)`;
+  state.selectedChapters = new Set(bank.chapters.map((c) => c.id));
+
+  state.session = {
+    queue,
+    index: ongoing.index,
+    correctCount: ongoing.correctCount || 0,
+    wrongIds: Array.isArray(ongoing.wrongIds) ? ongoing.wrongIds : [],
+    sessionXp: ongoing.sessionXp || 0,
+    checked: false,
+    userAnswer: null,
+    matchingChoices: []
+  };
+
+  showScreen('quiz');
+  renderCurrentQuestion();
+}
+
+function persistCurrentSession() {
+  if (!state.activeDeckId || !state.session.queue.length) return;
+  saveOngoingSession({
+    deckId: state.activeDeckId,
+    queueIds: state.session.queue.map((q) => q.id),
+    index: state.session.index,
+    correctCount: state.session.correctCount,
+    wrongIds: state.session.wrongIds,
+    sessionXp: state.session.sessionXp
+  });
+}
+
 async function renderCoursesScreen() {
   const listEl = $('course-deck-list');
   listEl.innerHTML = '';
+  renderResumeBanner();
 
   if (state.catalog.siteTitle) $('site-title').textContent = state.catalog.siteTitle;
   if (state.catalog.siteSubtitle) $('site-subtitle').textContent = state.catalog.siteSubtitle;
@@ -312,6 +385,7 @@ function startSession(questionsList) {
   };
 
   showScreen('quiz');
+  persistCurrentSession();
   renderCurrentQuestion();
 }
 
@@ -610,6 +684,7 @@ function goNextQuestion() {
   const { queue, index } = state.session;
   if (index + 1 < queue.length) {
     state.session.index++;
+    persistCurrentSession();
     renderCurrentQuestion();
   } else {
     finishSession();
@@ -617,6 +692,7 @@ function goNextQuestion() {
 }
 
 function finishSession() {
+  clearOngoingSession();
   $('quiz-progress-fill').style.width = '100%';
   sound.playComplete();
 
@@ -701,9 +777,23 @@ function bindEvents() {
     startSession(getFilteredQuestions());
   });
 
+  $('btn-resume-session').addEventListener('click', () => {
+    sound.playClick();
+    resumeOngoingSession();
+  });
+
+  $('btn-discard-session').addEventListener('click', () => {
+    if (!confirm('Progress saat ini akan tercatat permanen dan sesi ini tidak bisa di-resume lagi. Akhiri sesi?')) return;
+    sound.playClick();
+    clearOngoingSession();
+    renderResumeBanner();
+  });
+
   // Quiz controls
   $('btn-exit-quiz').addEventListener('click', () => {
+    if (!confirm('Progress saat ini akan tercatat dan tidak bisa di-resume. Yakin ingin keluar dari latihan?')) return;
     sound.playClick();
+    clearOngoingSession();
     renderHome();
   });
 
@@ -835,8 +925,11 @@ async function init() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.catalog = await res.json();
 
+    const ongoing = loadOngoingSession();
     const hashDeck = window.location.hash.replace('#', '');
-    if (hashDeck && state.catalog.decks.some((d) => d.id === hashDeck)) {
+    if (ongoing && (!hashDeck || hashDeck === ongoing.deckId)) {
+      await renderCoursesScreen();
+    } else if (hashDeck && state.catalog.decks.some((d) => d.id === hashDeck)) {
       await openDeck(hashDeck);
     } else {
       await renderCoursesScreen();

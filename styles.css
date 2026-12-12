@@ -1278,3 +1278,40 @@ html, body {
   overflow-y: auto;
   animation: fadeIn 0.18s ease;
 }
+
+/* ==================== RESUME SESSION BANNER ==================== */
+.resume-banner {
+  background: var(--duo-green-soft);
+  border: 2px solid var(--duo-green);
+  box-shadow: 0 3px 0 var(--duo-green-dark);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resume-title {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--duo-green-dark);
+}
+
+.resume-meta {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+.resume-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 13px;
+  flex: 1;
+}
