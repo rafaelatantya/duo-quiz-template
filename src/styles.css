@@ -1855,3 +1855,36 @@ html, body {
   font-size: 12.5px;
   color: var(--text-muted);
 }
+
+/* ==================== MODE BACA CHAPTER FILTER BAR ==================== */
+.browse-chapter-bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px;
+  background: #FFFFFF;
+  border-bottom: 2px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.browse-chapter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.browse-ch-chip {
+  flex-shrink: 0;
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.browse-ch-chip.active {
+  background: var(--duo-green-soft);
+  border-color: var(--duo-green);
+  color: var(--duo-green-dark);
+}

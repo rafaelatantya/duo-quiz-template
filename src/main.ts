@@ -63,6 +63,7 @@ interface AppState {
 }
 
 let questionTimerHandle: number | null = null;
+let browseChapterFilter = 'all';
 
 const state: AppState = {
   catalog: null,
@@ -934,12 +935,45 @@ function saveCompletedSessionRecord(): void {
 
 function renderBrowseScreen(): void {
   if (!state.bank || !state.activeDeckId) return;
-  const qs = getFilteredQuestions();
+  const baseQs = getFilteredQuestions();
+  const qs =
+    browseChapterFilter === 'all'
+      ? baseQs
+      : baseQs.filter((q) => q.chapterId === browseChapterFilter);
   const showAnswers = getEl<HTMLInputElement>('toggle-browse-answers').checked;
   const deck = state.catalog?.decks.find((d) => d.id === state.activeDeckId);
 
   getEl('browse-title').textContent = deck ? `Baca: ${deck.title}` : 'Mode Baca Soal';
-  getEl('browse-subtitle').textContent = `${qs.length} soal sesuai filter`;
+  getEl('browse-subtitle').textContent = `${qs.length} soal ditampilkan`;
+
+  // Render chapter filter chips
+  const bar = getEl('browse-chapter-bar');
+  bar.innerHTML = '';
+  const allChip = document.createElement('button');
+  allChip.type = 'button';
+  allChip.className = `browse-ch-chip${browseChapterFilter === 'all' ? ' active' : ''}`;
+  allChip.textContent = `Semua (${baseQs.length})`;
+  allChip.addEventListener('click', () => {
+    sound.playClick();
+    browseChapterFilter = 'all';
+    renderBrowseScreen();
+  });
+  bar.appendChild(allChip);
+
+  state.bank.chapters.forEach((ch) => {
+    const cnt = baseQs.filter((q) => q.chapterId === ch.id).length;
+    if (cnt === 0) return;
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = `browse-ch-chip${browseChapterFilter === ch.id ? ' active' : ''}`;
+    chip.textContent = `${ch.title.split(':')[0]} (${cnt})`;
+    chip.addEventListener('click', () => {
+      sound.playClick();
+      browseChapterFilter = ch.id;
+      renderBrowseScreen();
+    });
+    bar.appendChild(chip);
+  });
 
   const listEl = getEl('browse-list');
   listEl.innerHTML = '';
@@ -1210,6 +1244,7 @@ function bindEvents(): void {
 
   getEl('btn-browse-questions').addEventListener('click', () => {
     sound.playClick();
+    browseChapterFilter = 'all';
     renderBrowseScreen();
   });
 
