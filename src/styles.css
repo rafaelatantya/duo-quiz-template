@@ -1859,15 +1859,11 @@ html, body {
 /* ==================== MODE BACA CHAPTER FILTER BAR ==================== */
 .browse-chapter-bar {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   padding: 10px 16px;
   background: #FFFFFF;
   border-bottom: 2px solid var(--border);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.browse-chapter-bar::-webkit-scrollbar {
-  display: none;
 }
 
 .browse-ch-chip {
