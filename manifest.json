@@ -1,0 +1,9 @@
+{
+  "name": "DuoMacro — Latihan Makroekonomi",
+  "short_name": "DuoMacro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#58CC02",
+  "description": "Aplikasi latihan soal Makroekonomi bergaya Duolingo, mobile-first dan 100% offline."
+}

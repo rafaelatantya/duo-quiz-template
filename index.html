@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#58CC02" />
+  <title>DuoMacro — Latihan Makroekonomi</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== HOME / FILTER SCREEN ==================== -->
+    <section id="screen-home" class="screen active">
+      <header class="top-header">
+        <div class="brand">
+          <div class="mascot-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="38" height="38">
+              <ellipse cx="32" cy="35" rx="24" ry="22" fill="#58CC02" />
+              <ellipse cx="32" cy="40" rx="16" ry="13" fill="#89E219" />
+              <path d="M12 20 Q16 8 25 16 Z" fill="#58CC02" />
+              <path d="M52 20 Q48 8 39 16 Z" fill="#58CC02" />
+              <circle cx="23" cy="29" r="8.5" fill="#FFFFFF" />
+              <circle cx="41" cy="29" r="8.5" fill="#FFFFFF" />
+              <circle cx="24" cy="29" r="4.5" fill="#2B2B2B" />
+              <circle cx="40" cy="29" r="4.5" fill="#2B2B2B" />
+              <circle cx="25.5" cy="27.5" r="1.6" fill="#FFFFFF" />
+              <circle cx="41.5" cy="27.5" r="1.6" fill="#FFFFFF" />
+              <polygon points="32,33 27.5,38.5 36.5,38.5" fill="#FF9600" />
+            </svg>
+          </div>
+          <div>
+            <h1 id="app-title" class="brand-title">Makroekonomi</h1>
+            <p id="app-subtitle" class="brand-sub">Latihan Soal ala Duolingo</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-sound-home" class="icon-btn" title="Suara" aria-label="Toggle suara">🔊</button>
+          <button id="btn-open-progress" class="icon-btn" title="Export / Import Progress" aria-label="Progress">💾</button>
+        </div>
+      </header>
+
+      <!-- Stats Strip -->
+      <div class="stats-strip">
+        <div class="stat-pill stat-streak">
+          <span class="stat-icon">🔥</span>
+          <div>
+            <div id="stat-streak" class="stat-val">0</div>
+            <div class="stat-lbl">Streak</div>
+          </div>
+        </div>
+        <div class="stat-pill stat-xp">
+          <span class="stat-icon">⚡</span>
+          <div>
+            <div id="stat-xp" class="stat-val">0</div>
+            <div class="stat-lbl">Total XP</div>
+          </div>
+        </div>
+        <div class="stat-pill stat-mastery">
+          <span class="stat-icon">✅</span>
+          <div>
+            <div id="stat-mastered" class="stat-val">0/0</div>
+            <div class="stat-lbl">Benar</div>
+          </div>
+        </div>
+      </div>
+
+      <main class="home-content">
+        <!-- Chapter Selection -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2>1. Pilih Bab</h2>
+            <div class="mini-actions">
+              <button id="btn-chapters-all" class="link-btn" type="button">Pilih Semua</button>
+              <span class="dot-sep">•</span>
+              <button id="btn-chapters-none" class="link-btn" type="button">Kosongkan</button>
+            </div>
+          </div>
+          <div id="chapter-list" class="chapter-list"></div>
+        </div>
+
+        <!-- Status Filter (All Combinations) -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2>2. Filter Status Soal</h2>
+            <span class="hint-tag">Bisa pilih kombinasi bebas</span>
+          </div>
+
+          <div class="status-grid">
+            <label class="status-toggle" data-status="unanswered">
+              <input type="checkbox" id="filter-unanswered" checked />
+              <span class="status-card">
+                <span class="status-emoji">🆕</span>
+                <span class="status-name">Belum Dikerjakan</span>
+                <span id="count-unanswered" class="status-count">0</span>
+              </span>
+            </label>
+            <label class="status-toggle" data-status="wrong">
+              <input type="checkbox" id="filter-wrong" checked />
+              <span class="status-card">
+                <span class="status-emoji">❌</span>
+                <span class="status-name">Pernah Salah</span>
+                <span id="count-wrong" class="status-count">0</span>
+              </span>
+            </label>
+            <label class="status-toggle" data-status="correct">
+              <input type="checkbox" id="filter-correct" checked />
+              <span class="status-card">
+                <span class="status-emoji">✅</span>
+                <span class="status-name">Sudah Benar</span>
+                <span id="count-correct" class="status-count">0</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="preset-row">
+            <button type="button" class="preset-chip" data-preset="all">Semua</button>
+            <button type="button" class="preset-chip" data-preset="unanswered_wrong">Belum &amp; Salah</button>
+            <button type="button" class="preset-chip" data-preset="wrong_only">Salah Saja</button>
+            <button type="button" class="preset-chip" data-preset="unanswered_only">Belum Saja</button>
+            <button type="button" class="preset-chip" data-preset="done_only">Sudah Dikerjakan</button>
+          </div>
+        </div>
+
+        <!-- Session Options -->
+        <div class="section-block options-row">
+          <label class="switch-label">
+            <input type="checkbox" id="opt-shuffle" checked />
+            <span>Acak urutan soal</span>
+          </label>
+          <div class="limit-wrap">
+            <label for="opt-limit">Jumlah:</label>
+            <select id="opt-limit" class="mini-select">
+              <option value="all" selected>Semua</option>
+              <option value="5">5 soal</option>
+              <option value="10">10 soal</option>
+              <option value="20">20 soal</option>
+            </select>
+          </div>
+        </div>
+      </main>
+
+      <!-- Sticky Bottom Start CTA -->
+      <footer class="bottom-cta-bar">
+        <div class="match-summary">
+          <span id="match-count-text">0 soal cocok dengan filter</span>
+        </div>
+        <button id="btn-start-quiz" class="btn-3d btn-green btn-block" disabled>
+          MULAI LATIHAN
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="screen">
+      <header class="quiz-topbar">
+        <button id="btn-exit-quiz" class="close-btn" aria-label="Keluar latihan">✕</button>
+        <div class="progress-track" aria-label="Progress latihan">
+          <div id="quiz-progress-fill" class="progress-fill" style="width: 0%">
+            <div class="progress-shine"></div>
+          </div>
+        </div>
+        <div class="quiz-xp-badge">⚡ <span id="quiz-session-xp">0</span></div>
+        <button id="btn-sound-quiz" class="icon-btn icon-btn-sm" aria-label="Toggle suara">🔊</button>
+      </header>
+
+      <main class="quiz-body">
+        <div class="question-meta">
+          <span id="q-chapter-badge" class="pill pill-chapter">Bab 1</span>
+          <span id="q-type-badge" class="pill pill-type">Pilihan Ganda</span>
+          <span id="q-counter" class="q-counter">1 / 10</span>
+        </div>
+
+        <h2 id="q-prompt" class="q-prompt">Memuat soal...</h2>
+
+        <!-- Hint Toggle (Hidden until clicked) -->
+        <div id="hint-wrapper" class="hint-wrapper">
+          <button id="btn-toggle-hint" type="button" class="btn-hint">
+            <span>💡</span> <span id="btn-hint-label">Lihat Hint</span>
+          </button>
+          <div id="hint-box" class="hint-box hidden">
+            <strong>Hint:</strong> <span id="hint-text"></span>
+          </div>
+        </div>
+
+        <!-- Dynamic Answer Area -->
+        <div id="answer-area" class="answer-area"></div>
+      </main>
+
+      <!-- Sticky Bottom Action / Feedback Drawer -->
+      <footer id="quiz-footer" class="quiz-footer">
+        <div id="feedback-banner" class="feedback-banner hidden">
+          <div class="feedback-head">
+            <span id="feedback-icon" class="feedback-icon">✓</span>
+            <span id="feedback-title" class="feedback-title">Benar!</span>
+          </div>
+          <p id="feedback-correct-ans" class="feedback-correct-ans hidden"></p>
+          <p id="feedback-explanation" class="feedback-explanation"></p>
+        </div>
+
+        <button id="btn-check" class="btn-3d btn-green btn-block" disabled>PERIKSA</button>
+        <button id="btn-next" class="btn-3d btn-green btn-block hidden">LANJUTKAN</button>
+      </footer>
+    </section>
+
+    <!-- ==================== SUMMARY SCREEN ==================== -->
+    <section id="screen-summary" class="screen">
+      <main class="summary-body">
+        <div class="summary-mascot" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="96" height="96">
+            <circle cx="40" cy="40" r="38" fill="#FFF4CC" />
+            <ellipse cx="40" cy="44" rx="24" ry="22" fill="#58CC02" />
+            <ellipse cx="40" cy="49" rx="16" ry="13" fill="#89E219" />
+            <path d="M20 29 Q24 17 33 25 Z" fill="#58CC02" />
+            <path d="M60 29 Q56 17 47 25 Z" fill="#58CC02" />
+            <circle cx="31" cy="38" r="8.5" fill="#FFFFFF" />
+            <circle cx="49" cy="38" r="8.5" fill="#FFFFFF" />
+            <circle cx="32" cy="38" r="4.5" fill="#2B2B2B" />
+            <circle cx="48" cy="38" r="4.5" fill="#2B2B2B" />
+            <polygon points="40,42 35.5,47.5 44.5,47.5" fill="#FF9600" />
+          </svg>
+        </div>
+        <h2 class="summary-title">Latihan Selesai!</h2>
+        <p id="summary-subtitle" class="summary-sub">Kerja bagus menaklukkan materi Makroekonomi.</p>
+
+        <div class="summary-cards">
+          <div class="sum-card sum-xp">
+            <div class="sum-card-head">TOTAL XP</div>
+            <div id="sum-xp-val" class="sum-card-val">+0</div>
+          </div>
+          <div class="sum-card sum-acc">
+            <div class="sum-card-head">AKURASI</div>
+            <div id="sum-acc-val" class="sum-card-val">0%</div>
+          </div>
+          <div class="sum-card sum-score">
+            <div class="sum-card-head">BENAR</div>
+            <div id="sum-score-val" class="sum-card-val">0/0</div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="bottom-cta-bar summary-actions">
+        <button id="btn-retry-wrong" class="btn-3d btn-blue btn-block hidden">
+          ULANGI SOAL YANG SALAH
+        </button>
+        <button id="btn-back-home" class="btn-3d btn-green btn-block">
+          KEMBALI KE BERANDA
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== PROGRESS MODAL (EXPORT / IMPORT) ==================== -->
+    <div id="modal-progress" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="modal-title">Kelola Progress Belajar</h3>
+          <button id="btn-close-modal" class="close-btn" aria-label="Tutup">✕</button>
+        </div>
+        <p class="modal-desc">
+          Progress kamu tersimpan otomatis secara offline di browser ini. Kamu bisa meng-export ke file JSON untuk backup atau pindah HP/PC.
+        </p>
+
+        <div class="modal-actions">
+          <button id="btn-export-json" class="btn-3d btn-blue btn-block">
+            ⬇️ EXPORT PROGRESS (.JSON)
+          </button>
+
+          <label class="btn-3d btn-outline btn-block file-btn-label">
+            ⬆️ IMPORT PROGRESS (.JSON)
+            <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+          </label>
+
+          <button id="btn-reset-progress" class="btn-3d btn-danger-outline btn-block">
+            🗑️ RESET SEMUA PROGRESS
+          </button>
+        </div>
+        <p id="modal-status-msg" class="modal-status-msg hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
