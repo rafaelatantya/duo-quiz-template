@@ -340,15 +340,15 @@ html, body {
 }
 
 .chapter-card.selected {
-  border-color: var(--duo-blue);
-  background: var(--duo-blue-light);
-  box-shadow: 0 3px 0 var(--duo-blue-dark);
+  border-color: var(--duo-green);
+  background: #F1FFE5;
+  box-shadow: 0 3px 0 var(--duo-green-dark);
 }
 
 .chapter-check {
   width: 22px;
   height: 22px;
-  accent-color: var(--duo-blue);
+  accent-color: var(--duo-green);
   margin-top: 2px;
   flex-shrink: 0;
   cursor: pointer;
