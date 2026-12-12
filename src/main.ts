@@ -538,8 +538,8 @@ function resetFooterUI(): void {
   footer.classList.remove('state-correct', 'state-wrong');
   getEl('feedback-banner').classList.add('hidden');
   getEl('feedback-correct-ans').classList.add('hidden');
+  getEl('feedback-image-wrap').classList.add('hidden');
   const fbImg = getEl<HTMLImageElement>('feedback-image');
-  fbImg.classList.add('hidden');
   fbImg.removeAttribute('src');
   getEl('feedback-detail-wrap').classList.add('hidden');
   getEl('feedback-detail').classList.add('hidden');
@@ -823,12 +823,15 @@ function checkCurrentAnswer(): void {
   }
 
   getEl('feedback-explanation').textContent = q.explanation || '';
+  const fbImgWrap = getEl('feedback-image-wrap');
   const fbImg = getEl<HTMLImageElement>('feedback-image');
+  const openImgLink = getEl<HTMLAnchorElement>('link-open-image');
   if (q.explanationImage) {
     fbImg.src = q.explanationImage;
-    fbImg.classList.remove('hidden');
+    openImgLink.href = q.explanationImage;
+    fbImgWrap.classList.remove('hidden');
   } else {
-    fbImg.classList.add('hidden');
+    fbImgWrap.classList.add('hidden');
   }
 
   const detailWrap = getEl('feedback-detail-wrap');
@@ -1161,6 +1164,27 @@ function bindEvents(): void {
     if (isHidden) renderMath(box);
   });
 
+  const openLightbox = (): void => {
+    const src = getEl<HTMLImageElement>('feedback-image').getAttribute('src');
+    if (!src) return;
+    sound.playClick();
+    getEl<HTMLImageElement>('lightbox-img').src = src;
+    getEl<HTMLAnchorElement>('lightbox-open-tab').href = src;
+    getEl('modal-lightbox').classList.remove('hidden');
+  };
+
+  getEl('feedback-image').addEventListener('click', openLightbox);
+  getEl('btn-zoom-image').addEventListener('click', openLightbox);
+  getEl('btn-close-lightbox').addEventListener('click', () => {
+    sound.playClick();
+    getEl('modal-lightbox').classList.add('hidden');
+  });
+  getEl('modal-lightbox').addEventListener('click', (e) => {
+    if (e.target === getEl('modal-lightbox')) {
+      getEl('modal-lightbox').classList.add('hidden');
+    }
+  });
+
   getEl('btn-check').addEventListener('click', checkCurrentAnswer);
   getEl('btn-next').addEventListener('click', goNextQuestion);
 
@@ -1229,11 +1253,11 @@ function bindEvents(): void {
     if (!file) return;
     try {
       const text = await file.text();
-      const { deckTitle } = importSingleDeckIntoStore(state.store, text);
+      const { deckTitle, importedSessions } = importSingleDeckIntoStore(state.store, text);
       if (state.activeDeckId) renderHome();
       else await renderCoursesScreen();
       sound.playCorrect();
-      statusMsg.textContent = `✅ Progress "${deckTitle}" berhasil di-import!`;
+      statusMsg.textContent = `✅ Progress "${deckTitle}" + ${importedSessions} riwayat session berhasil di-import!`;
       statusMsg.style.color = 'var(--duo-green-dark)';
       statusMsg.classList.remove('hidden');
     } catch (err) {

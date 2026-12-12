@@ -261,7 +261,13 @@
           </div>
           <p id="feedback-correct-ans" class="feedback-correct-ans hidden"></p>
           <p id="feedback-explanation" class="feedback-explanation"></p>
-          <img id="feedback-image" class="feedback-image hidden" alt="Grafik penjelasan" />
+          <div id="feedback-image-wrap" class="feedback-image-wrap hidden">
+            <img id="feedback-image" class="feedback-image" alt="Grafik penjelasan" title="Klik untuk perbesar" />
+            <div class="feedback-image-actions">
+              <button id="btn-zoom-image" type="button" class="img-action-btn">🔍 Perbesar</button>
+              <a id="link-open-image" class="img-action-btn" href="#" target="_blank" rel="noopener noreferrer">↗ Tab Baru</a>
+            </div>
+          </div>
           <div id="feedback-detail-wrap" class="feedback-detail-wrap hidden">
             <button id="btn-toggle-detail" type="button" class="btn-detail">
               <span>📖</span> <span id="btn-detail-label">Penjelasan Lengkap</span>
@@ -375,6 +381,17 @@
         </div>
       </main>
     </section>
+
+    <!-- ==================== IMAGE LIGHTBOX MODAL ==================== -->
+    <div id="modal-lightbox" class="modal-overlay lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Perbesar grafik">
+      <div class="lightbox-card">
+        <div class="lightbox-top">
+          <a id="lightbox-open-tab" class="img-action-btn" href="#" target="_blank" rel="noopener noreferrer">↗ Buka di Tab Baru</a>
+          <button id="btn-close-lightbox" class="close-btn" aria-label="Tutup">✕</button>
+        </div>
+        <img id="lightbox-img" class="lightbox-img" alt="Grafik diperbesar" />
+      </div>
+    </div>
 
     <!-- ==================== PROGRESS MODAL (EXPORT / IMPORT) ==================== -->
     <div id="modal-progress" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">

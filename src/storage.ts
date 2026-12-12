@@ -120,6 +120,7 @@ export function exportSingleDeckToFile(
   deckTitle = ''
 ): string {
   const dp = getDeckProgress(store, deckId);
+  const deckSessions = loadSessionHistory().filter((s) => s.deckId === deckId);
   const payload = {
     app: 'quiz.atantya.com',
     format: 'single-deck-v1',
@@ -130,7 +131,8 @@ export function exportSingleDeckToFile(
       xp: dp.xp || 0,
       streak: dp.streak || 0,
       records: dp.records || {}
-    }
+    },
+    sessions: deckSessions
   };
 
   const filename = `${getLocalDateString()}_${getShortUuid()}.quiz_atantya`;
@@ -149,11 +151,12 @@ export function exportSingleDeckToFile(
 export function importSingleDeckIntoStore(
   store: ProgressStore,
   jsonText: string
-): { deckId: string; deckTitle: string } {
+): { deckId: string; deckTitle: string; importedSessions: number } {
   const parsed = JSON.parse(jsonText) as {
     deckId?: string;
     deckTitle?: string;
     progress?: Partial<DeckProgress>;
+    sessions?: SessionRecord[];
   };
 
   if (!parsed || typeof parsed !== 'object' || !parsed.deckId || !parsed.progress) {
@@ -187,9 +190,24 @@ export function importSingleDeckIntoStore(
 
   store.decks[parsed.deckId] = dp;
   saveStore(store);
+
+  let importedSessions = 0;
+  if (Array.isArray(parsed.sessions)) {
+    const validIncoming = parsed.sessions
+      .filter((s) => s && typeof s === 'object' && s.id)
+      .map((s) => ({ ...s, deckId: parsed.deckId! }));
+    const otherDeckSessions = loadSessionHistory().filter((s) => s.deckId !== parsed.deckId);
+    const merged = [...validIncoming, ...otherDeckSessions].sort(
+      (a, b) => new Date(b.finishedAt).getTime() - new Date(a.finishedAt).getTime()
+    );
+    saveSessionHistory(merged);
+    importedSessions = validIncoming.length;
+  }
+
   return {
     deckId: parsed.deckId,
-    deckTitle: parsed.deckTitle || parsed.deckId
+    deckTitle: parsed.deckTitle || parsed.deckId,
+    importedSessions
   };
 }
 
