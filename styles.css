@@ -1239,3 +1239,42 @@ html, body {
   font-weight: 800;
   color: var(--text-main);
 }
+
+/* ==================== DETAILED EXPLANATION TOGGLE ==================== */
+.feedback-detail-wrap {
+  margin-top: 8px;
+}
+
+.btn-detail {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-main);
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-detail:active {
+  transform: translateY(1px);
+}
+
+.feedback-detail {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--text-main);
+  white-space: pre-line;
+  max-height: 30vh;
+  overflow-y: auto;
+  animation: fadeIn 0.18s ease;
+}

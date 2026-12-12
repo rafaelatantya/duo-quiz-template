@@ -327,6 +327,9 @@ function resetFooterUI() {
   $('feedback-correct-ans').classList.add('hidden');
   $('feedback-image').classList.add('hidden');
   $('feedback-image').removeAttribute('src');
+  $('feedback-detail-wrap').classList.add('hidden');
+  $('feedback-detail').classList.add('hidden');
+  $('btn-detail-label').textContent = 'Penjelasan Lengkap';
   $('btn-check').classList.remove('hidden');
   $('btn-check').disabled = true;
   $('btn-next').classList.add('hidden');
@@ -589,6 +592,16 @@ function checkCurrentAnswer() {
   } else {
     fbImg.classList.add('hidden');
   }
+  const detailWrap = $('feedback-detail-wrap');
+  const detailBox = $('feedback-detail');
+  if (q.detailedExplanation) {
+    detailBox.textContent = q.detailedExplanation;
+    detailBox.classList.add('hidden');
+    $('btn-detail-label').textContent = 'Penjelasan Lengkap';
+    detailWrap.classList.remove('hidden');
+  } else {
+    detailWrap.classList.add('hidden');
+  }
   renderMath($('feedback-banner'));
 }
 
@@ -701,6 +714,15 @@ function bindEvents() {
     $('btn-hint-label').textContent = isHidden ? 'Sembunyikan Hint' : 'Lihat Hint';
     if (isHidden) sound.playHint();
     else sound.playClick();
+  });
+
+  $('btn-toggle-detail').addEventListener('click', () => {
+    const box = $('feedback-detail');
+    const isHidden = box.classList.contains('hidden');
+    box.classList.toggle('hidden');
+    $('btn-detail-label').textContent = isHidden ? 'Sembunyikan Penjelasan Lengkap' : 'Penjelasan Lengkap';
+    sound.playClick();
+    if (isHidden) renderMath(box);
   });
 
   $('btn-check').addEventListener('click', checkCurrentAnswer);
