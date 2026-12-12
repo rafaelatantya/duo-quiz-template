@@ -1604,11 +1604,47 @@ function bindEvents(): void {
   });
 }
 
+async function initVisitorCounter(): Promise<void> {
+  const wrap = getEl('visitor-counter');
+  const countEl = getEl('visitor-count');
+  const LAST_KEY = 'quiz_atantya_last_visits';
+  const SESSION_FLAG = 'quiz_atantya_counted_v1';
+
+  const showCount = (n: number): void => {
+    countEl.textContent = n.toLocaleString('id-ID');
+    wrap.classList.remove('hidden');
+  };
+
+  try {
+    const cached = localStorage.getItem(LAST_KEY);
+    if (cached && /^\d+$/.test(cached)) {
+      showCount(Number(cached));
+    }
+
+    const alreadyCounted = sessionStorage.getItem(SESSION_FLAG) === '1';
+    const url = alreadyCounted
+      ? 'https://api.counterapi.dev/v1/quiz-atantya/visits'
+      : 'https://api.counterapi.dev/v1/quiz-atantya/visits/up';
+
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = (await res.json()) as { count?: number };
+    if (typeof data.count === 'number' && Number.isFinite(data.count)) {
+      sessionStorage.setItem(SESSION_FLAG, '1');
+      localStorage.setItem(LAST_KEY, String(data.count));
+      showCount(data.count);
+    }
+  } catch {
+    // Offline or blocked — fail silently
+  }
+}
+
 // ==================== INIT ====================
 async function init(): Promise<void> {
   sound.setMuted(Boolean(state.store.muted));
   syncSoundIcons();
   bindEvents();
+  void initVisitorCounter();
 
   try {
     const res = await fetch('./courses.json', { cache: 'no-cache' });

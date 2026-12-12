@@ -1940,3 +1940,17 @@ html, body {
 .state-essay .feedback-title {
   color: var(--duo-emerald-dark);
 }
+
+.visitor-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
