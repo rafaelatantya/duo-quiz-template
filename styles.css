@@ -929,11 +929,18 @@ html, body {
 }
 
 .feedback-explanation {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   font-size: 13.5px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.55;
   color: var(--text-main);
+  white-space: pre-line;
+  max-height: 36vh;
+  overflow-y: auto;
+}
+
+.katex {
+  font-size: 1.04em;
 }
 
 /* ==================== SUMMARY SCREEN ==================== */

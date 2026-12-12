@@ -65,6 +65,19 @@ function shuffleArray(arr) {
   return copy;
 }
 
+function renderMath(el) {
+  if (!el || typeof window.renderMathInElement !== 'function') return;
+  window.renderMathInElement(el, {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '$', right: '$', display: false },
+      { left: '\\(', right: '\\)', display: false },
+      { left: '\\[', right: '\\]', display: true }
+    ],
+    throwOnError: false
+  });
+}
+
 function showScreen(name) {
   Object.entries(screens).forEach(([key, el]) => {
     el.classList.toggle('active', key === name);
@@ -358,6 +371,10 @@ function renderCurrentQuestion() {
   } else if (q.type === 'matching') {
     renderMatching(q, area);
   }
+
+  renderMath($('q-prompt'));
+  renderMath($('hint-text'));
+  renderMath(area);
 }
 
 function renderTrueFalse(q, area) {
@@ -563,6 +580,7 @@ function checkCurrentAnswer() {
   }
 
   $('feedback-explanation').textContent = q.explanation || '';
+  renderMath($('feedback-banner'));
 }
 
 function goNextQuestion() {
