@@ -1,7 +1,14 @@
-// LocalStorage persistence (per-deck separated) + single-deck .quiz_atantya Export / Import
-const STORAGE_KEY = 'quiz_atantya_progress_v2';
+import type {
+  DeckProgress,
+  OngoingSession,
+  ProgressStore,
+  QuestionStatus
+} from './types';
 
-export function getEmptyDeckProgress() {
+const STORAGE_KEY = 'quiz_atantya_progress_v2';
+const ONGOING_KEY = 'quiz_atantya_ongoing_v1';
+
+export function getEmptyDeckProgress(): DeckProgress {
   return {
     xp: 0,
     streak: 0,
@@ -9,7 +16,7 @@ export function getEmptyDeckProgress() {
   };
 }
 
-export function getDefaultStore() {
+export function getDefaultStore(): ProgressStore {
   return {
     version: 2,
     muted: false,
@@ -18,11 +25,11 @@ export function getDefaultStore() {
   };
 }
 
-export function loadStore() {
+export function loadStore(): ProgressStore {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return getDefaultStore();
-    const parsed = JSON.parse(raw);
+    const parsed = JSON.parse(raw) as Partial<ProgressStore>;
     return {
       ...getDefaultStore(),
       ...parsed,
@@ -33,7 +40,7 @@ export function loadStore() {
   }
 }
 
-export function saveStore(store) {
+export function saveStore(store: ProgressStore): void {
   store.updatedAt = new Date().toISOString();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
@@ -42,20 +49,25 @@ export function saveStore(store) {
   }
 }
 
-export function getDeckProgress(store, deckId) {
+export function getDeckProgress(store: ProgressStore, deckId: string): DeckProgress {
   if (!store.decks[deckId]) {
     store.decks[deckId] = getEmptyDeckProgress();
   }
   return store.decks[deckId];
 }
 
-export function recordAttempt(store, deckId, questionId, isCorrect) {
+export function recordAttempt(
+  store: ProgressStore,
+  deckId: string,
+  questionId: string,
+  isCorrect: boolean
+): DeckProgress {
   const dp = getDeckProgress(store, deckId);
   const prev = dp.records[questionId] || {
-    status: 'unanswered',
+    status: 'wrong' as const,
     attempts: 0,
     wrongCount: 0,
-    lastAttemptAt: null
+    lastAttemptAt: ''
   };
 
   dp.records[questionId] = {
@@ -76,13 +88,17 @@ export function recordAttempt(store, deckId, questionId, isCorrect) {
   return dp;
 }
 
-export function getQuestionStatus(store, deckId, questionId) {
+export function getQuestionStatus(
+  store: ProgressStore,
+  deckId: string,
+  questionId: string
+): QuestionStatus {
   const dp = store.decks[deckId];
   if (!dp || !dp.records || !dp.records[questionId]) return 'unanswered';
   return dp.records[questionId].status === 'correct' ? 'correct' : 'wrong';
 }
 
-function getLocalDateString() {
+function getLocalDateString(): string {
   const d = new Date();
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -90,15 +106,18 @@ function getLocalDateString() {
   return `${y}-${m}-${day}`;
 }
 
-function getShortUuid() {
+function getShortUuid(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID().replace(/-/g, '').slice(0, 8);
   }
   return Math.random().toString(16).slice(2, 10).padEnd(8, '0');
 }
 
-// Export ONLY a single deck to [YYYY-MM-DD]_[short_uuid].quiz_atantya
-export function exportSingleDeckToFile(store, deckId, deckTitle = '') {
+export function exportSingleDeckToFile(
+  store: ProgressStore,
+  deckId: string,
+  deckTitle = ''
+): string {
   const dp = getDeckProgress(store, deckId);
   const payload = {
     app: 'quiz.atantya.com',
@@ -126,24 +145,39 @@ export function exportSingleDeckToFile(store, deckId, deckTitle = '') {
   return filename;
 }
 
-// Import a single-deck .quiz_atantya file into store (only updates that deckId)
-export function importSingleDeckIntoStore(store, jsonText) {
-  const parsed = JSON.parse(jsonText);
+export function importSingleDeckIntoStore(
+  store: ProgressStore,
+  jsonText: string
+): { deckId: string; deckTitle: string } {
+  const parsed = JSON.parse(jsonText) as {
+    deckId?: string;
+    deckTitle?: string;
+    progress?: Partial<DeckProgress>;
+  };
+
   if (!parsed || typeof parsed !== 'object' || !parsed.deckId || !parsed.progress) {
     throw new Error('File bukan format .quiz_atantya yang valid.');
   }
 
   const dp = getEmptyDeckProgress();
-  dp.xp = Number.isFinite(parsed.progress.xp) ? parsed.progress.xp : 0;
-  dp.streak = Number.isFinite(parsed.progress.streak) ? parsed.progress.streak : 0;
+  dp.xp = typeof parsed.progress.xp === 'number' && Number.isFinite(parsed.progress.xp) ? parsed.progress.xp : 0;
+  dp.streak =
+    typeof parsed.progress.streak === 'number' && Number.isFinite(parsed.progress.streak)
+      ? parsed.progress.streak
+      : 0;
 
   if (parsed.progress.records && typeof parsed.progress.records === 'object') {
     for (const [qId, rec] of Object.entries(parsed.progress.records)) {
       if (rec && (rec.status === 'correct' || rec.status === 'wrong')) {
         dp.records[qId] = {
           status: rec.status,
-          attempts: Number.isFinite(rec.attempts) ? rec.attempts : 1,
-          wrongCount: Number.isFinite(rec.wrongCount) ? rec.wrongCount : (rec.status === 'wrong' ? 1 : 0),
+          attempts: typeof rec.attempts === 'number' && Number.isFinite(rec.attempts) ? rec.attempts : 1,
+          wrongCount:
+            typeof rec.wrongCount === 'number' && Number.isFinite(rec.wrongCount)
+              ? rec.wrongCount
+              : rec.status === 'wrong'
+                ? 1
+                : 0,
           lastAttemptAt: rec.lastAttemptAt || new Date().toISOString()
         };
       }
@@ -158,41 +192,49 @@ export function importSingleDeckIntoStore(store, jsonText) {
   };
 }
 
-export function resetDeckProgress(store, deckId) {
+export function resetDeckProgress(store: ProgressStore, deckId: string): ProgressStore {
   store.decks[deckId] = getEmptyDeckProgress();
   saveStore(store);
   return store;
 }
 
-// ==================== ONGOING SESSION (RESUME) ====================
-const ONGOING_KEY = 'quiz_atantya_ongoing_v1';
-
-export function saveOngoingSession(sessionData) {
+export function saveOngoingSession(sessionData: OngoingSession): void {
   try {
-    localStorage.setItem(ONGOING_KEY, JSON.stringify({
-      ...sessionData,
-      savedAt: new Date().toISOString()
-    }));
+    localStorage.setItem(
+      ONGOING_KEY,
+      JSON.stringify({
+        ...sessionData,
+        savedAt: new Date().toISOString()
+      })
+    );
   } catch (err) {
     console.warn('Failed to save ongoing session:', err);
   }
 }
 
-export function loadOngoingSession() {
+export function loadOngoingSession(): OngoingSession | null {
   try {
     const raw = localStorage.getItem(ONGOING_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw);
+    const parsed = JSON.parse(raw) as Partial<OngoingSession>;
     if (!parsed || !parsed.deckId || !Array.isArray(parsed.queueIds) || !parsed.queueIds.length) {
       return null;
     }
-    return parsed;
+    return {
+      deckId: parsed.deckId,
+      queueIds: parsed.queueIds,
+      index: typeof parsed.index === 'number' ? parsed.index : 0,
+      correctCount: typeof parsed.correctCount === 'number' ? parsed.correctCount : 0,
+      wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [],
+      sessionXp: typeof parsed.sessionXp === 'number' ? parsed.sessionXp : 0,
+      savedAt: parsed.savedAt
+    };
   } catch {
     return null;
   }
 }
 
-export function clearOngoingSession() {
+export function clearOngoingSession(): void {
   try {
     localStorage.removeItem(ONGOING_KEY);
   } catch {

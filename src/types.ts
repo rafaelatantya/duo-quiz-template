@@ -1,0 +1,121 @@
+export type QuestionStatus = 'unanswered' | 'correct' | 'wrong';
+
+export interface DeckConfig {
+  id: string;
+  course: string;
+  code: string;
+  examType: 'UTS' | 'UAS' | string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  dataFile: string;
+  accent?: 'green' | 'blue' | string;
+}
+
+export interface CourseCatalog {
+  siteTitle: string;
+  siteSubtitle: string;
+  decks: DeckConfig[];
+}
+
+export interface Chapter {
+  id: string;
+  title: string;
+  description?: string;
+}
+
+interface BaseQuestion {
+  id: string;
+  chapterId: string;
+  prompt: string;
+  hint?: string;
+  explanation?: string;
+  detailedExplanation?: string;
+  explanationImage?: string;
+}
+
+export interface TrueFalseQuestion extends BaseQuestion {
+  type: 'true_false';
+  answer: boolean;
+}
+
+export interface SingleChoiceQuestion extends BaseQuestion {
+  type: 'single_choice';
+  options: string[];
+  answer: number;
+}
+
+export interface MultipleChoiceQuestion extends BaseQuestion {
+  type: 'multiple_choice';
+  options: string[];
+  answers: number[];
+}
+
+export interface MatchingPair {
+  left: string;
+  right: string;
+}
+
+export interface MatchingQuestion extends BaseQuestion {
+  type: 'matching';
+  pairs: MatchingPair[];
+}
+
+export type Question =
+  | TrueFalseQuestion
+  | SingleChoiceQuestion
+  | MultipleChoiceQuestion
+  | MatchingQuestion;
+
+export interface QuestionBank {
+  meta: {
+    id: string;
+    title: string;
+    subtitle: string;
+  };
+  chapters: Chapter[];
+  questions: Question[];
+}
+
+export interface QuestionRecord {
+  status: 'correct' | 'wrong';
+  attempts: number;
+  wrongCount: number;
+  lastAttemptAt: string;
+}
+
+export interface DeckProgress {
+  xp: number;
+  streak: number;
+  records: Record<string, QuestionRecord>;
+}
+
+export interface ProgressStore {
+  version: number;
+  muted: boolean;
+  decks: Record<string, DeckProgress>;
+  updatedAt: string;
+}
+
+export interface OngoingSession {
+  deckId: string;
+  queueIds: string[];
+  index: number;
+  correctCount: number;
+  wrongIds: string[];
+  sessionXp: number;
+  savedAt?: string;
+}
+
+declare global {
+  interface Window {
+    webkitAudioContext?: typeof AudioContext;
+    renderMathInElement?: (
+      el: HTMLElement,
+      options?: {
+        delimiters?: Array<{ left: string; right: string; display: boolean }>;
+        throwOnError?: boolean;
+      }
+    ) => void;
+  }
+}

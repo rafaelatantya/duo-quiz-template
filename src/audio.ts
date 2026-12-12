@@ -1,11 +1,9 @@
 // Offline Web Audio API Sound Engine (Duolingo-inspired chimes)
 class SoundEngine {
-  constructor() {
-    this.ctx = null;
-    this.muted = false;
-  }
+  private ctx: AudioContext | null = null;
+  private muted = false;
 
-  _ensureContext() {
+  private ensureContext(): AudioContext | null {
     if (this.muted) return null;
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -18,24 +16,23 @@ class SoundEngine {
     return this.ctx;
   }
 
-  setMuted(muted) {
+  setMuted(muted: boolean): void {
     this.muted = Boolean(muted);
   }
 
-  isMuted() {
+  isMuted(): boolean {
     return this.muted;
   }
 
-  // Crisp Duolingo-style "ting-ting!" ascending bell chime
-  playCorrect() {
-    const ctx = this._ensureContext();
+  playCorrect(): void {
+    const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
 
     const notes = [
-      { freq: 587.33, start: 0, dur: 0.16, gain: 0.22 },     // D5
-      { freq: 880.0, start: 0.09, dur: 0.32, gain: 0.26 },   // A5
-      { freq: 1174.66, start: 0.16, dur: 0.42, gain: 0.18 }  // D6 sparkle
+      { freq: 587.33, start: 0, dur: 0.16, gain: 0.22 },
+      { freq: 880.0, start: 0.09, dur: 0.32, gain: 0.26 },
+      { freq: 1174.66, start: 0.16, dur: 0.42, gain: 0.18 }
     ];
 
     notes.forEach(({ freq, start, dur, gain }) => {
@@ -55,9 +52,8 @@ class SoundEngine {
     });
   }
 
-  // Soft descending two-tone wrong feedback
-  playWrong() {
-    const ctx = this._ensureContext();
+  playWrong(): void {
+    const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
 
@@ -83,9 +79,8 @@ class SoundEngine {
     });
   }
 
-  // Subtle tactile tap
-  playClick() {
-    const ctx = this._ensureContext();
+  playClick(): void {
+    const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
 
@@ -105,9 +100,8 @@ class SoundEngine {
     osc.stop(now + 0.06);
   }
 
-  // Gentle hint reveal ping
-  playHint() {
-    const ctx = this._ensureContext();
+  playHint(): void {
+    const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
 
@@ -127,17 +121,16 @@ class SoundEngine {
     osc.stop(now + 0.24);
   }
 
-  // Cheerful victory fanfare on lesson complete
-  playComplete() {
-    const ctx = this._ensureContext();
+  playComplete(): void {
+    const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
 
     const notes = [
-      { freq: 523.25, start: 0.0, dur: 0.14 },   // C5
-      { freq: 659.25, start: 0.11, dur: 0.14 },  // E5
-      { freq: 783.99, start: 0.22, dur: 0.14 },  // G5
-      { freq: 1046.5, start: 0.34, dur: 0.45 }   // C6
+      { freq: 523.25, start: 0.0, dur: 0.14 },
+      { freq: 659.25, start: 0.11, dur: 0.14 },
+      { freq: 783.99, start: 0.22, dur: 0.14 },
+      { freq: 1046.5, start: 0.34, dur: 0.45 }
     ];
 
     notes.forEach(({ freq, start, dur }) => {
