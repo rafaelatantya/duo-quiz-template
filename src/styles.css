@@ -1884,3 +1884,59 @@ html, body {
   border-color: var(--duo-green);
   color: var(--duo-green-dark);
 }
+
+/* ==================== ESSAY INPUT & SELF-GRADE ==================== */
+.essay-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.essay-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  background: var(--bg-soft);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-main);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.essay-textarea:focus {
+  outline: none;
+  border-color: var(--duo-green);
+  background: #FFFFFF;
+}
+
+.essay-note {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.essay-grade-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.essay-grade-actions .btn-3d {
+  font-size: 13px;
+  padding: 12px 10px;
+}
+
+.quiz-footer.state-essay {
+  background: var(--duo-green-soft);
+  border-top-color: #B8F28B;
+}
+.state-essay .feedback-icon {
+  background: var(--duo-emerald);
+}
+.state-essay .feedback-title {
+  color: var(--duo-emerald-dark);
+}

@@ -1360,6 +1360,58 @@
       "explanationImage": "./assets/graphs/phillips_curve.png",
       "source": "Modul Praktikum 2025",
       "context": "📌 Informasi Soal (Bab 13): Perhatikan persamaan Kurva Phillips di Negara Makro: $\\pi - \\pi_{-1} = -0{,}5(u - 0{,}06)$."
+    },
+    {
+      "id": "mp-b9-es1",
+      "chapterId": "bab-9",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Perekonomian berada pada keseimbangan jangka panjang. Jika Bank Sentral melakukan kebijakan uang ketat ($M \\downarrow$), jelaskan dampaknya terhadap output ($Y$) dan tingkat harga ($P$) dalam jangka pendek dan jangka panjang!",
+      "hint": "Jangka pendek: harga kaku, $AD$ geser kiri. Jangka panjang: harga turun perlahan kembali ke $\\bar{Y}$.",
+      "sampleAnswer": "Jangka pendek: $Y \\downarrow$ (resesi), $P$ tetap. Jangka panjang: $Y$ kembali ke $\\bar{Y}$, $P$ lebih rendah.",
+      "explanation": "1. Jangka pendek ($P$ kaku): penurunan $M$ menggeser kurva $AD$ ke kiri, sehingga output turun di bawah $\\bar{Y}$ (resesi) dan pengangguran meningkat.\n2. Jangka panjang ($P$ fleksibel): rendahnya permintaan menekan upah dan harga turun ($P \\downarrow$), menggerakkan ekonomi turun sepanjang $AD$ baru hingga kembali ke $\\bar{Y}$ dengan tingkat harga lebih rendah."
+    },
+    {
+      "id": "mp-b10-es1",
+      "chapterId": "bab-10",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Dalam perpotongan Keynesian: $C = 300 + 0{,}8(Y - T)$, $I = 300$, $G = 100$, $T = 100$. Hitung: (a) pendapatan keseimbangan $Y^*$, dan (b) pendapatan keseimbangan baru jika $G$ naik menjadi $150$!",
+      "hint": "Gunakan $Y = C + I + G$ dan multiplier $k_G = \\frac{1}{1 - 0{,}8} = 5$.",
+      "sampleAnswer": "(a) $Y^* = 3.100$; (b) $Y_{\\text{baru}}^* = 3.350$",
+      "explanation": "1. $E = 300 + 0{,}8(Y - 100) + 300 + 100 = 620 + 0{,}8Y$.\n2. Keseimbangan $Y = E \\implies 0{,}2Y = 620 \\implies Y^* = 3.100$.\n3. Jika $G$ naik $\\Delta G = 50$, dengan $k_G = \\frac{1}{1 - 0{,}8} = 5$, maka $\\Delta Y = 5 \\times 50 = 250 \\implies Y_{\\text{baru}}^* = 3.100 + 250 = 3.350$."
+    },
+    {
+      "id": "mp-b11-es1",
+      "chapterId": "bab-11",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Diketahui $C = 100 + 0{,}75Y$, $I = 150 - 5i$, permintaan uang $L = 0{,}5Y + 250 - 5i$, dan $M/P = 300$. Tentukan persamaan kurva $IS$, kurva $LM$, serta keseimbangan umum $(Y^*, i^*)$!",
+      "hint": "IS dari $Y = C + I$; LM dari $M/P = L$; lalu eliminasi $i$.",
+      "sampleAnswer": "IS: $Y = 1000 - 20i$; LM: $Y = 100 + 10i$; Keseimbangan: $i^* = 30, Y^* = 400$",
+      "explanation": "1. Kurva $IS$: $Y = 100 + 0{,}75Y + 150 - 5i \\implies 0{,}25Y = 250 - 5i \\implies Y = 1000 - 20i$.\n2. Kurva $LM$: $300 = 0{,}5Y + 250 - 5i \\implies 0{,}5Y = 50 + 5i \\implies Y = 100 + 10i$.\n3. Keseimbangan $IS = LM$: $1000 - 20i = 100 + 10i \\implies 30i = 900 \\implies i^* = 30$, lalu $Y^* = 100 + 10(30) = 400$."
+    },
+    {
+      "id": "mp-b12-es1",
+      "chapterId": "bab-12",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Dalam model Mundell-Fleming (small open economy, mobilitas modal sempurna), jelaskan mengapa di bawah sistem kurs MENGAMBANG kebijakan moneter efektif sedangkan kebijakan fiskal tidak efektif memengaruhi output ($Y$)!",
+      "hint": "Ingat kurva $LM^*$ vertikal pada $Y$ tertentu karena $M/P = L(r^*, Y)$.",
+      "sampleAnswer": "Moneter menggeser $LM^*$ vertikal ke kanan ($e \\downarrow, NX \\uparrow, Y \\uparrow$); Fiskal hanya menggeser $IS^*$ ke kanan ($e \\uparrow, NX \\downarrow, \\Delta Y = 0$).",
+      "explanation": "1. Ekspansi moneter ($M \\uparrow$) menggeser kurva vertikal $LM^*$ ke kanan $\\implies$ kurs terdepresiasi ($e \\downarrow$) $\\implies$ $NX$ naik $\\implies Y$ meningkat (efektif).\n2. Ekspansi fiskal ($G \\uparrow$) menggeser $IS^*$ ke kanan sementara $LM^*$ tetap vertikal $\\implies$ kurs terapresiasi ($e \\uparrow$) $\\implies NX$ turun persis sebesar kenaikan $G$ $\\implies \\Delta Y = 0$ (crowding out penuh).",
+      "explanationImage": "./assets/graphs/mf_floating.png"
+    },
+    {
+      "id": "mp-b13-es1",
+      "chapterId": "bab-13",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Tentukan tingkat inflasi tahun 2007 ($\\pi_{2007}$) jika diketahui: inflasi tahun 2006 ($\\pi_{-1}$) $= 5\\%$, pengangguran siklikal $(u - u^n) = 6\\%$, guncangan penawaran $v = 3\\%$, dan inflasi turun $1\\%$ setiap pengangguran naik $2\\%$ ($\\beta = 0{,}5$)!",
+      "hint": "Substitusikan ke persamaan Kurva Phillips: $\\pi = \\pi_{-1} - \\beta(u - u^n) + v$.",
+      "sampleAnswer": "$\\pi_{2007} = 5\\%$",
+      "explanation": "1. Persamaan Kurva Phillips: $\\pi = \\pi_{-1} - \\beta(u - u^n) + v$.\n2. Diketahui $\\pi_{-1} = 5\\%$, $\\beta = \\frac{1\\%}{2\\%} = 0{,}5$, $(u - u^n) = 6\\%$, dan $v = 3\\%$.\n3. Substitusi: $\\pi_{2007} = 5\\% - 0{,}5(6\\%) + 3\\% = 5\\% - 3\\% + 3\\% = 5\\%$.",
+      "explanationImage": "./assets/graphs/phillips_curve.png"
     }
   ]
 }

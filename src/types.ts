@@ -63,11 +63,17 @@ export interface MatchingQuestion extends BaseQuestion {
   pairs: MatchingPair[];
 }
 
+export interface EssayQuestion extends BaseQuestion {
+  type: 'essay';
+  sampleAnswer?: string;
+}
+
 export type Question =
   | TrueFalseQuestion
   | SingleChoiceQuestion
   | MultipleChoiceQuestion
-  | MatchingQuestion;
+  | MatchingQuestion
+  | EssayQuestion;
 
 export interface QuestionBank {
   meta: {

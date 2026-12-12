@@ -21,6 +21,7 @@ import {
 import type {
   CourseCatalog,
   DeckConfig,
+  EssayQuestion,
   MatchingQuestion,
   MultipleChoiceQuestion,
   ProgressStore,
@@ -34,7 +35,7 @@ import type {
   TypeTimingStat
 } from './types';
 
-type UserAnswer = boolean | number | Set<number> | string[] | null;
+type UserAnswer = boolean | number | Set<number> | string[] | string | null;
 
 interface QuizSessionState {
   queue: Question[];
@@ -93,7 +94,8 @@ const TYPE_LABELS: Record<Question['type'], string> = {
   true_false: 'Benar / Salah',
   single_choice: 'Pilihan Ganda (1 Jawaban)',
   multiple_choice: 'Multiple Choice (Pilih Semua)',
-  matching: 'Menjodohkan (Dropdown)'
+  matching: 'Menjodohkan (Dropdown)',
+  essay: 'Esai (Self-Check)'
 };
 
 const CORRECT_PRAISES = [
@@ -365,6 +367,9 @@ async function openDeck(deckId: string): Promise<void> {
     getEl<HTMLInputElement>('filter-unanswered').checked = true;
     getEl<HTMLInputElement>('filter-wrong').checked = true;
     getEl<HTMLInputElement>('filter-correct').checked = true;
+    getEl<HTMLInputElement>('filter-type-mc').checked = true;
+    getEl<HTMLInputElement>('filter-type-tf').checked = true;
+    getEl<HTMLInputElement>('filter-type-essay').checked = true;
 
     renderHome();
   } catch (err) {
@@ -382,12 +387,19 @@ function getActiveStatusSet(): Set<QuestionStatus> {
   return set;
 }
 
+function matchesTypeFilter(type: Question['type']): boolean {
+  if (type === 'true_false') return getEl<HTMLInputElement>('filter-type-tf').checked;
+  if (type === 'essay') return getEl<HTMLInputElement>('filter-type-essay').checked;
+  return getEl<HTMLInputElement>('filter-type-mc').checked;
+}
+
 function getFilteredQuestions(): Question[] {
   if (!state.bank || !state.activeDeckId) return [];
   const deckId = state.activeDeckId;
   const statuses = getActiveStatusSet();
   return state.bank.questions.filter((q) => {
     if (!state.selectedChapters.has(q.chapterId)) return false;
+    if (!matchesTypeFilter(q.type)) return false;
     const st = getQuestionStatus(state.store, deckId, q.id);
     return statuses.has(st);
   });
@@ -428,17 +440,27 @@ function updateStatsAndCounts(): void {
   let cUnanswered = 0;
   let cWrong = 0;
   let cCorrect = 0;
+  let cTypeMc = 0;
+  let cTypeTf = 0;
+  let cTypeEssay = 0;
 
   inChapters.forEach((q) => {
     const st = getQuestionStatus(state.store, deckId, q.id);
     if (st === 'unanswered') cUnanswered++;
     else if (st === 'wrong') cWrong++;
     else if (st === 'correct') cCorrect++;
+
+    if (q.type === 'true_false') cTypeTf++;
+    else if (q.type === 'essay') cTypeEssay++;
+    else cTypeMc++;
   });
 
   getEl('count-unanswered').textContent = String(cUnanswered);
   getEl('count-wrong').textContent = String(cWrong);
   getEl('count-correct').textContent = String(cCorrect);
+  getEl('count-type-mc').textContent = String(cTypeMc);
+  getEl('count-type-tf').textContent = String(cTypeTf);
+  getEl('count-type-essay').textContent = String(cTypeEssay);
 
   const matched = getFilteredQuestions();
   const available = matched.length;
@@ -557,7 +579,7 @@ function getChapterTitle(chapterId: string): string {
 
 function resetFooterUI(): void {
   const footer = getEl('quiz-footer');
-  footer.classList.remove('state-correct', 'state-wrong');
+  footer.classList.remove('state-correct', 'state-wrong', 'state-essay');
   getEl('feedback-banner').classList.add('hidden');
   getEl('feedback-body').classList.remove('hidden');
   getEl('btn-collapse-feedback').textContent = '⌄ Sembunyikan';
@@ -568,8 +590,10 @@ function resetFooterUI(): void {
   getEl('feedback-detail-wrap').classList.add('hidden');
   getEl('feedback-detail').classList.add('hidden');
   getEl('btn-detail-label').textContent = 'Penjelasan Lengkap';
+  getEl('essay-grade-actions').classList.add('hidden');
   const checkBtn = getEl<HTMLButtonElement>('btn-check');
   checkBtn.classList.remove('hidden');
+  checkBtn.textContent = 'PERIKSA';
   checkBtn.disabled = true;
   const nextBtn = getEl<HTMLButtonElement>('btn-next');
   nextBtn.classList.add('hidden');
@@ -633,6 +657,8 @@ function renderCurrentQuestion(): void {
     renderMultipleChoice(q, area);
   } else if (q.type === 'matching') {
     renderMatching(q, area);
+  } else if (q.type === 'essay') {
+    renderEssay(q, area);
   }
 
   renderMath(getEl('q-context-box'));
@@ -756,10 +782,116 @@ function renderMatching(q: MatchingQuestion, area: HTMLElement): void {
   area.appendChild(list);
 }
 
+function renderEssay(_q: EssayQuestion, area: HTMLElement): void {
+  const wrap = document.createElement('div');
+  wrap.className = 'essay-box';
+
+  const ta = document.createElement('textarea');
+  ta.className = 'essay-textarea';
+  ta.placeholder = 'Tulis jawaban atau coret-coretanmu di sini (opsional jika mengerjakan di kertas)...';
+  ta.addEventListener('input', () => {
+    state.session.userAnswer = ta.value;
+  });
+
+  const note = document.createElement('div');
+  note.className = 'essay-note';
+  note.textContent = 'Klik "LIHAT PEMBAHASAN" setelah selesai mengerjakan, lalu tandai sendiri apakah jawabanmu benar atau salah.';
+
+  wrap.appendChild(ta);
+  wrap.appendChild(note);
+  area.appendChild(wrap);
+
+  const checkBtn = getEl<HTMLButtonElement>('btn-check');
+  checkBtn.textContent = 'LIHAT PEMBAHASAN';
+  checkBtn.disabled = false;
+}
+
+let pendingEssayDurationSec = 0;
+
+function gradeEssay(isCorrect: boolean): void {
+  if (!state.activeDeckId) return;
+  const q = state.session.queue[state.session.index];
+  if (!q || q.type !== 'essay') return;
+
+  state.session.items.push({
+    qId: q.id,
+    type: 'essay',
+    isCorrect,
+    durationSec: pendingEssayDurationSec
+  });
+  recordAttempt(state.store, state.activeDeckId, q.id, isCorrect);
+
+  if (isCorrect) {
+    state.session.correctCount++;
+    state.session.sessionXp += 10;
+    getEl('quiz-session-xp').textContent = String(state.session.sessionXp);
+    sound.playCorrect();
+  } else {
+    state.session.wrongIds.push(q.id);
+    sound.playWrong();
+  }
+
+  goNextQuestion();
+}
+
 function checkCurrentAnswer(): void {
   if (state.session.checked || !state.activeDeckId) return;
   const q = state.session.queue[state.session.index];
   if (!q) return;
+
+  if (q.type === 'essay') {
+    state.session.checked = true;
+    const ta = getEl('answer-area').querySelector('textarea');
+    if (ta) ta.disabled = true;
+
+    pendingEssayDurationSec = Math.max(
+      0.5,
+      Number(((Date.now() - state.session.questionStartedAt) / 1000).toFixed(1))
+    );
+    getEl('quiz-q-timer').textContent = formatDurationMMSS(pendingEssayDurationSec);
+    sound.playClick();
+
+    const footer = getEl('quiz-footer');
+    footer.classList.add('state-essay');
+    getEl('btn-check').classList.add('hidden');
+    getEl('btn-next').classList.add('hidden');
+    getEl('essay-grade-actions').classList.remove('hidden');
+    getEl('feedback-banner').classList.remove('hidden');
+    getEl('feedback-icon').textContent = '📖';
+    getEl('feedback-title').textContent = 'Pembahasan Esai (Self-Check)';
+    if (q.sampleAnswer) {
+      getEl('feedback-correct-ans').textContent = `Ringkasan Jawaban: ${q.sampleAnswer}`;
+      getEl('feedback-correct-ans').classList.remove('hidden');
+    } else {
+      getEl('feedback-correct-ans').classList.add('hidden');
+    }
+    getEl('feedback-explanation').textContent = q.explanation || '';
+
+    const fbImgWrap = getEl('feedback-image-wrap');
+    const fbImg = getEl<HTMLImageElement>('feedback-image');
+    const openImgLink = getEl<HTMLAnchorElement>('link-open-image');
+    if (q.explanationImage) {
+      fbImg.src = q.explanationImage;
+      openImgLink.href = q.explanationImage;
+      fbImgWrap.classList.remove('hidden');
+    } else {
+      fbImgWrap.classList.add('hidden');
+    }
+
+    const detailWrap = getEl('feedback-detail-wrap');
+    const detailBox = getEl('feedback-detail');
+    if (q.detailedExplanation) {
+      detailBox.textContent = q.detailedExplanation;
+      detailBox.classList.add('hidden');
+      getEl('btn-detail-label').textContent = 'Penjelasan Lengkap';
+      detailWrap.classList.remove('hidden');
+    } else {
+      detailWrap.classList.add('hidden');
+    }
+
+    renderMath(getEl('feedback-banner'));
+    return;
+  }
 
   const ans = state.session.userAnswer;
   let isCorrect = false;
@@ -1067,7 +1199,8 @@ function renderProfileScreen(): void {
     true_false: { count: 0, correct: 0, totalSec: 0, avgSec: 0 },
     single_choice: { count: 0, correct: 0, totalSec: 0, avgSec: 0 },
     multiple_choice: { count: 0, correct: 0, totalSec: 0, avgSec: 0 },
-    matching: { count: 0, correct: 0, totalSec: 0, avgSec: 0 }
+    matching: { count: 0, correct: 0, totalSec: 0, avgSec: 0 },
+    essay: { count: 0, correct: 0, totalSec: 0, avgSec: 0 }
   };
 
   history.forEach((sess) => {
@@ -1217,7 +1350,7 @@ function bindEvents(): void {
     updateStatsAndCounts();
   });
 
-  ['filter-unanswered', 'filter-wrong', 'filter-correct'].forEach((id) => {
+  ['filter-unanswered', 'filter-wrong', 'filter-correct', 'filter-type-mc', 'filter-type-tf', 'filter-type-essay'].forEach((id) => {
     getEl(id).addEventListener('change', () => {
       sound.playClick();
       updateStatsAndCounts();
@@ -1369,6 +1502,8 @@ function bindEvents(): void {
   });
 
   getEl('btn-check').addEventListener('click', checkCurrentAnswer);
+  getEl('btn-essay-correct').addEventListener('click', () => gradeEssay(true));
+  getEl('btn-essay-wrong').addEventListener('click', () => gradeEssay(false));
   getEl('btn-next').addEventListener('click', goNextQuestion);
 
   getEl('btn-retry-wrong').addEventListener('click', () => {

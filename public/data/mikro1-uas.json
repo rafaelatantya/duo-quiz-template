@@ -840,6 +840,68 @@
       ],
       "answer": 2,
       "explanation": "1. Syarat diskriminasi harga yang efektif adalah tidak adanya arbitrase (resale).\n2. Karena bensin dapat ditimbun dan diperjualbelikan kembali dari segmen murah ke mahal, diskriminasi harga menjadi sulit dipertahankan."
+    },
+    {
+      "id": "mik-b8-es1",
+      "chapterId": "mik-bab-8",
+      "source": "Modul Responsi Mikro I",
+      "type": "essay",
+      "prompt": "Fungsi produksi perusahaan adalah $q = f(k, l) = 600k^2 l^2 - k^3 l^3$. Jika modal konstan $k = 10$, tentukan: (a) fungsi produksi $q(l)$, (b) tingkat $l$ yang memaksimalkan output $q$, dan (c) tingkat $l$ yang memaksimalkan $AP_l$.",
+      "hint": "Substitusikan $k=10$ dulu, lalu gunakan $\\frac{dq}{dl} = 0$ untuk (b) dan $\\frac{dAP_l}{dl} = 0$ untuk (c).",
+      "sampleAnswer": "(a) $q = 60.000l^2 - 1.000l^3$; (b) $l = 40$; (c) $l = 30$",
+      "explanation": "1. Substitusi $k = 10$: $q(l) = 600(100)l^2 - 1000l^3 = 60.000l^2 - 1.000l^3$.\n2. Maksimisasi $q$: $MP_l = \\frac{dq}{dl} = 120.000l - 3.000l^2 = 0 \\implies 3.000l(40 - l) = 0 \\implies l = 40$.\n3. $AP_l = \\frac{q}{l} = 60.000l - 1.000l^2$. Maksimisasi $AP_l$: $\\frac{dAP_l}{dl} = 60.000 - 2.000l = 0 \\implies l = 30$."
+    },
+    {
+      "id": "mik-b9-es1",
+      "chapterId": "mik-bab-9",
+      "source": "Modul Responsi Mikro I",
+      "type": "essay",
+      "prompt": "Fungsi produksi proporsi tetap (Leontief): $q = \\min(5k, 10l)$ dengan $v = 1$ dan $w = 3$. Tentukan fungsi biaya total ($TC$), biaya rata-rata ($AC$), dan biaya marjinal ($MC$) jangka panjang!",
+      "hint": "Di titik sudut optimal: $q = 5k = 10l \\implies k = \\frac{q}{5}$ dan $l = \\frac{q}{10}$.",
+      "sampleAnswer": "$TC = 0{,}5q$; $AC = MC = 0{,}5$",
+      "explanation": "1. Syarat efisiensi input Leontief: $5k = 10l = q \\implies k = \\frac{q}{5}$ dan $l = \\frac{q}{10}$.\n2. Biaya total jangka panjang: $TC = vk + wl = 1\\left(\\frac{q}{5}\\right) + 3\\left(\\frac{q}{10}\\right) = 0{,}2q + 0{,}3q = 0{,}5q$.\n3. Biaya rata-rata dan marjinal: $AC = \\frac{TC}{q} = 0{,}5$ dan $MC = \\frac{dTC}{dq} = 0{,}5$."
+    },
+    {
+      "id": "mik-b10-es1",
+      "chapterId": "mik-bab-10",
+      "source": "Modul Responsi Mikro I",
+      "type": "essay",
+      "prompt": "Perusahaan price taker menghadapi harga pasar $P = \\$30$ dan fungsi biaya $TC = 0{,}1Q^2 + 10Q + 50$. Hitung: (a) output $Q^*$ yang memaksimalkan laba, dan (b) besar laba maksimum $\\pi^*$!",
+      "hint": "Gunakan syarat $P = MC$ dengan $MC = \\frac{dTC}{dQ} = 0{,}2Q + 10$.",
+      "sampleAnswer": "$Q^* = 100$ unit; $\\pi^* = \\$950$",
+      "explanation": "1. $MC = \\frac{dTC}{dQ} = 0{,}2Q + 10$.\n2. Syarat laba maksimum price taker ($P = MC$): $30 = 0{,}2Q + 10 \\implies 0{,}2Q = 20 \\implies Q^* = 100$.\n3. $TR = 30(100) = 3.000$; $TC = 0{,}1(100)^2 + 10(100) + 50 = 1.000 + 1.000 + 50 = 2.050$.\n4. Laba maksimum: $\\pi^* = 3.000 - 2.050 = \\$950$."
+    },
+    {
+      "id": "mik-b11-es1",
+      "chapterId": "mik-bab-11",
+      "source": "Modul Responsi Mikro I",
+      "type": "essay",
+      "prompt": "Industri kompetitif terdiri dari $50$ perusahaan identik dengan $TC = 500 + 20q + q^2$ dan harga keseimbangan $P = 60$. Tentukan: (a) output tiap perusahaan $q^*$, (b) laba tiap perusahaan, dan (c) total output industri $Q$!",
+      "hint": "Gunakan $P = MC = 20 + 2q$, lalu kalikan dengan $50$ perusahaan.",
+      "sampleAnswer": "$q^* = 20$; $\\pi = -100$ (rugi jangka pendek) atau cek $TC(20) = 1.300$; $Q = 1.000$",
+      "explanation": "1. $MC = 20 + 2q$. Syarat $P = MC \\implies 60 = 20 + 2q \\implies q^* = 20$.\n2. $TR = 60(20) = 1.200$; $TC = 500 + 20(20) + 20^2 = 1.300$.\n3. Laba tiap perusahaan: $\\pi = 1.200 - 1.300 = -100$.\n4. Total output industri ($50$ perusahaan): $Q = 50 \\times 20 = 1.000$."
+    },
+    {
+      "id": "mik-b12-es1",
+      "chapterId": "mik-bab-12",
+      "source": "Modul Responsi Mikro I",
+      "type": "essay",
+      "prompt": "Diketahui permintaan brokoli $Q_d = 1000 - 5P$ dan penawaran $Q_s = 4P - 80$. Hitung harga keseimbangan $P^*$, kuantitas keseimbangan $Q^*$, Surplus Konsumen ($CS$), dan Surplus Produsen ($PS$)!",
+      "hint": "Samakan $Q_d = Q_s$, lalu hitung luas segitiga $CS$ dan $PS$.",
+      "sampleAnswer": "$P^* = 120$, $Q^* = 400$, $CS = 16.000$, $PS = 20.000$",
+      "explanation": "1. $1000 - 5P = 4P - 80 \\implies 9P = 1080 \\implies P^* = 120$, $Q^* = 400$.\n2. Intercept harga permintaan ($Q_d=0$): $P = 200$. Maka $CS = \\frac{1}{2}(200 - 120)(400) = 16.000$.\n3. Intercept harga penawaran ($Q_s=0$): $P = 20$. Maka $PS = \\frac{1}{2}(120 - 20)(400) = 20.000$.",
+      "explanationImage": "./assets/graphs/mikro_tax_dwl.png"
+    },
+    {
+      "id": "mik-b13-es1",
+      "chapterId": "mik-bab-13",
+      "source": "Modul Responsi Mikro I",
+      "type": "essay",
+      "prompt": "Perusahaan monopoli memiliki biaya konstan $AC = MC = 10$ dan menghadapi permintaan pasar $Q = 50 - P$. Hitung: (a) $P_m, Q_m, \\pi_m$ monopoli, (b) $P_c, Q_c$ persaingan sempurna, dan (c) Deadweight Loss ($DWL$) monopoli!",
+      "hint": "Ubah ke $P = 50 - Q \\implies MR = 50 - 2Q$, samakan dengan $MC = 10$.",
+      "sampleAnswer": "(a) $Q_m = 20, P_m = 30, \\pi_m = 400$; (b) $Q_c = 40, P_c = 10$; (c) $DWL = 200$",
+      "explanation": "1. Monopoli: $P = 50 - Q \\implies MR = 50 - 2Q$. Syarat $MR = MC \\implies 50 - 2Q = 10 \\implies Q_m = 20, P_m = 30$. Laba $\\pi_m = (30 - 10)(20) = 400$.\n2. Persaingan sempurna: $P = MC = 10 \\implies Q_c = 50 - 10 = 40$.\n3. Deadweight Loss: $DWL = \\frac{1}{2}(P_m - MC)(Q_c - Q_m) = \\frac{1}{2}(30 - 10)(40 - 20) = 200$.",
+      "explanationImage": "./assets/graphs/mikro_monopoly.png"
     }
   ]
 }

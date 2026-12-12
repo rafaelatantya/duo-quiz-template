@@ -187,6 +187,39 @@
           </div>
         </div>
 
+        <!-- Question Type Filter -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2>3. Filter Tipe Soal</h2>
+          </div>
+          <div class="status-grid">
+            <label class="status-toggle">
+              <input type="checkbox" id="filter-type-mc" checked />
+              <span class="status-card">
+                <span class="status-emoji">📝</span>
+                <span class="status-name">Pilihan Ganda</span>
+                <span id="count-type-mc" class="status-count">0</span>
+              </span>
+            </label>
+            <label class="status-toggle">
+              <input type="checkbox" id="filter-type-tf" checked />
+              <span class="status-card">
+                <span class="status-emoji">⚖️</span>
+                <span class="status-name">Benar / Salah</span>
+                <span id="count-type-tf" class="status-count">0</span>
+              </span>
+            </label>
+            <label class="status-toggle">
+              <input type="checkbox" id="filter-type-essay" checked />
+              <span class="status-card">
+                <span class="status-emoji">✍️</span>
+                <span class="status-name">Esai</span>
+                <span id="count-type-essay" class="status-count">0</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
         <!-- Session Options -->
         <div class="section-block options-block">
           <div class="options-row">
@@ -309,6 +342,10 @@
         </div>
 
         <button id="btn-check" class="btn-3d btn-green btn-block" disabled>PERIKSA</button>
+        <div id="essay-grade-actions" class="essay-grade-actions hidden">
+          <button id="btn-essay-wrong" type="button" class="btn-3d btn-red">❌ TANDAI SALAH</button>
+          <button id="btn-essay-correct" type="button" class="btn-3d btn-green">✅ TANDAI BENAR</button>
+        </div>
         <button id="btn-next" class="btn-3d btn-green btn-block hidden">LANJUTKAN</button>
       </footer>
     </section>
