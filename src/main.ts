@@ -319,6 +319,26 @@ function getFilteredQuestions(): Question[] {
   });
 }
 
+function getRequestedLimit(): { valid: boolean; limit: number | null; error?: string } {
+  const selectVal = getEl<HTMLSelectElement>('opt-limit').value;
+  if (selectVal === 'all') {
+    return { valid: true, limit: null };
+  }
+  if (selectVal === 'custom') {
+    const raw = getEl<HTMLInputElement>('opt-limit-custom').value.trim();
+    if (!raw || !/^\d+$/.test(raw)) {
+      return { valid: false, limit: null, error: 'Masukkan angka bulat antara 1 sampai 1000.' };
+    }
+    const num = Number(raw);
+    if (!Number.isInteger(num) || num < 1 || num > 1000) {
+      return { valid: false, limit: null, error: 'Jumlah soal tidak valid. Masukkan angka antara 1 sampai 1000.' };
+    }
+    return { valid: true, limit: num };
+  }
+  const num = parseInt(selectVal, 10);
+  return { valid: Number.isFinite(num) && num >= 1 && num <= 1000, limit: num };
+}
+
 function updateStatsAndCounts(): void {
   if (!state.bank || !state.activeDeckId) return;
   const deckId = state.activeDeckId;
@@ -347,10 +367,30 @@ function updateStatsAndCounts(): void {
   getEl('count-correct').textContent = String(cCorrect);
 
   const matched = getFilteredQuestions();
-  const count = matched.length;
+  const available = matched.length;
+  const req = getRequestedLimit();
+  const warnEl = getEl('limit-warning');
+  warnEl.className = 'limit-warning hidden';
+
+  if (!req.valid) {
+    warnEl.textContent = `❌ ${req.error}`;
+    warnEl.className = 'limit-warning error';
+    getEl('match-count-text').textContent = 'Perbaiki jumlah soal terlebih dahulu';
+    getEl<HTMLButtonElement>('btn-start-quiz').disabled = true;
+    return;
+  }
+
+  if (available > 0 && req.limit !== null && req.limit > available) {
+    warnEl.textContent = `⚠️ Total soal dari bab & filter yang kamu pilih hanya ${available} soal, sedangkan kamu memilih ${req.limit} soal. Sistem hanya akan menampilkan ${available} soal.`;
+    warnEl.className = 'limit-warning warn';
+  }
+
+  const effectiveCount = req.limit !== null ? Math.min(available, req.limit) : available;
   getEl('match-count-text').textContent =
-    count > 0 ? `${count} soal siap dikerjakan` : 'Tidak ada soal yang cocok dengan filter ini';
-  getEl<HTMLButtonElement>('btn-start-quiz').disabled = count === 0;
+    available > 0
+      ? `${effectiveCount} soal siap dikerjakan (dari ${available} tersedia)`
+      : 'Tidak ada soal yang cocok dengan filter ini';
+  getEl<HTMLButtonElement>('btn-start-quiz').disabled = available === 0;
 }
 
 function renderChapters(): void {
@@ -409,12 +449,10 @@ function startSession(questionsList: Question[]): void {
   if (getEl<HTMLInputElement>('opt-shuffle').checked) {
     queue = shuffleArray(queue);
   }
-  const limitVal = getEl<HTMLSelectElement>('opt-limit').value;
-  if (limitVal !== 'all') {
-    const limitNum = parseInt(limitVal, 10);
-    if (Number.isFinite(limitNum) && limitNum > 0) {
-      queue = queue.slice(0, limitNum);
-    }
+  const req = getRequestedLimit();
+  if (!req.valid) return;
+  if (req.limit !== null) {
+    queue = queue.slice(0, req.limit);
   }
 
   state.session = {
@@ -835,6 +873,24 @@ function bindEvents(): void {
   getEl('btn-start-quiz').addEventListener('click', () => {
     sound.playClick();
     startSession(getFilteredQuestions());
+  });
+
+  getEl<HTMLSelectElement>('opt-limit').addEventListener('change', (e) => {
+    sound.playClick();
+    const val = (e.target as HTMLSelectElement).value;
+    const customInput = getEl<HTMLInputElement>('opt-limit-custom');
+    if (val === 'custom') {
+      customInput.classList.remove('hidden');
+      if (!customInput.value) customInput.value = '15';
+      customInput.focus();
+    } else {
+      customInput.classList.add('hidden');
+    }
+    updateStatsAndCounts();
+  });
+
+  getEl<HTMLInputElement>('opt-limit-custom').addEventListener('input', () => {
+    updateStatsAndCounts();
   });
 
   getEl('btn-resume-session').addEventListener('click', () => {
