@@ -1,0 +1,845 @@
+{
+  "meta": {
+    "id": "mikro1-uas",
+    "title": "Teori Mikroekonomi I — UAS",
+    "subtitle": "EKO202 • Bab 8–13 (Modul Responsi Mikroekonomi I)"
+  },
+  "chapters": [
+    {
+      "id": "mik-bab-8",
+      "title": "Bab 8: Fungsi Produksi",
+      "description": "MP, AP, isoquant, MRTS/RTS, returns to scale & elastisitas substitusi"
+    },
+    {
+      "id": "mik-bab-9",
+      "title": "Bab 9: Fungsi Biaya",
+      "description": "Biaya ekonomi vs akuntansi, minimisasi biaya, expansion path, ATC/AVC/MC"
+    },
+    {
+      "id": "mik-bab-10",
+      "title": "Bab 10: Maksimisasi Keuntungan",
+      "description": "Price taker, MR = MC, shut-down point, fungsi keuntungan & surplus produsen"
+    },
+    {
+      "id": "mik-bab-11",
+      "title": "Bab 11: Keseimbangan Parsial Kompetitif",
+      "description": "Jangka pendek vs panjang, constant/increasing/decreasing cost industry"
+    },
+    {
+      "id": "mik-bab-12",
+      "title": "Bab 12: Aplikasi Pasar Kompetitif",
+      "description": "Ricardian rent, pajak & DWL, price ceiling, perdagangan internasional & tarif"
+    },
+    {
+      "id": "mik-bab-13",
+      "title": "Bab 13: Monopoli",
+      "description": "MR = MC monopoli, DWL monopoli, dan diskriminasi harga derajat 1–3"
+    }
+  ],
+  "questions": [
+    {
+      "id": "mik-b8-tf1",
+      "chapterId": "mik-bab-8",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Kemiringan (slope) kurva fungsi produksi total ($TP$) adalah average product ($AP$).",
+      "hint": "Slope kurva $q = f(l)$ adalah turunan pertama $\\frac{dq}{dl}$.",
+      "answer": false,
+      "explanation": "1. Kemiringan (slope) fungsi produksi total $q = f(l)$ adalah $\\frac{\\partial q}{\\partial l} = MP_l$ (Marginal Product).\n2. Average Product ($AP_l = \\frac{q}{l}$) adalah kemiringan garis sinar dari titik asal $(0,0)$ ke titik pada kurva.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya: menyebut slope kurva produksi sebagai Average Product ($AP$).\n• Seharusnya: slope kurva produksi total adalah Marginal Product ($MP_l = \\frac{\\partial q}{\\partial l}$)."
+    },
+    {
+      "id": "mik-b8-tf2",
+      "chapterId": "mik-bab-8",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Besaran slope atau kemiringan dari kurva isoquant pada dasarnya sejalan dengan rasio antara $MP_l$ dan $MP_k$.",
+      "hint": "Sepanjang isoquant $dq = MP_l dl + MP_k dk = 0$.",
+      "answer": true,
+      "explanation": "1. Sepanjang isoquant, $dq = MP_l\\,dl + MP_k\\,dk = 0$.\n2. Maka $RTS = -\\frac{dk}{dl} = \\frac{MP_l}{MP_k}$."
+    },
+    {
+      "id": "mik-b8-tf3",
+      "chapterId": "mik-bab-8",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Bila fungsi produksi diberikan oleh $q = kl$, penggandaan kedua input sebanyak dua kali akan menggandakan output lebih dari dua kali.",
+      "hint": "Hitung $f(2k, 2l) = (2k)(2l) = 4kl$.",
+      "answer": true,
+      "explanation": "1. Substitusi $2k$ dan $2l$: $f(2k, 2l) = (2k)(2l) = 4kl = 4q$.\n2. Karena $4q > 2q$ (homogen derajat $2$, Increasing Returns to Scale), output meningkat 4 kali lipat (lebih dari dua kali)."
+    },
+    {
+      "id": "mik-b8-tf4",
+      "chapterId": "mik-bab-8",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Substitusi input akan mudah dilakukan ketika $RTS$ tidak berubah (konstan) untuk setiap perubahan rasio $k/l$.",
+      "hint": "Ingat rumus elastisitas substitusi $\\sigma = \\frac{\\%\\Delta (k/l)}{\\%\\Delta RTS}$.",
+      "answer": true,
+      "explanation": "1. Elastisitas substitusi adalah $\\sigma = \\frac{\\%\\Delta (k/l)}{\\%\\Delta RTS}$.\n2. Jika $RTS$ tidak berubah ($\\Delta RTS = 0$), maka $\\sigma \\to \\infty$ (substitusi sempurna, input sangat mudah disubstitusikan)."
+    },
+    {
+      "id": "mik-b8-tf5",
+      "chapterId": "mik-bab-8",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Elastisitas substitusi ($\\sigma$) pasti akan konstan di sepanjang kurva isoquant yang sama.",
+      "hint": "Hanya fungsi produksi tertentu (seperti CES/Cobb-Douglas) yang punya $\\sigma$ konstan.",
+      "answer": false,
+      "explanation": "1. Elastisitas substitusi $\\sigma$ hanya konstan pada fungsi produksi khusus seperti Cobb-Douglas ($\\sigma=1$) dan CES.\n2. Secara umum, $\\sigma$ dapat berubah-ubah di sepanjang kurva isoquant.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Tidak semua fungsi produksi memiliki $\\sigma$ konstan.\n• Hanya kelas fungsi produksi CES (termasuk Cobb-Douglas, linear, Leontief) yang memiliki elastisitas substitusi konstan."
+    },
+    {
+      "id": "mik-b8-mc1",
+      "chapterId": "mik-bab-8",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Marginal product tenaga kerja ($MP_l$) didefinisikan sebagai:",
+      "hint": "$MP_l = \\frac{\\partial q}{\\partial l}$ dengan input lain ($k$) dianggap konstan.",
+      "options": [
+        "Total output perusahaan dibagi dengan total input tenaga kerja",
+        "Output tambahan dengan mempekerjakan satu unit tenaga kerja tambahan sambil membiarkan input lain bervariasi",
+        "Output tambahan dengan mempekerjakan satu unit tenaga kerja tambahan sambil menjaga input lain tetap konstan",
+        "Output tambahan dengan mempekerjakan satu unit kapital tambahan sambil menjaga tenaga kerja konstan"
+      ],
+      "answer": 2,
+      "explanation": "1. Secara matematis $MP_l = \\left.\\frac{\\partial f(k,l)}{\\partial l}\\right|_{k\\text{ konstan}}$.\n2. Artinya tambahan output akibat menambah 1 unit tenaga kerja dengan input lain ($k$) dijaga konstan."
+    },
+    {
+      "id": "mik-b8-mc2",
+      "chapterId": "mik-bab-8",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Jika average product ($AP$) lebih besar dari marginal product ($MP$), maka saat output meningkat:",
+      "hint": "Saat nilai tambahan ($MP$) di bawah rata-rata ($AP$), rata-rata akan tertarik turun.",
+      "options": [
+        "Average product menurun",
+        "Average product tidak dapat melebihi produk marjinal",
+        "Average product tidak berubah",
+        "Average product meningkat"
+      ],
+      "answer": 0,
+      "explanation": "1. Turunan $AP_l = \\frac{q}{l}$ adalah $\\frac{dAP_l}{dl} = \\frac{MP_l - AP_l}{l}$.\n2. Jika $AP_l > MP_l$, maka $\\frac{dAP_l}{dl} < 0$, sehingga $AP$ MENURUN."
+    },
+    {
+      "id": "mik-b8-mc3",
+      "chapterId": "mik-bab-8",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Kemiringan (slope) kurva isoquant adalah:",
+      "hint": "Ingat definisi $RTS = -\\frac{dk}{dl} = \\frac{MP_l}{MP_k}$.",
+      "options": [
+        "Marginal product",
+        "Rasio harga input",
+        "Marginal rate of technical substitution (MRTS / RTS)",
+        "Average product"
+      ],
+      "answer": 2,
+      "explanation": "1. Kemiringan kurva isoquant (nilai absolutnya) adalah Marginal Rate of Technical Substitution ($MRTS$ atau $RTS = \\frac{MP_l}{MP_k}$)."
+    },
+    {
+      "id": "mik-b8-mc4",
+      "chapterId": "mik-bab-8",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Fungsi produksi $y = k^{0{,}3} l^{0{,}5}$ menunjukkan:",
+      "hint": "Jumlahkan pangkat input: $\\alpha + \\beta = 0{,}3 + 0{,}5$.",
+      "options": [
+        "Flexible returns to scale",
+        "Constant returns to scale",
+        "Increasing returns to scale",
+        "Decreasing returns to scale"
+      ],
+      "answer": 3,
+      "explanation": "1. Pada fungsi Cobb-Douglas $y = k^\\alpha l^\\beta$, jumlah pangkat $= 0{,}3 + 0{,}5 = 0{,}8$.\n2. Karena $0{,}8 < 1$, fungsi produksi ini bersifat Decreasing Returns to Scale (DRS)."
+    },
+    {
+      "id": "mik-b8-mc5",
+      "chapterId": "mik-bab-8",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Jika dua input bersifat substitusi sempurna, nilai marginal rate of technical substitution ($RTS$) adalah:",
+      "hint": "Isoquant substitusi sempurna berbentuk garis lurus ($q = ak + bl$).",
+      "options": [
+        "Menurun",
+        "Meningkat",
+        "Konstan",
+        "Cekung"
+      ],
+      "answer": 2,
+      "explanation": "1. Fungsi produksi substitusi sempurna: $q = ak + bl$.\n2. $RTS = \\frac{MP_l}{MP_k} = \\frac{b}{a}$, yang nilainya KONSTAN di sepanjang isoquant."
+    },
+    {
+      "id": "mik-b9-tf1",
+      "chapterId": "mik-bab-9",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Keuntungan akuntansi selalu lebih tinggi dari keuntungan ekonomi (bila terdapat biaya implisit positif).",
+      "hint": "Biaya ekonomi = biaya eksplisit + biaya implisit (opportunity cost).",
+      "answer": true,
+      "explanation": "1. Laba akuntansi $= TR - \\text{Biaya Eksplisit}$.\n2. Laba ekonomi $= TR - (\\text{Biaya Eksplisit} + \\text{Biaya Implisit})$.\n3. Karena biaya ekonomi lebih besar, laba akuntansi lebih tinggi dari laba ekonomi."
+    },
+    {
+      "id": "mik-b9-tf2",
+      "chapterId": "mik-bab-9",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Perusahaan yang ingin meminimalkan biaya ekonomi dalam memproduksi output tertentu harus memilih kombinasi input di mana $RTS$ sama dengan rasio harga sewa input ($w/v$).",
+      "hint": "Syarat persinggungan isoquant dan isocost: $RTS = \\frac{MP_l}{MP_k} = \\frac{w}{v}$.",
+      "answer": true,
+      "explanation": "1. Minimisasi biaya $C = wl + vk$ dengan kendala $f(k,l) = q_0$ menghasilkan syarat orde pertama $RTS = \\frac{MP_l}{MP_k} = \\frac{w}{v}$."
+    },
+    {
+      "id": "mik-b9-tf3",
+      "chapterId": "mik-bab-9",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Kurva $SAC$ mencapai titik minimumnya pada saat $AC = MC = SAC = SMC$, yang merupakan titik ekuilibrium penting bagi perusahaan kompetitif jangka pendek dan jangka panjang.",
+      "hint": "Pada minimum $LAC$, kurva $SAC$ bersinggungan di titik minimumnya sehingga $LAC = LMC = SAC = SMC$.",
+      "answer": true,
+      "explanation": "1. Di titik minimum kurva $LAC$, skala pabrik optimal sehingga $SAC$ juga berada di minimumnya.\n2. Pada titik tersebut berlaku $AC = MC = SAC = SMC$ (ekuilibrium jangka panjang pasar kompetitif)."
+    },
+    {
+      "id": "mik-b9-tf4",
+      "chapterId": "mik-bab-9",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam JANGKA PANJANG, perusahaan mungkin tidak dapat mengubah beberapa input sehingga hanya dapat mengubah input variabel dengan kombinasi tidak optimal.",
+      "hint": "Bedakan definisi jangka pendek (ada input tetap) vs jangka panjang (semua input variabel).",
+      "answer": false,
+      "explanation": "1. Kondisi adanya input tetap yang tidak bisa diubah adalah definisi JANGKA PENDEK.\n2. Dalam JANGKA PANJANG, semua input bersifat variabel sehingga perusahaan selalu dapat memilih kombinasi biaya minimum.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya: menyebut 'Dalam jangka panjang'.\n• Seharusnya: Dalam JANGKA PENDEK, sebagian input (seperti modal $k$) bersifat tetap sehingga penyesuaian output hanya lewat input variabel."
+    },
+    {
+      "id": "mik-b9-tf5",
+      "chapterId": "mik-bab-9",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Penerapan berulang prosedur minimisasi biaya akan menghasilkan Expansion Path yang menunjukkan bagaimana penggunaan input meningkat seiring output dan menghubungkan output dengan biaya total.",
+      "hint": "Expansion path adalah lokus titik-titik persinggungan isoquant dan isocost.",
+      "answer": true,
+      "explanation": "1. Expansion Path menghubungkan semua kombinasi $(k^*, l^*)$ peminimum biaya untuk setiap tingkat output $q$.\n2. Dari Expansion Path inilah kurva biaya total $TC(q)$ diturunkan."
+    },
+    {
+      "id": "mik-b9-mc1",
+      "chapterId": "mik-bab-9",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Pada grafik kurva biaya, kurva $ATC$ dan $AVC$ semakin mendekat saat kuantitas ($q$) meningkat karena:",
+      "hint": "Ingat $ATC - AVC = AFC = \\frac{TFC}{q}$.",
+      "options": [
+        "Total biaya tetap ($TFC$) turun saat output meningkat",
+        "Total biaya variabel naik saat output meningkat tetapi $TFC$ konstan, sehingga $AFC$ terus turun mendekati nol",
+        "Biaya marjinal naik pada kurva $AVC$ tetapi tidak memengaruhi $ATC$",
+        "Pilihan b dan c benar"
+      ],
+      "answer": 1,
+      "explanation": "1. Jarak vertikal antara $ATC$ dan $AVC$ adalah $AFC = \\frac{TFC}{q}$.\n2. Karena $TFC$ konstan, saat $q \\uparrow$ maka $AFC \\downarrow$ mendekati 0 sehingga $ATC$ makin mendekati $AVC$.",
+      "explanationImage": "./assets/graphs/mikro_cost_curves.png"
+    },
+    {
+      "id": "mik-b9-mc2",
+      "chapterId": "mik-bab-9",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Pernyataan manakah yang TIDAK BENAR tentang biaya?",
+      "hint": "Jika $LMC < LAC$ di seluruh output, maka $LAC$ terus MENURUN — itu adalah economies of scale (bukan diseconomies).",
+      "options": [
+        "Skala ekonomi (economies of scale) menimbulkan monopoli alamiah",
+        "Perusahaan kecil di titik minimum $SAC$-nya mungkin punya $ATC$ lebih tinggi dari perusahaan besar yang belum di minimum $SAC$-nya",
+        "Jika biaya marjinal jangka panjang berada di bawah biaya total rata-rata jangka panjang ($LMC < LAC$) atas seluruh output, maka diseconomies of scale terjadi",
+        "Tidak mungkin perusahaan beroperasi efisien jangka panjang jika $SAC$ tidak bersinggungan dengan $LAC$"
+      ],
+      "answer": 2,
+      "explanation": "1. Jika $LMC < LAC$, maka kurva $LAC$ sedang MENURUN ($\\frac{dLAC}{dq} < 0$).\n2. $LAC$ yang menurun menunjukkan ECONOMIES OF SCALE (skala ekonomis), bukan diseconomies of scale.",
+      "detailedExplanation": "Bedah tiap opsi:\n• A (Benar): Economies of scale di seluruh pasar menciptakan monopoli alamiah.\n• B (Benar): Pada daerah economies of scale, kurva $SAC$ perusahaan besar berada jauh di bawah $SAC$ perusahaan kecil.\n• C (TIDAK BENAR): $LMC < LAC$ berarti $LAC$ menurun = ECONOMIES OF SCALE. Diseconomies of scale terjadi saat $LMC > LAC$.\n• D (Benar): Efisiensi jangka panjang mensyaratkan $SAC$ bersinggungan dengan $LAC$."
+    },
+    {
+      "id": "mik-b9-mc3",
+      "chapterId": "mik-bab-9",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Manakah dari pernyataan berikut yang TIDAK BENAR tentang sekumpulan kurva biaya rata-rata dan biaya marjinal?",
+      "hint": "Kurva $MC$ umumnya berbentuk huruf U (turun dulu karena spesialisasi/increasing marginal returns, baru naik).",
+      "options": [
+        "Kurva $MC$ memotong kurva $AVC$ pada titik terendahnya",
+        "Kurva $MC$ memotong kurva $ATC$ pada titik minimumnya",
+        "Kurva $AVC$ mencapai titik minimum pada output yang lebih rendah daripada kurva $ATC$",
+        "Kurva biaya marjinal ($MC$) tidak pernah menurun"
+      ],
+      "answer": 3,
+      "explanation": "1. Kurva $MC$ berbentuk huruf U: pada tingkat output awal, $MC$ MENURUN (karena $MP$ naik) sebelum akhirnya naik akibat diminishing marginal returns.\n2. Jadi pernyataan '$MC$ tidak pernah menurun' tidak benar.",
+      "explanationImage": "./assets/graphs/mikro_cost_curves.png"
+    },
+    {
+      "id": "mik-b9-mc4",
+      "chapterId": "mik-bab-9",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Dengan output $q = 20$, jika biaya total rata-rata ($ATC$) adalah $80$ dan biaya tetap total ($TFC$) adalah $600$, berapakah biaya variabel rata-rata ($AVC$)?",
+      "hint": "Gunakan $AFC = \\frac{TFC}{q}$ dan $AVC = ATC - AFC$.",
+      "options": [
+        "$50$",
+        "$80$",
+        "$1600$",
+        "$1000$"
+      ],
+      "answer": 0,
+      "explanation": "1. Hitung $AFC = \\frac{TFC}{q} = \\frac{600}{20} = 30$.\n2. Karena $ATC = AVC + AFC$, maka $AVC = 80 - 30 = 50$."
+    },
+    {
+      "id": "mik-b9-mc5",
+      "chapterId": "mik-bab-9",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Definisi dan implikasi dari homogenitas derajat 1 pada fungsi biaya $C(v, w, q)$ adalah:",
+      "hint": "Jika semua harga input ($v, w$) digandakan $t$ kali, biaya total menjadi $t \\cdot C(v, w, q)$ dan rasio $w/v$ tetap.",
+      "options": [
+        "Penggandaan semua harga input akan menggandakan biaya produksi pada tingkat output tertentu",
+        "Ketika semua harga input naik dengan proporsi seragam, rasio harga input ($w/v$) tidak berubah",
+        "Kombinasi input peminimum biaya sepanjang isoquant tertentu tidak berubah",
+        "Semua pilihan jawaban benar"
+      ],
+      "answer": 3,
+      "explanation": "1. Homogenitas derajat 1: $C(tv, tw, q) = t \\cdot C(v, w, q)$.\n2. Rasio harga $\\frac{tw}{tv} = \\frac{w}{v}$ tetap, sehingga titik singgung isoquant ($k^*, l^*$) tidak berubah. Semua jawaban benar."
+    },
+    {
+      "id": "mik-b10-tf1",
+      "chapterId": "mik-bab-10",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Fungsi keuntungan $\\pi(P, v, w)$ memiliki karakter homogen derajat 2.",
+      "hint": "Jika $P, v, w$ semua naik $t$ kali, $\\pi(tP, tv, tw) = t \\cdot \\pi(P, v, w)$.",
+      "answer": false,
+      "explanation": "1. Fungsi keuntungan $\\pi(P, v, w)$ bersifat homogen derajat SATU (bukan derajat 2): $\\pi(tP, tv, tw) = t\\,\\pi(P, v, w)$.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Penggandaan semua harga output dan input sebesar $t$ kali menggandakan keuntungan sebesar $t^1$ kali (homogen derajat 1), bukan $t^2$."
+    },
+    {
+      "id": "mik-b10-tf2",
+      "chapterId": "mik-bab-10",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Surplus produsen adalah kondisi peningkatan kesejahteraan produsen yang digambarkan pada wilayah di ATAS kurva permintaan pasar.",
+      "hint": "Surplus produsen adalah area di bawah harga pasar $P$ dan di atas kurva PENAWARAN ($MC$).",
+      "answer": false,
+      "explanation": "1. Surplus produsen adalah area di bawah harga pasar ($P$) dan di ATAS kurva penawaran ($MC$), bukan di atas kurva permintaan.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Area di atas harga & di bawah kurva permintaan adalah Surplus Konsumen.\n• Surplus Produsen berada di bawah harga $P$ dan di atas kurva PENAWARAN ($S$ / $MC$)."
+    },
+    {
+      "id": "mik-b10-tf3",
+      "chapterId": "mik-bab-10",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Perusahaan yang bertindak sebagai price taker memaksimalkan keuntungan dengan berproduksi pada tingkat $MR = MC$ (di mana $P = MR = MC$).",
+      "hint": "Syarat orde pertama maksimisasi laba $\\frac{d\\pi}{dq} = MR - MC = 0$.",
+      "answer": true,
+      "explanation": "1. Syarat laba maksimum untuk semua perusahaan adalah $MR = MC$ (dengan $MC$ menaik).\n2. Bagi price taker, $P = MR$, sehingga $P = MR = MC$."
+    },
+    {
+      "id": "mik-b10-tf4",
+      "chapterId": "mik-bab-10",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Pada saat perusahaan menghadapi kurva permintaan yang inelastis ($|e| < 1$), maka nilai pendapatan marjinalnya ($MR$) kurang dari 0 ($MR < 0$).",
+      "hint": "Ingat rumus Amoroso-Robinson: $MR = P\\left(1 + \\frac{1}{e}\\right)$ dengan $e < 0$.",
+      "answer": true,
+      "explanation": "1. Hubungan $MR$ dan elastisitas harga: $MR = P\\left(1 + \\frac{1}{e}\\right)$.\n2. Jika inelastis ($-1 < e < 0$), maka $\\frac{1}{e} < -1$, sehingga $1 + \\frac{1}{e} < 0 \\implies MR < 0$."
+    },
+    {
+      "id": "mik-b10-tf5",
+      "chapterId": "mik-bab-10",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Keuntungan yang dimaksimalkan oleh perusahaan adalah seluruh pendapatan ($TR$) yang diterima dari penjualan outputnya.",
+      "hint": "Keuntungan adalah $\\pi = TR - TC$, bukan $TR$ saja.",
+      "answer": false,
+      "explanation": "1. Keuntungan (profit) adalah selisih penerimaan total dan biaya total: $\\pi = TR - TC$.\n2. Memaksimalkan $TR$ tidak sama dengan memaksimalkan laba $\\pi$.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Seluruh pendapatan dari penjualan disebut Total Revenue ($TR = P \\cdot q$).\n• Keuntungan yang dimaksimalkan perusahaan adalah $\\pi = TR - TC$."
+    },
+    {
+      "id": "mik-b10-mc1",
+      "chapterId": "mik-bab-10",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Kurva penawaran jangka pendek untuk perusahaan yang berposisi sebagai penerima harga (price taker) adalah:",
+      "hint": "Perusahaan berproduksi di $P = SMC$ selama $P \\ge \\min AVC$ (bagian $SMC$ yang berslope positif di atas $AVC$).",
+      "options": [
+        "Seluruh bagian dari kurva biaya rata-rata jangka pendek ($SAC$)",
+        "Bagian yang berslope positif pada kurva biaya rata-rata jangka pendek ($SAC$)",
+        "Bagian yang berslope positif pada kurva biaya marjinal jangka pendek ($SMC$) di atas titik minimum $AVC$",
+        "Seluruh bagian dari kurva biaya marjinal jangka pendek ($SMC$)"
+      ],
+      "answer": 2,
+      "explanation": "1. Syarat laba maksimum jangka pendek: $P = SMC$ dengan $SMC$ menaik (slope positif) dan $P \\ge \\min AVC$.",
+      "explanationImage": "./assets/graphs/mikro_cost_curves.png"
+    },
+    {
+      "id": "mik-b10-mc2",
+      "chapterId": "mik-bab-10",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Hal berikut yang terjadi apabila perusahaan menghadapi harga yang lebih rendah dibanding biaya variabel per unitnya ($P < AVC$):",
+      "hint": "Shutdown point jangka pendek adalah $P < \\min AVC$.",
+      "options": [
+        "Perusahaan mendapatkan keuntungan positif",
+        "Perusahaan mendapatkan keuntungan normal",
+        "Perusahaan masih dapat memenuhi sebagian dari total cost",
+        "Perusahaan gulung tikar / berhenti beroperasi (shut down, $q = 0$)"
+      ],
+      "answer": 3,
+      "explanation": "1. Jika $P < AVC$, penerimaan tidak mampu menutup biaya variabel.\n2. Kerugian lebih kecil jika perusahaan berhenti beroperasi ($q = 0$, rugi hanya sebesar $TFC$)."
+    },
+    {
+      "id": "mik-b10-mc3",
+      "chapterId": "mik-bab-10",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Hal berikut yang SALAH terkait efek substitusi dalam permintaan input perusahaan:",
+      "hint": "Efek substitusi memerlukan minimal 2 jenis input agar bisa saling menggantikan di sepanjang isoquant.",
+      "options": [
+        "Terjadi pada perusahaan yang menggunakan hanya 1 jenis input",
+        "Substitusi antar input dengan tingkat output tertentu",
+        "Substitusi antar input yang tidak mengubah tingkat output",
+        "Terjadi pada perusahaan yang menggunakan 2 jenis input"
+      ],
+      "answer": 0,
+      "explanation": "1. Efek substitusi input bergerak di sepanjang isoquant yang sama (output tetap) dengan mengganti satu input ke input lain.\n2. Hal ini mustahil terjadi jika perusahaan hanya memakai 1 jenis input."
+    },
+    {
+      "id": "mik-b10-mc4",
+      "chapterId": "mik-bab-10",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Di bawah ini adalah pernyataan yang benar tentang sebuah perusahaan, KECUALI:",
+      "hint": "Dalam kenyataannya, perusahaan modern adalah organisasi kompleks dengan banyak pemangku kepentingan (manajer, pemilik, pekerja), bukan individu tunggal.",
+      "options": [
+        "Menetapkan keputusan berdasarkan konsep marjinal",
+        "Pada kenyataannya, hanya pihak tunggal yang membuat keputusan di dalam perusahaan",
+        "Adalah organisasi yang lebih rumit dan bukan individu tunggal",
+        "Menetapkan keputusan penggunaan input dan produksi output untuk memaksimalkan keuntungan"
+      ],
+      "answer": 1,
+      "explanation": "1. Dalam model teoretis perusahaan sering disederhanakan sebagai pengambil keputusan tunggal, tetapi pada KENYATAANNYA perusahaan adalah organisasi kompleks dengan banyak pihak (principal-agent)."
+    },
+    {
+      "id": "mik-b10-mc5",
+      "chapterId": "mik-bab-10",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Perusahaan di pasar bersaing berproduksi pada tingkat di mana $MR = \\text{Rp }8.000$ dan $MC = \\text{Rp }4.000$. Keputusan untuk memaksimumkan keuntungan adalah:",
+      "hint": "Karena $MR > MC$, setiap tambahan 1 unit output masih menambah laba sebesar $\\text{Rp }4.000$.",
+      "options": [
+        "Meningkatkan outputnya",
+        "Tingkatkan harga",
+        "Mengurangi output",
+        "Turunkan harga"
+      ],
+      "answer": 0,
+      "explanation": "1. Diketahui $MR = 8.000 > MC = 4.000$.\n2. Tambahan laba marjinal $\\frac{d\\pi}{dq} = MR - MC = +4.000 > 0$, sehingga perusahaan harus MENINGKATKAN output hingga $MR = MC$."
+    },
+    {
+      "id": "mik-b11-tf1",
+      "chapterId": "mik-bab-11",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Kurva permintaan yang dihadapi satu perusahaan dalam pasar persaingan sempurna selalu inelastis dalam jangka panjang.",
+      "hint": "Perusahaan kompetitif adalah price taker $\\implies$ kurva permintaan horizontal (elastis sempurna).",
+      "answer": false,
+      "explanation": "1. Perusahaan dalam pasar persaingan sempurna adalah price taker, sehingga kurva permintaannya berbentuk horizontal (ELASTIS SEMPURNA, $e = -\\infty$), bukan inelastis.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Kurva permintaan yang dihadapi perusahaan kompetitif bersifat ELASTIS SEMPURNA (horizontal pada harga pasar $P^*$)."
+    },
+    {
+      "id": "mik-b11-tf2",
+      "chapterId": "mik-bab-11",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Industri dengan biaya meningkat (increasing cost industry) cenderung memiliki kurva penawaran jangka panjang yang miring ke atas.",
+      "hint": "Saat output industri naik, harga input ikut naik sehingga biaya rata-rata minimum naik.",
+      "answer": true,
+      "explanation": "1. Di increasing cost industry, masuknya perusahaan baru menaikkan permintaan input dan harga input ($w, v \\uparrow$).\n2. Akibatnya titik minimum $AC$ naik dan kurva penawaran jangka panjang ($LRS$) miring ke atas."
+    },
+    {
+      "id": "mik-b11-tf3",
+      "chapterId": "mik-bab-11",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam pasar persaingan sempurna, keuntungan ekonomis akan selalu nol dalam JANGKA PENDEK.",
+      "hint": "Laba ekonomi nol ($\\pi = 0$) adalah ciri ekuilibrium JANGKA PANJANG (setelah free entry/exit).",
+      "answer": false,
+      "explanation": "1. Dalam JANGKA PENDEK, perusahaan kompetitif bisa memperoleh laba positif ($P > AC$), laba nol, maupun rugi ($P < AC$).\n2. Laba ekonomi nol ($P = \\min AC$) baru terjadi pada ekuilibrium JANGKA PANJANG.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya: menyebut 'dalam jangka pendek'.\n• Seharusnya: keuntungan ekonomis nol terjadi pada ekuilibrium JANGKA PANJANG karena mekanisme free entry & exit."
+    },
+    {
+      "id": "mik-b11-tf4",
+      "chapterId": "mik-bab-11",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Kurva penawaran jangka panjang untuk industri dengan biaya tetap (constant cost industry) selalu horizontal.",
+      "hint": "Harga input tidak berubah saat industri berekspansi, sehingga $P^* = \\min AC$ tetap.",
+      "answer": true,
+      "explanation": "1. Di constant cost industry, masuknya perusahaan baru tidak mengubah harga input.\n2. Maka keseimbangan jangka panjang selalu kembali ke harga $P = \\min AC$ yang sama $\\implies$ kurva $LRS$ horizontal."
+    },
+    {
+      "id": "mik-b11-tf5",
+      "chapterId": "mik-bab-11",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Masuknya perusahaan baru ke pasar persaingan sempurna tidak memengaruhi harga input di industri biaya meningkat (increasing cost industry).",
+      "hint": "Justru kenaikan harga input saat perusahaan baru masuk adalah definisi increasing cost industry.",
+      "answer": false,
+      "explanation": "1. Pada increasing cost industry, masuknya perusahaan baru meningkatkan permintaan input sehingga harga input NAIK.\n2. Tidak memengaruhi harga input adalah ciri constant cost industry.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Di increasing cost industry, masuknya perusahaan baru MENAIKKAN harga input.\n• Harga input tidak terpengaruh hanya terjadi pada constant cost industry."
+    },
+    {
+      "id": "mik-b11-mc1",
+      "chapterId": "mik-bab-11",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Kurva penawaran jangka pendek untuk sebuah perusahaan dalam pasar persaingan sempurna adalah:",
+      "hint": "$P = SMC$ untuk semua $P \\ge \\min AVC$.",
+      "options": [
+        "Horizontal pada harga tertentu",
+        "Identik dengan kurva biaya marjinal ($MC$) di atas titik minimum $AVC$",
+        "Memiliki slope negatif",
+        "Vertikal pada harga tertentu"
+      ],
+      "answer": 1,
+      "explanation": "1. Kurva penawaran jangka pendek perusahaan kompetitif adalah kurva $SMC$ yang berada di atas titik minimum $AVC$."
+    },
+    {
+      "id": "mik-b11-mc2",
+      "chapterId": "mik-bab-11",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Apa yang terjadi dalam jangka panjang ketika permintaan meningkat dalam industri biaya menurun (decreasing cost industry)?",
+      "hint": "Ekspansi industri menurunkan harga input sehingga $LRS$ berslope negatif.",
+      "options": [
+        "Harga akan meningkat tajam",
+        "Harga tetap",
+        "Harga turun seiring dengan peningkatan output",
+        "Output berkurang"
+      ],
+      "answer": 2,
+      "explanation": "1. Pada decreasing cost industry, ekspansi industri menciptakan skala ekonomi eksternal yang menurunkan harga input.\n2. Kurva $LRS$ miring ke bawah, sehingga harga keseimbangan jangka panjang TURUN sementara output meningkat."
+    },
+    {
+      "id": "mik-b11-mc3",
+      "chapterId": "mik-bab-11",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Dalam jangka panjang, keseimbangan di pasar persaingan sempurna tercapai ketika:",
+      "hint": "Free entry/exit mendorong laba ekonomi menuju nol ($P = \\min AC = MC$).",
+      "options": [
+        "$P = AVC$",
+        "$P = MC$ saja (boleh untung terus)",
+        "$P = AC$ (minimum) dan tidak ada keuntungan ekonomi ($\\pi = 0$)",
+        "$P > MC$"
+      ],
+      "answer": 2,
+      "explanation": "1. Ekuilibrium jangka panjang pasar persaingan sempurna mensyaratkan $P = MC = \\min AC$, sehingga keuntungan ekonomi $= 0$."
+    },
+    {
+      "id": "mik-b11-mc4",
+      "chapterId": "mik-bab-11",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Dalam kondisi biaya tetap (constant cost industry), masuknya perusahaan baru ke pasar (setelah kenaikan permintaan) akan mengembalikan harga sehingga dalam jangka panjang:",
+      "hint": "Kurva $LRS$ horizontal pada $P = \\min AC$; biaya rata-rata perusahaan tidak berubah.",
+      "options": [
+        "Harga terus turun di bawah biaya awal",
+        "Harga terus naik",
+        "Harga kembali tetap dan tidak ada perubahan biaya rata-rata perusahaan",
+        "Semua perusahaan keluar dari pasar"
+      ],
+      "answer": 2,
+      "explanation": "1. Di constant cost industry, masuknya perusahaan baru menggeser penawaran ke kanan hingga harga kembali ke tingkat awal ($P = \\min AC$), tanpa mengubah kurva biaya rata-rata perusahaan."
+    },
+    {
+      "id": "mik-b11-mc5",
+      "chapterId": "mik-bab-11",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Jika kurva penawaran suatu industri bergeser ke kanan, tetapi kurva permintaan sangat elastis (hampir datar), apa yang akan terjadi pada harga?",
+      "hint": "Bayangkan kurva permintaan yang sangat landai dipotong kurva penawaran yang bergeser ke kanan.",
+      "options": [
+        "Harga meningkat drastis",
+        "Harga tetap stabil sama sekali",
+        "Harga menurun sedikit (sementara kuantitas naik banyak)",
+        "Harga menurun tajam"
+      ],
+      "answer": 2,
+      "explanation": "1. Karena kurva permintaan sangat elastis (landai), pergeseran penawaran ke kanan sebagian besar diserap oleh kenaikan kuantitas ($Q \\uparrow\\uparrow$).\n2. Harga hanya MENURUN SEDIKIT."
+    },
+    {
+      "id": "mik-b12-tf1",
+      "chapterId": "mik-bab-12",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam teori Ricardian rent, ketika jumlah yang diminta sedang turun dan berimplikasi pada turunnya harga, maka hanya lahan subur saja yang digunakan untuk berproduksi.",
+      "hint": "Lahan tidak subur berbiaya tinggi keluar dari produksi saat $P$ turun di bawah $AC$-nya.",
+      "answer": true,
+      "explanation": "1. Lahan subur memiliki biaya produksi rendah, sedangkan lahan marginal/kering berbiaya tinggi.\n2. Saat permintaan dan harga turun, hanya lahan subur yang masih menguntungkan untuk dipakai berproduksi."
+    },
+    {
+      "id": "mik-b12-tf2",
+      "chapterId": "mik-bab-12",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Total kesejahteraan pada pasar kompetitif dimaksimalkan karena harga sama dengan biaya marjinalnya ($P = MC$), di mana kondisi ini tercapai secara alami pada pasar kompetitif tanpa eksternalitas.",
+      "hint": "Efisiensi alokatif tercapai saat $P = MC$ (surplus total $CS + PS$ maksimum).",
+      "answer": true,
+      "explanation": "1. Total kesejahteraan ($CS + PS$) maksimum saat nilai marjinal bagi konsumen ($P$) sama dengan biaya marjinal produksi ($MC$).\n2. Kondisi $P = MC$ tercapai pada keseimbangan pasar kompetitif."
+    },
+    {
+      "id": "mik-b12-tf3",
+      "chapterId": "mik-bab-12",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Jika terjadi pembatasan jumlah di pasar di bawah kuantitas keseimbangan ($Q < Q^*$), maka hal ini belum tentu menyebabkan Deadweight Loss (DWL) tergantung pada harga yang ditetapkan.",
+      "hint": "Setiap pengurangan kuantitas di bawah $Q^*$ menghilangkan transaksi yang bernilai $MB > MC$.",
+      "answer": false,
+      "explanation": "1. Setiap pembatasan kuantitas di bawah $Q^*$ pasti menghilangkan transaksi di mana kesediaan membayar konsumen melebihi biaya marjinal ($P_d > MC$).\n2. Akibatnya PASTI menimbulkan Deadweight Loss ($DWL > 0$), terlepas dari bagaimana harga ditetapkan.",
+      "explanationImage": "./assets/graphs/mikro_tax_dwl.png",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Pembatasan kuantitas $Q < Q^*$ PASTI menimbulkan DWL karena ada output dengan $MB > MC$ yang tidak diproduksi.\n• Harga yang ditetapkan hanya menentukan siapa yang menerima transfer surplus (konsumen vs produsen), bukan menghilangkan DWL."
+    },
+    {
+      "id": "mik-b12-tf4",
+      "chapterId": "mik-bab-12",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Ketika nilai elastisitas permintaan lebih kecil (lebih inelastis dibandingkan penawaran), maka konsumen akan menerima beban pajak lebih besar.",
+      "hint": "Pihak yang lebih INELASTIS selalu menanggung beban pajak (tax incidence) lebih besar.",
+      "answer": true,
+      "explanation": "1. Proporsi beban pajak konsumen adalah $\\frac{e_S}{e_S - e_D}$.\n2. Semakin kecil $|e_D|$ (permintaan makin inelastis), semakin besar porsi pajak yang ditanggung konsumen.",
+      "explanationImage": "./assets/graphs/mikro_tax_dwl.png"
+    },
+    {
+      "id": "mik-b12-tf5",
+      "chapterId": "mik-bab-12",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Hambatan perdagangan berupa kuota memiliki dampak yang sama dengan tarif yaitu mendorong harga domestik menjadi lebih tinggi dibandingkan harga dunia.",
+      "hint": "Baik tarif maupun kuota membatasi impor sehingga menaikkan $P_{\\text{domestik}} > P_{\\text{dunia}}$.",
+      "answer": true,
+      "explanation": "1. Baik tarif maupun kuota mengurangi pasokan barang impor di pasar domestik.\n2. Keduanya mendorong harga domestik naik di atas harga dunia ($P_d > P_w$) dan menimbulkan DWL."
+    },
+    {
+      "id": "mik-b12-mc1",
+      "chapterId": "mik-bab-12",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Berikut adalah dampak penetapan pajak pada keseimbangan pasar yang benar, KECUALI:",
+      "hint": "DWL tergantung elastisitas permintaan DAN penawaran — cek opsi mana yang paling tidak akurat atau semua benar? Perhatikan opsi A: harga yang DIBAYAR konsumen lebih tinggi, bukan 'diterima'. Namun semua opsi b, c, d benar; cek secara mikroekonomi!",
+      "options": [
+        "Harga yang dibayar konsumen lebih rendah dibandingkan harga yang diterima produsen",
+        "Penetapan pajak akan menimbulkan deadweight loss (DWL)",
+        "Besaran DWL yang terjadi tergantung elastisitas permintaan dan penawaran",
+        "Jika elastisitas permintaan inelastis, maka nilai DWL relatif kecil"
+      ],
+      "answer": 0,
+      "explanation": "1. Pajak menciptakan selisih $P_d - P_s = t$, sehingga harga yang dibayar konsumen ($P_d$) lebih TINGGI daripada harga yang diterima produsen ($P_s$), bukan lebih rendah.",
+      "explanationImage": "./assets/graphs/mikro_tax_dwl.png"
+    },
+    {
+      "id": "mik-b12-mc2",
+      "chapterId": "mik-bab-12",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Kebijakan harga maksimum (price ceiling) di bawah harga keseimbangan dapat menimbulkan hal berikut:",
+      "hint": "Price ceiling menurunkan kuantitas yang diperdagangkan sehingga muncul kelangkaan dan DWL (hilangnya sebagian $CS$ dan $PS$).",
+      "options": [
+        "Menimbulkan surplus barang karena produksi berlebih",
+        "Produsen menjadi pihak yang paling diuntungkan",
+        "Muncul biaya kesejahteraan berupa hilangnya sebagian surplus konsumen dan surplus produsen (DWL)",
+        "Terdapat transfer surplus tanpa ada DWL"
+      ],
+      "answer": 2,
+      "explanation": "1. Price ceiling ($P_{\\max} < P^*$) menyebabkan kelangkaan ($Q_d > Q_s$) dan memangkas output yang diperdagangkan.\n2. Akibatnya timbul DWL berupa hilangnya sebagian surplus konsumen dan surplus produsen."
+    },
+    {
+      "id": "mik-b12-mc3",
+      "chapterId": "mik-bab-12",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Pernyataan terkait keterbukaan perdagangan internasional (saat $P_{\\text{dunia}} < P_{\\text{domestik}}$) yang SALAH adalah:",
+      "hint": "Jika harga domestik turun mengikuti harga dunia, apakah produsen domestik meningkatkan atau menurunkan produksi?",
+      "options": [
+        "Harga domestik akan mengikuti harga dunia",
+        "Jumlah yang diminta lebih banyak dibandingkan jumlah yang ditawarkan domestik",
+        "Kekurangan di pasar domestik akan dipenuhi dengan impor",
+        "Harga yang lebih rendah di pasar domestik akan memberikan insentif bagi produsen domestik untuk meningkatkan produksinya"
+      ],
+      "answer": 3,
+      "explanation": "1. Saat $P_{\\text{dunia}} < P_{\\text{domestik}}$, harga domestik turun mengikuti harga dunia.\n2. Harga yang lebih rendah justru MENURUNKAN insentif produksi produsen domestik ($Q_s \\downarrow$), bukan meningkatkannya.",
+      "detailedExplanation": "Bedah tiap opsi (saat $P_w < P^*$):\n• A (Benar): Di perdagangan bebas, $P_{\\text{domestik}} = P_w$.\n• B (Benar): Pada $P_w < P^*$, $Q_d > Q_s$.\n• C (Benar): Selisih $Q_d - Q_s$ dipenuhi oleh impor.\n• D (SALAH): Harga lebih rendah mengurangi produksi domestik (bergerak turun sepanjang kurva $S$)."
+    },
+    {
+      "id": "mik-b12-mc4",
+      "chapterId": "mik-bab-12",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Pemberlakuan tarif impor sebesar $t$ sebagai bentuk proteksi akan berdampak pada:",
+      "hint": "Pendapatan tarif pemerintah $= t \\times Q_{\\text{impor}}$.",
+      "options": [
+        "Pemerintah mendapatkan pendapatan tarif sebesar jumlah barang yang diimpor dikalikan besarnya tarif",
+        "Konsumen diuntungkan karena harga turun",
+        "Produsen mengekspor barangnya karena harga dunia naik",
+        "Tidak ada jawaban yang benar"
+      ],
+      "answer": 0,
+      "explanation": "1. Dengan tarif $t$ per unit impor, penerimaan pemerintah adalah $\\text{Tariff Revenue} = t \\times (Q_d - Q_s) = t \\times Q_{\\text{impor}}$."
+    },
+    {
+      "id": "mik-b12-mc5",
+      "chapterId": "mik-bab-12",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Terkait teori Ricardian rent dalam jangka panjang, pernyataan yang KURANG TEPAT adalah:",
+      "hint": "Perusahaan marginal (lahan berbiaya tinggi) hanya memperoleh laba ekonomi nol ($P = AC = MC$), bukan laba positif.",
+      "options": [
+        "Terdapat lahan subur dengan biaya produksi murah dan lahan kering dengan biaya tinggi",
+        "Pada saat permintaan tinggi, seluruh jenis tanah digunakan untuk memenuhi pasar",
+        "Keuntungan jangka panjang perusahaan berbiaya rendah dapat dipertahankan karena kepemilikan sumber daya unik (lahan subur)",
+        "Keuntungan ekonomi positif didapatkan baik oleh perusahaan berbiaya rendah maupun perusahaan marginal berbiaya tinggi"
+      ],
+      "answer": 3,
+      "explanation": "1. Dalam Ricardian rent, hanya pemilik lahan subur (berbiaya rendah) yang menikmati sewa ekonomi / surplus produsen jangka panjang.\n2. Perusahaan marginal (berbiaya tinggi) berada di titik impas ($P = AC$, laba ekonomi $= 0$)."
+    },
+    {
+      "id": "mik-b13-tf1",
+      "chapterId": "mik-bab-13",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Perusahaan monopoli dengan strategi diskriminasi harga (derajat 3) akan menetapkan harga yang lebih tinggi pada pasar yang permintaannya lebih tidak elastis (inelastis).",
+      "hint": "Dari $MR_1 = MR_2 \\implies P_1\\left(1 + \\frac{1}{e_1}\\right) = P_2\\left(1 + \\frac{1}{e_2}\\right)$.",
+      "answer": true,
+      "explanation": "1. Syarat diskriminasi harga derajat 3: $MR_1 = MR_2 = MC$.\n2. Karena $P = \\frac{MC}{1 + 1/e}$, semakin kecil $|e|$ (makin inelastis), semakin TINGGI harga $P$ yang ditetapkan."
+    },
+    {
+      "id": "mik-b13-tf2",
+      "chapterId": "mik-bab-13",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam jangka pendek, perusahaan monopoli tidak selalu untung (bisa mengalami rugi jika $P < AC$).",
+      "hint": "Monopoli tetap bisa rugi jika kurva permintaan berada di bawah kurva $AC$.",
+      "answer": true,
+      "explanation": "1. Monopoli memaksimalkan laba di $MR = MC$.\n2. Jika pada $Q_m$ ternyata $P_m < AC$, perusahaan monopoli mengalami kerugian jangka pendek (tetap beroperasi selama $P_m \\ge AVC$)."
+    },
+    {
+      "id": "mik-b13-tf3",
+      "chapterId": "mik-bab-13",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Apabila pada keseimbangan monopoli harga sama dengan biaya rata-rata ($P = AC$), dengan asumsi terdapat biaya implisit positif, perusahaan mendapat keuntungan AKUNTANSI nol.",
+      "hint": "$P = AC_{\\text{ekonomi}}$ berarti laba EKONOMI nol, sehingga laba AKUNTANSI masih positif sebesar biaya implisit.",
+      "answer": false,
+      "explanation": "1. $P = AC$ (biaya ekonomi) berarti keuntungan EKONOMI $= 0$.\n2. Karena ada biaya implisit positif, keuntungan AKUNTANSI $= \\text{Laba Ekonomi} + \\text{Biaya Implisit} > 0$ (positif, bukan nol).",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Saat $P = AC_{\\text{ekonomi}}$, yang bernilai nol adalah keuntungan EKONOMI (normal profit).\n• Keuntungan AKUNTANSI bernilai POSITIF sebesar biaya implisit."
+    },
+    {
+      "id": "mik-b13-tf4",
+      "chapterId": "mik-bab-13",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Pada diskriminasi harga sempurna (derajat 1), monopolis menetapkan harga berbeda untuk setiap individu pembeli sesuai dengan tingkat pendapatan pembeli.",
+      "hint": "Diskriminasi harga derajat 1 menetapkan harga sesuai kesediaan membayar maksimum (willingness to pay / reservation price) tiap konsumen.",
+      "answer": false,
+      "explanation": "1. Diskriminasi harga sempurna (derajat 1) menetapkan harga tepat sebesar reservation price / willingness to pay ($WTP$) maksimum masing-masing pembeli, bukan semata-mata tingkat pendapatannya.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya: menyebut 'sesuai tingkat pendapatan pembeli'.\n• Seharusnya: sesuai dengan KESEDIAAN MEMBAYAR maksimum (willingness to pay / reservation price) tiap pembeli sehingga seluruh surplus konsumen diambil monopolis."
+    },
+    {
+      "id": "mik-b13-tf5",
+      "chapterId": "mik-bab-13",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Deadweight loss (DWL) menunjukkan kesejahteraan masyarakat yang hilang akibat perubahan dari pasar monopoli ke pasar persaingan sempurna.",
+      "hint": "DWL muncul akibat perubahan dari pasar persaingan sempurna ke MONOPOLI (bukan sebaliknya!).",
+      "answer": false,
+      "explanation": "1. DWL monopoli adalah kesejahteraan yang hilang akibat pasar berubah dari PERSAINGAN SEMPURNA menjadi MONOPOLI ($Q_m < Q_c$).\n2. Perubahan dari monopoli ke persaingan sempurna justru MENGHILANGKAN DWL dan menambah kesejahteraan.",
+      "explanationImage": "./assets/graphs/mikro_monopoly.png",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Arahnya terbalik! DWL terjadi saat pasar berubah dari persaingan sempurna $\\to$ monopoli.\n• Jika pasar berubah dari monopoli $\\to$ persaingan sempurna (seperti operator telekomunikasi), kesejahteraan masyarakat justru MENINGKAT."
+    },
+    {
+      "id": "mik-b13-mc1",
+      "chapterId": "mik-bab-13",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Kebijakan diskriminasi harga pada perusahaan monopoli BUMN yang efektif dilakukan oleh pemerintah (karena tidak mudah diperjualbelikan kembali) adalah pada komoditi:",
+      "hint": "Syarat diskriminasi harga: tidak ada arbitrase (resale). Listrik tidak bisa dijual kembali antar golongan tarif (rumah tangga vs industri).",
+      "options": [
+        "Solar",
+        "Bensin",
+        "Listrik",
+        "Semua benar"
+      ],
+      "answer": 2,
+      "explanation": "1. Syarat diskriminasi harga adalah tidak terjadi arbitrase/resale antar segmen pasar.\n2. Listrik (PLN) sangat efektif didiskriminasi tarifnya (450VA, 900VA, industri) karena tidak bisa diperjualbelikan ulang dengan mudah."
+    },
+    {
+      "id": "mik-b13-mc2",
+      "chapterId": "mik-bab-13",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Perusahaan monopoli akan memperoleh laba maksimum apabila:",
+      "hint": "$\\pi(Q) = TR(Q) - TC(Q) \\implies \\frac{d\\pi}{dQ} = MR - MC = 0$.",
+      "options": [
+        "Berproduksi pada tingkat output di mana $MR = MC$",
+        "Jika $TR > TC$ dengan harga di bawah titik minimum $AVC$",
+        "Turunan pertama fungsi keuntungan ($\\frac{d\\pi}{dQ}$) sama dengan nol",
+        "a dan c benar"
+      ],
+      "answer": 3,
+      "explanation": "1. Syarat orde pertama maksimisasi laba: $\\frac{d\\pi}{dQ} = 0$ (opsi c).\n2. Karena $\\pi = TR - TC$, maka $\\frac{d\\pi}{dQ} = MR - MC = 0 \\implies MR = MC$ (opsi a). Jadi a dan c benar.",
+      "explanationImage": "./assets/graphs/mikro_monopoly.png"
+    },
+    {
+      "id": "mik-b13-mc3",
+      "chapterId": "mik-bab-13",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Sebuah perusahaan monopoli menghadapi permintaan $P = 170 - 5Q$ dan biaya total $TC = 40 + 50Q + 5Q^2$. Besarnya $P$ dan $Q$ untuk keuntungan maksimum adalah:",
+      "hint": "Cari $MR = 170 - 10Q$ dan $MC = 50 + 10Q$, lalu samakan $MR = MC$.",
+      "options": [
+        "$P = 85$ dan $Q = 17$",
+        "$P = 140$ dan $Q = 6$",
+        "$P = 140$ dan $Q = 17$",
+        "$P = 85$ dan $Q = 6$"
+      ],
+      "answer": 1,
+      "explanation": "1. $TR = P \\cdot Q = 170Q - 5Q^2 \\implies MR = 170 - 10Q$.\n2. $MC = \\frac{dTC}{dQ} = 50 + 10Q$.\n3. Syarat $MR = MC \\implies 170 - 10Q = 50 + 10Q \\implies 20Q = 120 \\implies Q = 6$.\n4. Substitusi ke permintaan: $P = 170 - 5(6) = 140$.",
+      "explanationImage": "./assets/graphs/mikro_monopoly.png"
+    },
+    {
+      "id": "mik-b13-mc4",
+      "chapterId": "mik-bab-13",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Diketahui pendapatan per kapita nominal tahun 2018 = Rp55.987.000 (IHK = 133,56) dan tahun 2015 = Rp45.120.000 (IHK = 120,42). Apakah masyarakat tahun 2018 lebih sejahtera?",
+      "hint": "Konversikan pendapatan 2015 ke harga tahun 2018: $45.120.000 \\times \\frac{133{,}56}{120{,}42}$.",
+      "options": [
+        "Kondisi tahun 2018 lebih sejahtera karena nilai setara pendapatan 2015 pada harga 2018 adalah Rp50.043.408 (< Rp55.987.000)",
+        "Kondisi tahun 2015 lebih sejahtera karena nilai setaranya Rp62.096.194",
+        "Kondisi tahun 2018 lebih sejahtera karena nilai setaranya Rp62.096.194",
+        "Kondisi tahun 2015 kurang sejahtera karena nilai setaranya Rp40.680.970"
+      ],
+      "answer": 0,
+      "explanation": "1. Nilai pendapatan 2015 dalam harga 2018: $45.120.000 \\times \\frac{133{,}56}{120{,}42} \\approx \\text{Rp }50.043.408$.\n2. Karena pendapatan 2018 ($\\text{Rp }55.987.000$) lebih tinggi dari $\\text{Rp }50.043.408$, maka masyarakat tahun 2018 lebih sejahtera secara riil."
+    },
+    {
+      "id": "mik-b13-mc5",
+      "chapterId": "mik-bab-13",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Meskipun bensin dimonopoli oleh PERTAMINA, namun sulit dilakukan diskriminasi harga murni antar konsumen karena:",
+      "hint": "Salah satu syarat mutlak diskriminasi harga adalah barang tidak mudah dijual kembali (no arbitrage).",
+      "options": [
+        "Bensin merupakan barang mewah",
+        "Harga bensin ditentukan oleh pemerintah",
+        "Bensin bisa diperjualbelikan kembali (membeli di segmen harga rendah lalu dijual kembali ke segmen harga tinggi)",
+        "Ketiga alasan di atas benar"
+      ],
+      "answer": 2,
+      "explanation": "1. Syarat diskriminasi harga yang efektif adalah tidak adanya arbitrase (resale).\n2. Karena bensin dapat ditimbun dan diperjualbelikan kembali dari segmen murah ke mahal, diskriminasi harga menjadi sulit dipertahankan."
+    }
+  ]
+}

@@ -1646,3 +1646,91 @@ html, body {
 .ig-link:hover {
   text-decoration: underline;
 }
+
+/* ==================== MOBILE VIEWPORT & OVERFLOW HARDENING ==================== */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+.app-shell {
+  overflow-x: clip;
+}
+
+.top-header {
+  gap: 8px;
+}
+
+.brand {
+  min-width: 0;
+  flex: 1;
+}
+
+.brand > div {
+  min-width: 0;
+}
+
+.brand-title,
+.brand-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-actions {
+  flex-shrink: 0;
+}
+
+.options-row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.limit-wrap {
+  flex-wrap: wrap;
+}
+
+.quiz-topbar {
+  gap: 8px;
+  padding: 12px 12px;
+}
+
+.progress-track {
+  min-width: 48px;
+}
+
+.q-prompt,
+.choice-btn,
+.feedback-explanation,
+.feedback-detail {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+/* Prevent iOS Safari auto-zoom on input/select focus */
+@media (max-width: 520px) {
+  .mini-select,
+  .mini-number,
+  .matching-select {
+    font-size: 16px;
+  }
+
+  .top-header {
+    padding: 12px 14px 10px;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+}
