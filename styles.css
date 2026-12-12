@@ -2,9 +2,10 @@
   --duo-green: #58CC02;
   --duo-green-dark: #58A700;
   --duo-green-light: #D7FFB8;
-  --duo-blue: #1CB0F6;
-  --duo-blue-dark: #1899D6;
-  --duo-blue-light: #DDF4FF;
+  --duo-green-soft: #F1FFE5;
+  --duo-emerald: #2F9E44;
+  --duo-emerald-dark: #237A34;
+  --duo-emerald-light: #E6F9EC;
   --duo-red: #FF4B4B;
   --duo-red-dark: #EA2B2B;
   --duo-red-light: #FFDFE0;
@@ -112,13 +113,13 @@ html, body {
 }
 
 .btn-blue {
-  background: var(--duo-blue);
+  background: var(--duo-emerald);
   color: #FFFFFF;
-  box-shadow: 0 4px 0 var(--duo-blue-dark);
+  box-shadow: 0 4px 0 var(--duo-emerald-dark);
 }
 .btn-blue:active:not(:disabled) {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--duo-blue-dark);
+  box-shadow: 0 1px 0 var(--duo-emerald-dark);
 }
 
 .btn-red {
@@ -133,7 +134,7 @@ html, body {
 
 .btn-outline {
   background: #FFFFFF;
-  color: var(--duo-blue-dark);
+  color: var(--duo-green-dark);
   border: 2px solid var(--border);
   box-shadow: 0 4px 0 var(--border);
 }
@@ -298,7 +299,7 @@ html, body {
 .link-btn {
   background: none;
   border: none;
-  color: var(--duo-blue-dark);
+  color: var(--duo-green-dark);
   font-family: inherit;
   font-weight: 800;
   font-size: 13px;
@@ -478,9 +479,9 @@ html, body {
   cursor: pointer;
 }
 .preset-chip:active {
-  background: var(--duo-blue-light);
-  border-color: var(--duo-blue);
-  color: var(--duo-blue-dark);
+  background: var(--duo-green-soft);
+  border-color: var(--duo-green);
+  color: var(--duo-green-dark);
 }
 
 /* Options Row */
@@ -632,13 +633,13 @@ html, body {
 }
 
 .pill-chapter {
-  background: var(--duo-blue-light);
-  color: var(--duo-blue-dark);
+  background: var(--duo-green-soft);
+  color: var(--duo-green-dark);
 }
 
 .pill-type {
-  background: #F3E8FF;
-  color: #8B3DFF;
+  background: var(--duo-emerald-light);
+  color: var(--duo-emerald-dark);
 }
 
 .q-counter {
@@ -764,14 +765,14 @@ html, body {
 }
 
 .choice-btn.selected {
-  border-color: var(--duo-blue);
-  background: var(--duo-blue-light);
-  box-shadow: 0 3px 0 var(--duo-blue-dark);
-  color: var(--duo-blue-dark);
+  border-color: var(--duo-green);
+  background: var(--duo-green-soft);
+  box-shadow: 0 3px 0 var(--duo-green-dark);
+  color: var(--duo-green-dark);
 }
 .choice-btn.selected .choice-key {
-  border-color: var(--duo-blue);
-  background: var(--duo-blue);
+  border-color: var(--duo-green);
+  background: var(--duo-green);
   color: #FFFFFF;
 }
 .choice-btn.multi-choice .choice-key {
@@ -855,7 +856,7 @@ html, body {
 
 .matching-select:focus {
   outline: none;
-  border-color: var(--duo-blue);
+  border-color: var(--duo-green);
 }
 
 /* Quiz Footer & Feedback Sheet */
@@ -987,7 +988,7 @@ html, body {
 }
 
 .sum-card.sum-acc { border-color: var(--duo-green); }
-.sum-card.sum-score { border-color: var(--duo-blue); }
+.sum-card.sum-score { border-color: var(--duo-emerald); }
 
 .sum-card-head {
   font-size: 11px;
@@ -997,7 +998,7 @@ html, body {
   background: var(--duo-yellow);
 }
 .sum-acc .sum-card-head { background: var(--duo-green); }
-.sum-score .sum-card-head { background: var(--duo-blue); }
+.sum-score .sum-card-head { background: var(--duo-emerald); }
 
 .sum-card-val {
   font-size: 20px;
@@ -1132,8 +1133,8 @@ html, body {
   box-shadow: 0 4px 0 var(--duo-green-dark);
 }
 .deck-card.accent-blue {
-  border-color: #A5E2FF;
-  box-shadow: 0 4px 0 var(--duo-blue-dark);
+  border-color: #9EE2B0;
+  box-shadow: 0 4px 0 var(--duo-emerald-dark);
 }
 
 .deck-card-top {
@@ -1162,7 +1163,7 @@ html, body {
   background: var(--duo-green);
 }
 .accent-blue .deck-exam-badge {
-  background: var(--duo-blue);
+  background: var(--duo-emerald);
 }
 
 .deck-title {
@@ -1204,7 +1205,7 @@ html, body {
   transition: width 0.25s ease;
 }
 .accent-blue .deck-bar-fill {
-  background: var(--duo-blue);
+  background: var(--duo-emerald);
 }
 
 .deck-stats-text {
