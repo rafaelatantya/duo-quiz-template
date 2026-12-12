@@ -47,6 +47,8 @@ interface QuizSessionState {
   matchingChoices: string[];
   items: SessionItemLog[];
   questionStartedAt: number;
+  sessionStartedAt: number;
+  sessionElapsedBeforeSec: number;
 }
 
 interface AppState {
@@ -80,7 +82,9 @@ const state: AppState = {
     userAnswer: null,
     matchingChoices: [],
     items: [],
-    questionStartedAt: 0
+    questionStartedAt: 0,
+    sessionStartedAt: 0,
+    sessionElapsedBeforeSec: 0
   }
 };
 
@@ -152,6 +156,12 @@ function formatShortSec(sec: number): string {
   return `${m}m ${r}d`;
 }
 
+function getCurrentSessionWallSec(): number {
+  const base = state.session.sessionElapsedBeforeSec || 0;
+  if (!state.session.sessionStartedAt) return base;
+  return base + Math.max(0, (Date.now() - state.session.sessionStartedAt) / 1000);
+}
+
 function stopQuestionTimer(): void {
   if (questionTimerHandle !== null) {
     window.clearInterval(questionTimerHandle);
@@ -163,9 +173,13 @@ function startQuestionTimer(): void {
   stopQuestionTimer();
   state.session.questionStartedAt = Date.now();
   getEl('quiz-q-timer').textContent = '00:00';
+  getEl('quiz-session-timer').textContent = formatDurationMMSS(getCurrentSessionWallSec());
   questionTimerHandle = window.setInterval(() => {
-    const elapsed = (Date.now() - state.session.questionStartedAt) / 1000;
-    getEl('quiz-q-timer').textContent = formatDurationMMSS(elapsed);
+    if (!state.session.checked) {
+      const qElapsed = (Date.now() - state.session.questionStartedAt) / 1000;
+      getEl('quiz-q-timer').textContent = formatDurationMMSS(qElapsed);
+    }
+    getEl('quiz-session-timer').textContent = formatDurationMMSS(getCurrentSessionWallSec());
   }, 500);
 }
 
@@ -261,7 +275,9 @@ async function resumeOngoingSession(): Promise<void> {
     userAnswer: null,
     matchingChoices: [],
     items: Array.isArray(ongoing.items) ? ongoing.items : [],
-    questionStartedAt: Date.now()
+    questionStartedAt: Date.now(),
+    sessionStartedAt: Date.now(),
+    sessionElapsedBeforeSec: typeof ongoing.sessionElapsedBeforeSec === 'number' ? ongoing.sessionElapsedBeforeSec : 0
   };
 
   showScreen('quiz');
@@ -277,7 +293,8 @@ function persistCurrentSession(): void {
     correctCount: state.session.correctCount,
     wrongIds: state.session.wrongIds,
     sessionXp: state.session.sessionXp,
-    items: state.session.items
+    items: state.session.items,
+    sessionElapsedBeforeSec: Number(getCurrentSessionWallSec().toFixed(1))
   });
 }
 
@@ -520,7 +537,9 @@ function startSession(questionsList: Question[]): void {
     userAnswer: null,
     matchingChoices: [],
     items: [],
-    questionStartedAt: Date.now()
+    questionStartedAt: Date.now(),
+    sessionStartedAt: Date.now(),
+    sessionElapsedBeforeSec: 0
   };
 
   showScreen('quiz');
@@ -787,8 +806,8 @@ function checkCurrentAnswer(): void {
   }
 
   state.session.checked = true;
-  stopQuestionTimer();
   const durationSec = Math.max(0.5, Number(((Date.now() - state.session.questionStartedAt) / 1000).toFixed(1)));
+  getEl('quiz-q-timer').textContent = formatDurationMMSS(durationSec);
   state.session.items.push({
     qId: q.id,
     type: q.type,
@@ -869,6 +888,8 @@ function saveCompletedSessionRecord(): void {
   const totalQuestions = items.length;
   const correctCount = items.filter((i) => i.isCorrect).length;
   const totalDurationSec = Number(items.reduce((acc, i) => acc + i.durationSec, 0).toFixed(1));
+  const sessionWallSec = Number(Math.max(totalDurationSec, getCurrentSessionWallSec()).toFixed(1));
+  const idleDurationSec = Number(Math.max(0, sessionWallSec - totalDurationSec).toFixed(1));
   const avgSecPerQuestion = Number((totalDurationSec / totalQuestions).toFixed(1));
 
   const byType: Partial<Record<Question['type'], TypeTimingStat>> = {};
@@ -890,6 +911,8 @@ function saveCompletedSessionRecord(): void {
     correctCount,
     accuracy: Math.round((correctCount / totalQuestions) * 100),
     totalDurationSec,
+    sessionWallSec,
+    idleDurationSec,
     avgSecPerQuestion,
     byType,
     items
@@ -977,8 +1000,9 @@ function renderProfileScreen(): void {
         </div>
         <div class="session-metrics">
           <span class="session-chip">🎯 ${sess.correctCount}/${sess.totalQuestions} (${sess.accuracy}%)</span>
-          <span class="session-chip">⏱ Total ${formatShortSec(sess.totalDurationSec)}</span>
-          <span class="session-chip">⚡ ${formatShortSec(sess.avgSecPerQuestion)}/soal</span>
+          <span class="session-chip">⏱ Sesi ${formatShortSec(sess.sessionWallSec ?? sess.totalDurationSec)}</span>
+          <span class="session-chip">⚡ Aktif ${formatShortSec(sess.totalDurationSec)} (${formatShortSec(sess.avgSecPerQuestion)}/soal)</span>
+          <span class="session-chip muted">⏸ Idle/Baca ${formatShortSec(sess.idleDurationSec ?? 0)}</span>
           ${typeChips}
         </div>
       `;

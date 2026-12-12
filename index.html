@@ -222,7 +222,7 @@
             <div class="progress-shine"></div>
           </div>
         </div>
-        <div class="quiz-timer-badge" title="Waktu soal ini">⏱ <span id="quiz-q-timer">00:00</span></div>
+        <div class="quiz-timer-badge" title="Total waktu session">⏱ <span id="quiz-session-timer">00:00</span></div>
         <div class="quiz-xp-badge">⚡ <span id="quiz-session-xp">0</span></div>
         <button id="btn-sound-quiz" class="icon-btn icon-btn-sm" aria-label="Toggle suara">🔊</button>
       </header>
@@ -238,14 +238,17 @@
 
         <h2 id="q-prompt" class="q-prompt">Memuat soal...</h2>
 
-        <!-- Hint Toggle (Hidden until clicked) -->
-        <div id="hint-wrapper" class="hint-wrapper">
-          <button id="btn-toggle-hint" type="button" class="btn-hint">
-            <span>💡</span> <span id="btn-hint-label">Lihat Hint</span>
-          </button>
-          <div id="hint-box" class="hint-box hidden">
-            <strong>Hint:</strong> <span id="hint-text"></span>
+        <!-- Hint Toggle + Per-Question Timer -->
+        <div class="hint-timer-row">
+          <div id="hint-wrapper" class="hint-wrapper">
+            <button id="btn-toggle-hint" type="button" class="btn-hint">
+              <span>💡</span> <span id="btn-hint-label">Lihat Hint</span>
+            </button>
           </div>
+          <div class="q-timer-pill" title="Waktu pengerjaan soal ini">⏱ Soal: <span id="quiz-q-timer">00:00</span></div>
+        </div>
+        <div id="hint-box" class="hint-box hidden">
+          <strong>Hint:</strong> <span id="hint-text"></span>
         </div>
 
         <!-- Dynamic Answer Area -->

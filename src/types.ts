@@ -106,6 +106,7 @@ export interface OngoingSession {
   wrongIds: string[];
   sessionXp: number;
   items?: SessionItemLog[];
+  sessionElapsedBeforeSec?: number;
   savedAt?: string;
 }
 
@@ -132,6 +133,8 @@ export interface SessionRecord {
   correctCount: number;
   accuracy: number;
   totalDurationSec: number;
+  sessionWallSec?: number;
+  idleDurationSec?: number;
   avgSecPerQuestion: number;
   byType: Partial<Record<Question['type'], TypeTimingStat>>;
   items: SessionItemLog[];
