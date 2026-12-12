@@ -28,6 +28,7 @@ interface BaseQuestion {
   id: string;
   chapterId: string;
   source?: string;
+  context?: string;
   prompt: string;
   hint?: string;
   explanation?: string;

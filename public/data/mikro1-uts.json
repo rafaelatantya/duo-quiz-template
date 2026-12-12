@@ -673,7 +673,8 @@
         "$1$"
       ],
       "answer": 1,
-      "explanation": "1. Agregasi Engel: $0{,}7\\,e_{N,I} + 0{,}3(0{,}25) = 1$.\n2. $0{,}7\\,e_{N,I} + 0{,}075 = 1 \\implies 0{,}7\\,e_{N,I} = 0{,}925$.\n3. $e_{N,I} = \\frac{0{,}925}{0{,}7} \\approx 1{,}32$."
+      "explanation": "1. Agregasi Engel: $0{,}7\\,e_{N,I} + 0{,}3(0{,}25) = 1$.\n2. $0{,}7\\,e_{N,I} + 0{,}075 = 1 \\implies 0{,}7\\,e_{N,I} = 0{,}925$.\n3. $e_{N,I} = \\frac{0{,}925}{0{,}7} \\approx 1{,}32$.",
+      "context": "📌 Informasi Soal (Bab 5): Seorang konsumen mengonsumsi dua barang yaitu nasi padang ($) dan cendol ($) dengan pendapatan Rp8 juta/bulan. Sebanyak \\%$ pendapatannya digunakan untuk membeli nasi padang ( = 0{,}7$) dan \\%$ untuk cendol ( = 0{,}3$). Elastisitas pendapatan untuk cendol adalah {C,I} = 0{,}25$."
     },
     {
       "id": "mik-b5-mc4",
@@ -689,7 +690,8 @@
         "Barang komplementer"
       ],
       "answer": 0,
-      "explanation": "1. Karena elastisitas pendapatan $e_{N,I} = 1{,}32 > 0$, permintaan nasi padang naik saat pendapatan naik $\\implies$ barang NORMAL."
+      "explanation": "1. Karena elastisitas pendapatan $e_{N,I} = 1{,}32 > 0$, permintaan nasi padang naik saat pendapatan naik $\\implies$ barang NORMAL.",
+      "context": "📌 Informasi Soal (Bab 5): Seorang konsumen mengonsumsi dua barang yaitu nasi padang ($) dan cendol ($) dengan pendapatan Rp8 juta/bulan. Sebanyak \\%$ pendapatannya digunakan untuk membeli nasi padang ( = 0{,}7$) dan \\%$ untuk cendol ( = 0{,}3$). Elastisitas pendapatan untuk cendol adalah {C,I} = 0{,}25$."
     },
     {
       "id": "mik-b5-mc5",
@@ -705,7 +707,8 @@
         "Slutsky"
       ],
       "answer": 0,
-      "explanation": "1. Agregasi Engel menyatakan bahwa rata-rata tertimbang (oleh pangsa anggaran $s_i$) dari elastisitas pendapatan semua barang sama dengan 1: $\\sum s_i e_{i,I} = 1$."
+      "explanation": "1. Agregasi Engel menyatakan bahwa rata-rata tertimbang (oleh pangsa anggaran $s_i$) dari elastisitas pendapatan semua barang sama dengan 1: $\\sum s_i e_{i,I} = 1$.",
+      "context": "📌 Informasi Soal (Bab 5): Seorang konsumen mengonsumsi dua barang yaitu nasi padang ($) dan cendol ($) dengan pendapatan Rp8 juta/bulan. Sebanyak \\%$ pendapatannya digunakan untuk membeli nasi padang ( = 0{,}7$) dan \\%$ untuk cendol ( = 0{,}3$). Elastisitas pendapatan untuk cendol adalah {C,I} = 0{,}25$."
     },
     {
       "id": "mik-b5-mc6",

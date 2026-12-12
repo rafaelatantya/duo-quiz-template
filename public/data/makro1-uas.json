@@ -958,7 +958,8 @@
       ],
       "answer": 3,
       "explanation": "1. Baik (a) maupun (d) menggabungkan ekspansi fiskal ($IS$ geser kanan) dan ekspansi moneter ($LM$ geser kanan).\n2. Pergeseran serentak kedua kurva ke kanan mendorong pertumbuhan output ($Y$) paling besar.",
-      "source": "Modul Praktikum 2025"
+      "source": "Modul Praktikum 2025",
+      "context": "📌 Informasi Soal (Bab 11): Perhatikan 4 kombinasi kebijakan berikut:\n(a) Program kompensasi BBM diikuti pembelian obligasi oleh BI\n(b) Rendahnya investasi diikuti seigniorage oleh BI\n(c) Pajak dan suku bunga sama-sama ditingkatkan\n(d) Pengeluaran pemerintah ($) dan money supply ($) ditingkatkan"
     },
     {
       "id": "mp-b11-6",
@@ -974,7 +975,8 @@
       ],
       "answer": 2,
       "explanation": "1. Pilihan (c) menaikkan pajak ($IS$ geser kiri) sekaligus menaikkan suku bunga ($LM$ geser kiri).\n2. Output turun tajam ($Y \\downarrow$), sehingga pengangguran meningkat paling besar (Hukum Okun).",
-      "source": "Modul Praktikum 2025"
+      "source": "Modul Praktikum 2025",
+      "context": "📌 Informasi Soal (Bab 11): Perhatikan 4 kombinasi kebijakan berikut:\n(a) Program kompensasi BBM diikuti pembelian obligasi oleh BI\n(b) Rendahnya investasi diikuti seigniorage oleh BI\n(c) Pajak dan suku bunga sama-sama ditingkatkan\n(d) Pengeluaran pemerintah ($) dan money supply ($) ditingkatkan"
     },
     {
       "id": "mp-b11-7",
@@ -1320,7 +1322,8 @@
       ],
       "answer": 0,
       "explanation": "1. Bentuk umum Kurva Phillips: $\\pi - \\pi_{-1} = -\\beta(u - u^n)$.\n2. Dari $\\pi - \\pi_{-1} = -0{,}5(u - 0{,}06)$, langsung terlihat $u^n = 0{,}06$ atau $6\\%$.",
-      "source": "Modul Praktikum 2025"
+      "source": "Modul Praktikum 2025",
+      "context": "📌 Informasi Soal (Bab 13): Perhatikan persamaan Kurva Phillips di Negara Makro: $\\pi - \\pi_{-1} = -0{,}5(u - 0{,}06)$."
     },
     {
       "id": "mp-b13-9",
@@ -1337,7 +1340,8 @@
       "answer": 2,
       "explanation": "1. Substitusi $\\Delta\\pi = -0{,}05$: $-0{,}05 = -0{,}5(u - 0{,}06) \\implies u - 0{,}06 = 0{,}10 \\implies u = 0{,}16$.\n2. Menurut Hukum Okun, tambahan pengangguran $10\\%$ mengurangi PDB sebesar $2 \\times 10\\% = 20\\%$.\n3. Rasio pengorbanan $= \\frac{20\\%}{5\\%} = 4$.",
       "explanationImage": "./assets/graphs/phillips_curve.png",
-      "source": "Modul Praktikum 2025"
+      "source": "Modul Praktikum 2025",
+      "context": "📌 Informasi Soal (Bab 13): Perhatikan persamaan Kurva Phillips di Negara Makro: $\\pi - \\pi_{-1} = -0{,}5(u - 0{,}06)$."
     },
     {
       "id": "mp-b13-10",
@@ -1354,7 +1358,8 @@
       "answer": 0,
       "explanation": "1. Menurunkan inflasi dari $10\\%$ ke $5\\%$ membutuhkan kontraksi $AD$ (disinflasi).\n2. Berdasarkan Kurva Phillips jangka pendek, penurunan inflasi memiliki trade-off kenaikan pengangguran di jangka pendek ($u > u^n$).",
       "explanationImage": "./assets/graphs/phillips_curve.png",
-      "source": "Modul Praktikum 2025"
+      "source": "Modul Praktikum 2025",
+      "context": "📌 Informasi Soal (Bab 13): Perhatikan persamaan Kurva Phillips di Negara Makro: $\\pi - \\pi_{-1} = -0{,}5(u - 0{,}06)$."
     }
   ]
 }

@@ -225,9 +225,14 @@
         <div class="match-summary">
           <span id="match-count-text">0 soal cocok dengan filter</span>
         </div>
-        <button id="btn-start-quiz" class="btn-3d btn-green btn-block" disabled>
-          MULAI LATIHAN
-        </button>
+        <div class="cta-btn-pair">
+          <button id="btn-start-quiz" class="btn-3d btn-green btn-block" disabled>
+            MULAI LATIHAN
+          </button>
+          <button id="btn-browse-questions" class="btn-3d btn-outline btn-browse" disabled title="Mode Baca Semua Soal">
+            📖 MODE BACA
+          </button>
+        </div>
       </footer>
     </section>
 
@@ -254,6 +259,7 @@
           <span id="q-counter" class="q-counter">1 / 10</span>
         </div>
 
+        <div id="q-context-box" class="q-context-box hidden"></div>
         <h2 id="q-prompt" class="q-prompt">Memuat soal...</h2>
 
         <!-- Hint Toggle + Per-Question Timer -->
@@ -351,6 +357,25 @@
           KEMBALI KE MENU UJIAN
         </button>
       </footer>
+    </section>
+
+    <!-- ==================== BROWSE / VIEW ALL QUESTIONS SCREEN ==================== -->
+    <section id="screen-browse" class="screen">
+      <header class="top-header">
+        <div class="brand">
+          <button id="btn-back-from-browse" class="icon-btn" title="Kembali" aria-label="Kembali">←</button>
+          <div>
+            <h1 id="browse-title" class="brand-title">Mode Baca Soal</h1>
+            <p id="browse-subtitle" class="brand-sub">0 soal</p>
+          </div>
+        </div>
+        <label class="browse-toggle-pill">
+          <input type="checkbox" id="toggle-browse-answers" checked />
+          <span>Kunci</span>
+        </label>
+      </header>
+
+      <main id="browse-list" class="browse-list"></main>
     </section>
 
     <!-- ==================== PROFILE & ANALYTICS SCREEN ==================== -->

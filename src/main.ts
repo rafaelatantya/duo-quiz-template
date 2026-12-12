@@ -115,7 +115,8 @@ const screens = {
   home: getEl('screen-home'),
   quiz: getEl('screen-quiz'),
   summary: getEl('screen-summary'),
-  profile: getEl('screen-profile')
+  profile: getEl('screen-profile'),
+  browse: getEl('screen-browse')
 };
 
 type ScreenName = keyof typeof screens;
@@ -463,6 +464,7 @@ function updateStatsAndCounts(): void {
       ? `${effectiveCount} soal siap dikerjakan (dari ${available} tersedia)`
       : 'Tidak ada soal yang cocok dengan filter ini';
   getEl<HTMLButtonElement>('btn-start-quiz').disabled = available === 0;
+  getEl<HTMLButtonElement>('btn-browse-questions').disabled = available === 0;
 }
 
 function renderChapters(): void {
@@ -594,6 +596,14 @@ function renderCurrentQuestion(): void {
   } else {
     srcBadge.classList.add('hidden');
   }
+  const ctxBox = getEl('q-context-box');
+  if (q.context) {
+    ctxBox.textContent = q.context;
+    ctxBox.classList.remove('hidden');
+  } else {
+    ctxBox.classList.add('hidden');
+  }
+
   getEl('q-counter').textContent = `${index + 1} / ${queue.length}`;
   getEl('q-prompt').textContent = q.prompt;
   startQuestionTimer();
@@ -624,6 +634,7 @@ function renderCurrentQuestion(): void {
     renderMatching(q, area);
   }
 
+  renderMath(getEl('q-context-box'));
   renderMath(getEl('q-prompt'));
   renderMath(getEl('hint-text'));
   renderMath(area);
@@ -921,6 +932,95 @@ function saveCompletedSessionRecord(): void {
   appendSessionRecord(record);
 }
 
+function renderBrowseScreen(): void {
+  if (!state.bank || !state.activeDeckId) return;
+  const qs = getFilteredQuestions();
+  const showAnswers = getEl<HTMLInputElement>('toggle-browse-answers').checked;
+  const deck = state.catalog?.decks.find((d) => d.id === state.activeDeckId);
+
+  getEl('browse-title').textContent = deck ? `Baca: ${deck.title}` : 'Mode Baca Soal';
+  getEl('browse-subtitle').textContent = `${qs.length} soal sesuai filter`;
+
+  const listEl = getEl('browse-list');
+  listEl.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  qs.forEach((q, i) => {
+    const card = document.createElement('article');
+    card.className = 'browse-card';
+
+    let optionsHtml = '';
+    if (q.type === 'true_false') {
+      optionsHtml = `
+        <div class="browse-options">
+          <div class="browse-opt${showAnswers && q.answer === true ? ' is-correct' : ''}">👍 BENAR</div>
+          <div class="browse-opt${showAnswers && q.answer === false ? ' is-correct' : ''}">👎 SALAH</div>
+        </div>
+      `;
+    } else if (q.type === 'single_choice') {
+      optionsHtml =
+        `<div class="browse-options">` +
+        q.options
+          .map(
+            (opt, idx) =>
+              `<div class="browse-opt${showAnswers && idx === q.answer ? ' is-correct' : ''}"><strong>${letters[idx] || idx + 1}.</strong> ${opt}</div>`
+          )
+          .join('') +
+        `</div>`;
+    } else if (q.type === 'multiple_choice') {
+      const ansSet = new Set(q.answers);
+      optionsHtml =
+        `<div class="browse-options">` +
+        q.options
+          .map(
+            (opt, idx) =>
+              `<div class="browse-opt${showAnswers && ansSet.has(idx) ? ' is-correct' : ''}"><strong>${letters[idx] || idx + 1}.</strong> ${opt}</div>`
+          )
+          .join('') +
+        `</div>`;
+    } else if (q.type === 'matching') {
+      optionsHtml =
+        `<div class="browse-options">` +
+        q.pairs
+          .map(
+            (p, idx) =>
+              `<div class="browse-opt${showAnswers ? ' is-correct' : ''}">${idx + 1}. ${p.left}${showAnswers ? ` → <strong>${p.right}</strong>` : ''}</div>`
+          )
+          .join('') +
+        `</div>`;
+    }
+
+    const answerBlockHtml = showAnswers
+      ? `
+        <div class="browse-answer-block">
+          ${q.explanation ? `<div>${q.explanation}</div>` : ''}
+          ${q.explanationImage ? `<img src="${q.explanationImage}" class="feedback-image" alt="Grafik penjelasan" loading="lazy" />` : ''}
+          ${q.detailedExplanation ? `<div class="browse-detail-text">${q.detailedExplanation}</div>` : ''}
+        </div>
+      `
+      : '';
+
+    card.innerHTML = `
+      <div class="question-meta">
+        <span class="pill pill-code">#${q.id.toUpperCase()}</span>
+        <span class="pill pill-chapter">${getChapterTitle(q.chapterId)}</span>
+        <span class="pill pill-type">${TYPE_LABELS[q.type]}</span>
+        ${q.source ? `<span class="pill pill-source">📄 ${q.source}</span>` : ''}
+        <span class="q-counter">${i + 1} / ${qs.length}</span>
+      </div>
+      ${q.context ? `<div class="q-context-box">${q.context}</div>` : ''}
+      <p class="browse-prompt">${q.prompt}</p>
+      ${optionsHtml}
+      ${answerBlockHtml}
+    `;
+
+    listEl.appendChild(card);
+  });
+
+  renderMath(listEl);
+  showScreen('browse');
+}
+
 function renderProfileScreen(): void {
   const history = loadSessionHistory();
   getEl('profile-storage-usage').textContent = estimateStorageUsageKB();
@@ -1106,6 +1206,21 @@ function bindEvents(): void {
   getEl('btn-start-quiz').addEventListener('click', () => {
     sound.playClick();
     startSession(getFilteredQuestions());
+  });
+
+  getEl('btn-browse-questions').addEventListener('click', () => {
+    sound.playClick();
+    renderBrowseScreen();
+  });
+
+  getEl('btn-back-from-browse').addEventListener('click', () => {
+    sound.playClick();
+    renderHome();
+  });
+
+  getEl('toggle-browse-answers').addEventListener('change', () => {
+    sound.playClick();
+    renderBrowseScreen();
   });
 
   getEl<HTMLSelectElement>('opt-limit').addEventListener('change', (e) => {
