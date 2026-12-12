@@ -34,6 +34,17 @@
       "subtitle": "Pendapatan Nasional, Pasar Tenaga Kerja, Model Solow & Ekonomi Terbuka",
       "dataFile": "./data/makro1-uts.json",
       "accent": "blue"
+    },
+    {
+      "id": "mikro1-uts",
+      "course": "Teori Mikroekonomi I",
+      "code": "EKO202",
+      "examType": "UTS",
+      "badge": "UTS",
+      "title": "Teori Mikroekonomi I — UTS",
+      "subtitle": "Preferensi, Utilitas, Efek Substitusi/Pendapatan, Slutsky & Elastisitas",
+      "dataFile": "./data/mikro1-uts.json",
+      "accent": "blue"
     }
   ]
 }

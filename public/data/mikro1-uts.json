@@ -1,0 +1,1013 @@
+{
+  "meta": {
+    "id": "mikro1-uts",
+    "title": "Teori Mikroekonomi I — UTS",
+    "subtitle": "EKO202 • Bab 1–7 (Modul Responsi Mikroekonomi I)"
+  },
+  "chapters": [
+    {
+      "id": "mik-bab-1",
+      "title": "Bab 1: Model Ekonomi & Matematika Mikro",
+      "description": "Ekonomi positif/normatif, paradoks air-berlian, turunan parsial, FOC & SOC"
+    },
+    {
+      "id": "mik-bab-2",
+      "title": "Bab 2: Preferensi dan Utilitas",
+      "description": "Aksioma preferensi, kurva indiferen, MRS, dan fungsi utilitas CES"
+    },
+    {
+      "id": "mik-bab-3",
+      "title": "Bab 3: Maksimisasi Utilitas & Pilihan",
+      "description": "MRS = Px/Py, multiplier Lagrange, corner solution & pajak lump-sum vs barang"
+    },
+    {
+      "id": "mik-bab-4",
+      "title": "Bab 4: Efek Substitusi & Efek Pendapatan",
+      "description": "Barang normal, inferior, Giffen, kurva Marshallian vs Hicksian"
+    },
+    {
+      "id": "mik-bab-5",
+      "title": "Bab 5: Persamaan Slutsky & Elastisitas",
+      "description": "Persamaan Slutsky, surplus konsumen, dan agregasi Engel"
+    },
+    {
+      "id": "mik-bab-6",
+      "title": "Bab 6: Hubungan Permintaan Antar Barang",
+      "description": "Gross/net substitutes & complements, composite commodity & household production"
+    },
+    {
+      "id": "mik-bab-7",
+      "title": "Bab 7: Permintaan Pasar & Elastisitas",
+      "description": "Penjumlahan horizontal, elastisitas harga/pendapatan/silang & pergeseran kurva"
+    }
+  ],
+  "questions": [
+    {
+      "id": "mik-b1-tf1",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam teori Marjinalis, nilai (value) suatu barang didefinisikan berdasarkan tingkat kepentingannya pada unit tambahan (marginal utility), bukan sekadar biaya tenaga kerja.",
+      "hint": "Revolusi marjinalis menekankan kegunaan/kepentingan marjinal dalam menentukan nilai.",
+      "answer": true,
+      "explanation": "1. Teori Marjinalis mendefinisikan nilai barang berdasarkan kegunaan/tingkat kepentingan marjinalnya bagi konsumen.\n2. Konsep inilah yang memecahkan paradoks air dan berlian."
+    },
+    {
+      "id": "mik-b1-tf2",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam model permintaan-penawaran Marshallian, kurva permintaan menunjukkan biaya marjinal, sedangkan kurva penawaran menunjukkan nilai marjinal.",
+      "hint": "Terbalik! Permintaan mencerminkan nilai marjinal (kesediaan membayar), penawaran mencerminkan biaya marjinal.",
+      "answer": false,
+      "explanation": "1. Kurva PERMINTAAN menunjukkan nilai marjinal (willingness to pay / $MU$).\n2. Kurva PENAWARAN menunjukkan biaya marjinal ($MC$). Jadi pernyataan terbalik.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Kurva permintaan = nilai marjinal konsumen.\n• Kurva penawaran = biaya marjinal produsen ($MC$)."
+    },
+    {
+      "id": "mik-b1-tf3",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam kurva batas kemungkinan produksi (PPF) yang berbentuk cekung terhadap titik nol, nilai biaya imbangan (opportunity cost) adalah SAMA di setiap titik di sepanjang kurva.",
+      "hint": "PPF cekung (bowed outward) menunjukkan increasing opportunity cost.",
+      "answer": false,
+      "explanation": "1. PPF yang cekung terhadap titik asal memiliki slope yang makin curam (increasing opportunity cost).\n2. Opportunity cost yang konstan hanya terjadi jika PPF berbentuk GARIS LURUS.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• PPF cekung $\\implies$ opportunity cost MENINGKAT di sepanjang kurva.\n• Opportunity cost konstan hanya terjadi pada PPF berbentuk garis lurus."
+    },
+    {
+      "id": "mik-b1-tf4",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam hubungan laba $\\pi = f(q)$, ketika $\\frac{\\Delta \\pi}{\\Delta q} < 0$, laba dapat ditingkatkan dengan cara mengurangi kuantitas yang diproduksi.",
+      "hint": "Jika tambahan $q$ menurunkan laba ($\\frac{d\\pi}{dq} < 0$), maka mengurangi $q$ akan menaikkan laba.",
+      "answer": true,
+      "explanation": "1. $\\frac{\\Delta \\pi}{\\Delta q} < 0$ berarti menaikkan $q$ justru mengurangi laba.\n2. Maka untuk meningkatkan laba, perusahaan harus MENGURANGI kuantitas $q$ hingga $\\frac{d\\pi}{dq} = 0$."
+    },
+    {
+      "id": "mik-b1-tf5",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam hubungan antara variabel positif $y > 0$ dan $x > 0$, tanda dari elastisitas ($e_{y,x}$) dan turunan parsial ($\\frac{\\partial y}{\\partial x}$) pasti sama.",
+      "hint": "$e_{y,x} = \\frac{\\partial y}{\\partial x} \\cdot \\frac{x}{y}$ dengan $\\frac{x}{y} > 0$.",
+      "answer": true,
+      "explanation": "1. Rumus elastisitas: $e_{y,x} = \\frac{\\partial y}{\\partial x} \\cdot \\frac{x}{y}$.\n2. Untuk variabel ekonomi positif ($x > 0, y > 0$), rasio $\\frac{x}{y} > 0$ sehingga tanda $e_{y,x}$ selalu sama dengan tanda $\\frac{\\partial y}{\\partial x}$."
+    },
+    {
+      "id": "mik-b1-tf6",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Banyaknya unsur yang dijumlahkan dalam diferensial total $dy = \\frac{\\partial y}{\\partial x_1}dx_1 + \\dots + \\frac{\\partial y}{\\partial x_n}dx_n$ adalah sebanyak semua variabel dalam persamaan, TERMASUK variabel dependen $y$.",
+      "hint": "Ruas kanan diferensial total hanya menjumlahkan turunan parsial terhadap variabel-variabel INDEPENDEN ($x_1, \\dots, x_n$).",
+      "answer": false,
+      "explanation": "1. Untuk $y = f(x_1, x_2, \\dots, x_n)$, diferensial total adalah $dy = \\sum_{i=1}^n \\frac{\\partial f}{\\partial x_i}dx_i$.\n2. Banyaknya suku yang dijumlahkan hanya sebanyak variabel INDEPENDEN ($n$), tidak termasuk variabel dependen $y$."
+    },
+    {
+      "id": "mik-b1-mc1",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Yang ingin dimaksimumkan oleh individu (konsumen), pengusaha (produsen), dan pemerintah secara berturut-turut adalah:",
+      "hint": "Konsumen $\\to$ utilitas/kepuasan; Produsen $\\to$ laba; Pemerintah $\\to$ kesejahteraan sosial.",
+      "options": [
+        "Laba, kepuasan, dan kesejahteraan",
+        "Kepuasan, kesejahteraan, dan laba",
+        "Kepuasan, laba, dan kesejahteraan",
+        "Kesejahteraan, kepuasan, dan laba"
+      ],
+      "answer": 2,
+      "explanation": "1. Individu memaksimalkan kepuasan (utilitas $U$).\n2. Pengusaha memaksimalkan laba ($\\pi$).\n3. Pemerintah memaksimalkan kesejahteraan masyarakat (social welfare)."
+    },
+    {
+      "id": "mik-b1-mc2",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Manakah yang terkait dengan karakteristik pernyataan POSITIF (positive economics)?",
+      "hint": "Ekonomi positif bersifat objektif/faktual (apa yang terjadi secara aktual), bukan opini 'seharusnya' (normatif).",
+      "options": [
+        "Terkait alokasi sumber daya secara aktual dan nyata dilakukan (objektif/dapat diuji)",
+        "Terkait dengan unsur-unsur nilai dan value judgement",
+        "Terkait dengan sistem filsafat dan kebudayaan",
+        "Terkait dengan bagaimana seharusnya sumber daya dialokasikan"
+      ],
+      "answer": 0,
+      "explanation": "1. Ekonomi positif menjelaskan fakta/hubungan sebab-akibat secara objektif ('what is').\n2. Opsi B, C, D adalah ciri ekonomi normatif ('what ought to be')."
+    },
+    {
+      "id": "mik-b1-mc3",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Pemecahan paradoks air-berlian oleh model Marshallian adalah:",
+      "hint": "Marshall menggabungkan sisi permintaan (nilai marjinal) DAN sisi penawaran (biaya produksi marjinal).",
+      "options": [
+        "Air yang memiliki nilai guna besar memiliki nilai tukar kecil",
+        "Air harganya rendah karena memiliki nilai marjinal dan biaya produksi marjinal yang rendah",
+        "Hanya karena ketersediaan air relatif melimpah semata",
+        "Harga air rendah hanya karena input tenaga kerjanya sedikit"
+      ],
+      "answer": 1,
+      "explanation": "1. Model Marshallian menyatukan permintaan dan penawaran.\n2. Harga keseimbangan air rendah karena baik nilai marjinalnya (permintaan) maupun biaya produksi marjinalnya (penawaran) sama-sama rendah."
+    },
+    {
+      "id": "mik-b1-mc4",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Representasi matematika dari asumsi ceteris paribus adalah:",
+      "hint": "Mengubah satu variabel sambil menjaga variabel lain konstan = turunan parsial ($\\frac{\\partial y}{\\partial x}$).",
+      "options": [
+        "Turunan parsial (partial derivatives)",
+        "Aturan orde kedua (second order conditions)",
+        "Biaya imbangan (opportunity cost)",
+        "Teorema amplop (envelope theorem)"
+      ],
+      "answer": 0,
+      "explanation": "1. Turunan parsial $\\frac{\\partial f(x_1, x_2)}{\\partial x_1}$ mengukur perubahan fungsi akibat $x_1$ sementara $x_2$ dijaga konstan (ceteris paribus)."
+    },
+    {
+      "id": "mik-b1-mc5",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Diketahui fungsi laba $\\pi = f(Q)$. Kondisi syarat pertama (First Order Condition / FOC) untuk memperoleh laba maksimum adalah:",
+      "hint": "Titik stasioner terjadi saat kemiringan fungsi $= 0$.",
+      "options": [
+        "$\\frac{d\\pi}{dQ} > 0$",
+        "$\\frac{d\\pi}{dQ} \\neq 0$",
+        "$\\frac{d\\pi}{dQ} = 0$",
+        "$\\frac{d\\pi}{dQ} < 0$"
+      ],
+      "answer": 2,
+      "explanation": "1. Syarat perlu (FOC) untuk nilai ekstrem (maksimum/minimum) adalah turunan pertama sama dengan nol: $\\frac{d\\pi}{dQ} = 0$."
+    },
+    {
+      "id": "mik-b1-mc6",
+      "chapterId": "mik-bab-1",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Syarat kedua (Second Order Condition / SOC) agar titik stasioner fungsi laba $\\pi = f(Q)$ benar-benar merupakan titik MAKSIMUM adalah:",
+      "hint": "Kurva harus cekung ke bawah (concave) di titik maksimum $\\implies$ turunan kedua negatif.",
+      "options": [
+        "$\\frac{d^2\\pi}{dQ^2} < 0$",
+        "$\\frac{d^2\\pi}{dQ^2} = 0$",
+        "$\\frac{d^2\\pi}{dQ^2} > 0$",
+        "$\\frac{d^2\\pi}{dQ^2} \\neq 0$"
+      ],
+      "answer": 0,
+      "explanation": "1. Syarat cukup (SOC) untuk titik maksimum adalah turunan kedua negatif: $\\frac{d^2\\pi}{dQ^2} < 0$ (kurva cekung ke bawah)."
+    },
+    {
+      "id": "mik-b2-tf1",
+      "chapterId": "mik-bab-2",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Kurva indiferen merupakan kurva yang menghubungkan titik-titik kombinasi konsumsi dua barang yang memberikan tingkat kepuasan yang sama.",
+      "hint": "Sepanjang kurva indiferen, $U(X, Y) = \\bar{U}$ (konstan).",
+      "answer": true,
+      "explanation": "1. Definisi kurva indiferen: lokus semua bundel $(X, Y)$ yang menghasilkan tingkat utilitas sama ($U(X, Y) = c$)."
+    },
+    {
+      "id": "mik-b2-tf2",
+      "chapterId": "mik-bab-2",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Marginal utility menunjukkan tambahan kepuasan yang diperoleh konsumen dari mengkonsumsi satu unit tambahan produk akhir.",
+      "hint": "$MU_x = \\frac{\\partial U}{\\partial x}$.",
+      "answer": true,
+      "explanation": "1. Marginal Utility ($MU_x = \\frac{\\partial U}{\\partial x}$) mengukur tambahan kepuasan akibat menambah 1 unit barang $x$ (ceteris paribus)."
+    },
+    {
+      "id": "mik-b2-tf3",
+      "chapterId": "mik-bab-2",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Kurva indiferen dapat saling berpotongan satu dengan lainnya dalam menentukan suatu pilihan.",
+      "hint": "Jika berpotongan, maka aksioma transitivitas dan asumsi 'more is better' akan dilanggar!",
+      "answer": false,
+      "explanation": "1. Kurva indiferen TIDAK PERNAH berpotongan karena melanggar aksioma transitivitas dan asumsi non-satiation (lebih banyak lebih disukai).",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Jika dua kurva indiferen berpotongan di titik $A$, maka bundel dengan barang lebih banyak ($B$) dan lebih sedikit ($C$) akan memiliki utilitas sama — kontradiksi dengan transitivitas."
+    },
+    {
+      "id": "mik-b2-tf4",
+      "chapterId": "mik-bab-2",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Pilihan yang proporsional (kombinasi/rata-rata dari dua bundel ekstrem) lebih TIDAK dipilih oleh seorang individu dengan preferensi konveks.",
+      "hint": "Preferensi konveks (kurva indiferen cembung ke asal) justru berarti konsumen LEBIH MENYUKAI kombinasi yang seimbang daripada bundel ekstrem.",
+      "answer": false,
+      "explanation": "1. Asumsi konveksitas preferensi (diminishing $MRS$) menyatakan bahwa kombinasi/rata-rata yang seimbang LEBIH DISUKAI daripada bundel ekstrem."
+    },
+    {
+      "id": "mik-b2-tf5",
+      "chapterId": "mik-bab-2",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Ketika fungsi utilitas berbentuk linier ($U = aX + bY$), nilai $MRS$ bernilai konstan di sepanjang kurva indiferen.",
+      "hint": "$MRS = \\frac{MU_x}{MU_y} = \\frac{a}{b}$.",
+      "answer": true,
+      "explanation": "1. Pada fungsi utilitas linier (substitusi sempurna) $U = aX + bY$, $MU_x = a$ dan $MU_y = b$.\n2. Maka $MRS = \\frac{a}{b}$ yang bernilai KONSTAN di sepanjang kurva indiferen."
+    },
+    {
+      "id": "mik-b2-mc1",
+      "chapterId": "mik-bab-2",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Pernyataan 'A lebih disukai daripada B, atau B lebih disukai daripada A, atau A dan B sama-sama disukai' merupakan properti preferensi:",
+      "hint": "Konsumen selalu mampu membandingkan dua bundel apa pun = Completeness.",
+      "options": [
+        "Kelengkapan (Completeness)",
+        "Kegunaan (Utility)",
+        "Transitivitas (Transitivity)",
+        "Pilihan (Choice)"
+      ],
+      "answer": 0,
+      "explanation": "1. Aksioma Kelengkapan (Completeness) menyatakan bahwa untuk setiap dua bundel $A$ dan $B$, konsumen pasti dapat menentukan $A \\succ B$, $B \\succ A$, atau $A \\sim B$."
+    },
+    {
+      "id": "mik-b2-mc2",
+      "chapterId": "mik-bab-2",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Menurut aksioma transitivitas, jika Budi lebih menyukai A daripada B, lebih menyukai B daripada C, dan lebih menyukai C daripada D, maka pernyataan yang BENAR adalah:",
+      "hint": "$A \\succ B \\succ C \\succ D \\implies B \\succ D$ dan $A \\succ D$.",
+      "options": [
+        "Budi lebih menyukai D daripada A",
+        "Budi menyukai A dan D sama besar",
+        "Budi lebih menyukai B daripada D",
+        "Budi lebih menyukai C daripada A"
+      ],
+      "answer": 2,
+      "explanation": "1. Dari $A \\succ B$, $B \\succ C$, dan $C \\succ D$, aksioma transitivitas menyimpulkan $B \\succ D$ (Budi lebih menyukai B daripada D)."
+    },
+    {
+      "id": "mik-b2-mc3",
+      "chapterId": "mik-bab-2",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Di antara pernyataan berikut, pernyataan manakah yang SALAH terkait kurva indiferen?",
+      "hint": "Kurva indiferen tidak boleh saling berpotongan.",
+      "options": [
+        "Semakin jauh dari titik asal, tingkat kepuasan semakin tinggi",
+        "Slope kurva indiferen negatif karena menambah X mengharuskan pengorbanan Y agar kepuasan tetap",
+        "$MRS$ semakin menurun seiring semakin banyak X yang dikonsumsi",
+        "Kurva indiferen dapat berpotongan antara satu dengan yang lainnya"
+      ],
+      "answer": 3,
+      "explanation": "1. Kurva indiferen tidak pernah berpotongan karena melanggar aksioma transitivitas dan non-satiation."
+    },
+    {
+      "id": "mik-b2-mc4",
+      "chapterId": "mik-bab-2",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Bentuk kurva indiferen yang cembung terhadap titik asal (convex to the origin) menunjukkan:",
+      "hint": "Semakin ke kanan, kemiringan kurva indiferen makin landai ($MRS$ menurun).",
+      "options": [
+        "Pendapatan riil yang semakin kecil",
+        "Nilai $MRS$ yang semakin meningkat",
+        "Tingkat kepuasan yang semakin kecil",
+        "Nilai $MRS$ yang semakin menurun (diminishing MRS)"
+      ],
+      "answer": 3,
+      "explanation": "1. Kurva indiferen cembung ke asal mencerminkan diminishing $MRS$: semakin banyak $X$ dimiliki, semakin sedikit $Y$ yang rela dikorbankan untuk tambahan 1 unit $X$."
+    },
+    {
+      "id": "mik-b2-mc5",
+      "chapterId": "mik-bab-2",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Terkait fungsi utilitas CES $U(X,Y) = \\frac{X^\\delta}{\\delta} + \\frac{Y^\\delta}{\\delta}$, pernyataan manakah yang BENAR?",
+      "hint": "Semua properti CES: $\\delta = 1$ (substitusi sempurna), $\\delta \\to 0$ (Cobb-Douglas), $\\delta \\to -\\infty$ (komplemen sempurna).",
+      "options": [
+        "Substitusi sempurna terjadi saat $\\delta = 1$, Cobb-Douglas saat $\\delta \\to 0$, dan komplemen sempurna saat $\\delta \\to -\\infty$",
+        "Substitusi sempurna terjadi saat $\\delta = 0$",
+        "Cobb-Douglas terjadi saat $\\delta = 1$",
+        "Komplemen sempurna terjadi saat $\\delta = +\\infty$"
+      ],
+      "answer": 0,
+      "explanation": "1. Pada fungsi utilitas CES dengan elastisitas substitusi $\\sigma = \\frac{1}{1 - \\delta}$:\n• $\\delta = 1 \\implies \\sigma = \\infty$ (substitusi sempurna)\n• $\\delta \\to 0 \\implies \\sigma = 1$ (Cobb-Douglas)\n• $\\delta \\to -\\infty \\implies \\sigma = 0$ (komplemen sempurna)."
+    },
+    {
+      "id": "mik-b3-tf1",
+      "chapterId": "mik-bab-3",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Syarat tercapainya utilitas maksimum bagi konsumen adalah pada saat garis anggaran bersinggungan dengan kurva indiferen dengan $MRS$ yang semakin NAIK.",
+      "hint": "Syarat kedua (SOC) utilitas maksimum mensyaratkan kurva indiferen cembung ($MRS$ MENURUN, bukan naik).",
+      "answer": false,
+      "explanation": "1. Syarat utilitas maksimum (interior solution): $MRS = \\frac{P_x}{P_y}$ DAN $MRS$ MENURUN (diminishing $MRS$).\n2. Jika $MRS$ menaik, titik singgung justru merupakan utilitas minimum.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya: menyebut '$MRS$ yang semakin naik'.\n• Seharusnya: $MRS$ harus semakin MENURUN (kurva indiferen cembung ke asal)."
+    },
+    {
+      "id": "mik-b3-tf2",
+      "chapterId": "mik-bab-3",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Penarikan pajak pendapatan (lump-sum tax) berdampak LEBIH BESAR dalam menurunkan kesejahteraan konsumen dibandingkan pajak barang (excise/ad valorem tax) dengan penerimaan pajak yang sama.",
+      "hint": "Pajak barang mendistorsi harga relatif ($P_x/P_y$) sehingga menurunkan utilitas LEBIH BESAR daripada pajak pendapatan lump-sum.",
+      "answer": false,
+      "explanation": "1. Dengan penerimaan pajak yang sama, pajak barang (ad valorem/excise) mengubah rasio harga relatif sehingga menciptakan distorsi (excess burden).\n2. Akibatnya utilitas konsumen di bawah pajak lump-sum lebih TINGGI (penurunan kesejahteraan lebih KECIL) daripada pajak barang.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Lump-sum tax tidak mendistorsi harga relatif, sehingga penurunan utilitasnya lebih KECIL dibandingkan pajak barang dengan penerimaan sama."
+    },
+    {
+      "id": "mik-b3-tf3",
+      "chapterId": "mik-bab-3",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam prinsip dasar optimasi konsumen satu periode dengan pendapatan tetap dan asumsi 'more is better', individu menghabiskan seluruh pendapatannya ($P_x X + P_y Y = I$).",
+      "hint": "Asumsi non-satiation membuat kendala anggaran mengikat (binding constraint).",
+      "answer": true,
+      "explanation": "1. Karena konsumen selalu menyukai lebih banyak barang (non-satiation), tidak ada pendapatan yang dibiarkan tersisa.\n2. Titik optimal selalu berada tepat di garis anggaran $P_x X + P_y Y = I$."
+    },
+    {
+      "id": "mik-b3-tf4",
+      "chapterId": "mik-bab-3",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dual dari maksimisasi utilitas (minimisasi pengeluaran) adalah mengalokasikan pendapatan untuk mencapai tingkat utilitas tertentu dengan pengeluaran MAKSIMAL.",
+      "hint": "Dualnya adalah mencapai utilitas $\\bar{U}$ dengan pengeluaran MINIMAL (expenditure minimization), bukan maksimal.",
+      "answer": false,
+      "explanation": "1. Masalah dual dari maksimisasi utilitas adalah MINIMISASI PENGELUARAN ($\\min E = P_x X + P_y Y$ s.t. $U(X,Y) = \\bar{U}$), bukan pengeluaran maksimal."
+    },
+    {
+      "id": "mik-b3-tf5",
+      "chapterId": "mik-bab-3",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Utilitas maksimum pada solusi sudut (corner solution — hanya mengonsumsi 1 jenis barang) menyebabkan syarat $MRS = \\frac{P_x}{P_y}$ tidak lagi harus berlaku.",
+      "hint": "Pada corner solution, kurva indiferen tidak bersinggungan dengan garis anggaran (misal $MRS > P_x/P_y$ di sumbu X).",
+      "answer": true,
+      "explanation": "1. Pada corner solution (misal $Y = 0, X > 0$), berlaku $MRS \\ge \\frac{P_x}{P_y}$, sehingga kesamaan slope $MRS = \\frac{P_x}{P_y}$ tidak harus terpenuhi."
+    },
+    {
+      "id": "mik-b3-mc1",
+      "chapterId": "mik-bab-3",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Utilitas maksimum bagi konsumen (solusi interior) tercapai pada kondisi berikut, KECUALI:",
+      "hint": "Cari kondisi yang melanggar syarat cembung (diminishing MRS).",
+      "options": [
+        "Garis anggaran bersinggungan dengan kurva indiferen",
+        "Slope garis anggaran sama dengan $MRS$-nya ($MRS = P_x/P_y$)",
+        "$MRS$ menurun",
+        "$MRS$ menaik"
+      ],
+      "answer": 3,
+      "explanation": "1. Syarat interior maximum adalah $MRS = \\frac{P_x}{P_y}$ dengan $MRS$ MENURUN.\n2. $MRS$ menaik melanggar syarat orde kedua (SOC)."
+    },
+    {
+      "id": "mik-b3-mc2",
+      "chapterId": "mik-bab-3",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Apabila semua harga barang naik secara proporsional (misal naik $k$ kali) sementara pendapatan nominal tetap, maka:",
+      "hint": "Persamaan garis anggaran $kP_x X + kP_y Y = I \\iff P_x X + P_y Y = I/k$ bergeser sejajar ke dalam.",
+      "options": [
+        "Garis anggaran bergeser sejajar ke dalam dan konsumsi optimal kedua barang turun proporsional (atau tetap jika pendapatan nominal juga naik $k$ kali)",
+        "Garis anggaran bergeser sejajar ke luar",
+        "Hanya slope garis anggaran yang berubah",
+        "Pendapatan riil meningkat"
+      ],
+      "answer": 0,
+      "explanation": "1. Kenaikan semua harga secara proporsional tidak mengubah rasio harga ($\\frac{kP_x}{kP_y} = \\frac{P_x}{P_y}$), tetapi menurunkan daya beli ($I/k$).\n2. Garis anggaran bergeser sejajar ke dalam; jika $I$ juga naik proporsional ($kI$), konsumsi optimal tidak berubah (homogenitas derajat 0)."
+    },
+    {
+      "id": "mik-b3-mc3",
+      "chapterId": "mik-bab-3",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Makna ekonomi dari multiplier Lagrange ($\\lambda$) dalam masalah maksimisasi utilitas konsumen adalah:",
+      "hint": "$\\lambda = \\frac{MU_x}{P_x} = \\frac{MU_y}{P_y} = \\frac{\\partial U^*}{\\partial I}$.",
+      "options": [
+        "Tambahan kepuasan (marginal utility) yang didapatkan dari setiap tambahan satu unit uang/pendapatan yang dikeluarkan",
+        "Pengurangan kepuasan dari setiap tambahan uang yang dikeluarkan",
+        "Tambahan kepuasan dari setiap pengurangan uang yang dikeluarkan",
+        "Penurunan kepuasan dari setiap pengurangan uang yang dikeluarkan"
+      ],
+      "answer": 0,
+      "explanation": "1. Dalam Lagrangean $\\mathcal{L} = U(X,Y) + \\lambda(I - P_x X - P_y Y)$, nilai $\\lambda = \\frac{\\partial U^*}{\\partial I}$ adalah marginal utility of income (tambahan utilitas per 1 rupiah tambahan anggaran)."
+    },
+    {
+      "id": "mik-b3-mc4",
+      "chapterId": "mik-bab-3",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Pengaruh pajak yang dikenakan pada pendapatan (lump-sum) dibandingkan dengan pajak pada barang (dengan jumlah penerimaan pajak sama) adalah:",
+      "hint": "Pajak pendapatan tidak mendistorsi harga relatif.",
+      "options": [
+        "Utilitas akhir pada pajak pendapatan lebih BESAR dibandingkan pajak barang",
+        "Utilitas akhir pada pajak pendapatan lebih KECIL dibandingkan pajak barang",
+        "Utilitas akhir keduanya selalu sama persis",
+        "Semua salah"
+      ],
+      "answer": 0,
+      "explanation": "1. Pajak barang mengubah rasio harga ($P_x/P_y$) sehingga menimbulkan efek substitusi yang merugikan konsumen.\n2. Pajak pendapatan (lump-sum) tidak menimbulkan distorsi harga relatif, sehingga utilitas akhir lebih BESAR."
+    },
+    {
+      "id": "mik-b4-tf1",
+      "chapterId": "mik-bab-4",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Penurunan harga menambah permintaan karena konsumen mengganti barang lain ke barang tersebut (disebut efek pendapatan), dan menambah daya beli riil untuk membeli berbagai barang (disebut efek substitusi).",
+      "hint": "Definisi efek substitusi dan efek pendapatan pada soal ini TERTUKAR!",
+      "answer": false,
+      "explanation": "1. Mengganti barang lain karena perubahan harga relatif adalah EFEK SUBSTITUSI.\n2. Perubahan konsumsi karena perubahan daya beli (pendapatan riil) adalah EFEK PENDAPATAN. Jadi pernyataan terbalik."
+    },
+    {
+      "id": "mik-b4-tf2",
+      "chapterId": "mik-bab-4",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Efek substitusi (substitution effect) selalu menunjukkan hubungan negatif antara harga dan jumlah yang diminta.",
+      "hint": "Sepanjang kurva indiferen yang cembung, $P_x \\downarrow \\implies X \\uparrow$ selalu berlaku.",
+      "answer": true,
+      "explanation": "1. Pada kurva indiferen yang cembung (diminishing $MRS$), efek substitusi $\\left.\\frac{\\partial X}{\\partial P_x}\\right|_{U=\\bar{U}} \\le 0$ selalu negatif (berlawanan arah dengan perubahan harga)."
+    },
+    {
+      "id": "mik-b4-tf3",
+      "chapterId": "mik-bab-4",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Efek pendapatan menjelaskan efek perubahan harga pada pendapatan NOMINAL konsumen.",
+      "hint": "Saat harga turun, pendapatan NOMINAL tetap — yang meningkat adalah pendapatan RIIL (daya beli).",
+      "answer": false,
+      "explanation": "1. Ketika harga barang turun, pendapatan NOMINAL konsumen tidak berubah.\n2. Yang meningkat adalah pendapatan RIIL (daya beli), dan dampaknya disebut efek pendapatan."
+    },
+    {
+      "id": "mik-b4-tf4",
+      "chapterId": "mik-bab-4",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Saat harga sedang jatuh, efek pendapatan pada barang inferior akan bekerja berlawanan arah (menurunkan permintaan) karena kenaikan pendapatan riil mengurangi permintaan barang inferior.",
+      "hint": "Untuk barang inferior, $\\frac{\\partial X}{\\partial I} < 0$. Jadi $P_x \\downarrow \\implies I_{\\text{riil}} \\uparrow \\implies X \\downarrow$ (dari sisi EP).",
+      "answer": true,
+      "explanation": "1. Pada barang inferior, $\\frac{\\partial X}{\\partial I} < 0$.\n2. Ketika $P_x$ turun, daya beli riil naik sehingga efek pendapatan justru mengurangi konsumsi barang inferior tersebut."
+    },
+    {
+      "id": "mik-b4-tf5",
+      "chapterId": "mik-bab-4",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Saat kondisi ekonomi membaik dan upah/pendapatan naik, rumah tangga akan mengurangi permintaan pada barang Giffen dan menggantinya dengan barang berkualitas lebih tinggi.",
+      "hint": "Semua barang Giffen adalah barang inferior ($\\frac{\\partial X}{\\partial I} < 0$).",
+      "answer": true,
+      "explanation": "1. Barang Giffen merupakan kasus ekstrem dari barang inferior ($\\frac{\\partial X}{\\partial I} < 0$).\n2. Saat pendapatan meningkat, konsumen mengurangi konsumsi barang Giffen dan beralih ke barang normal yang lebih berkualitas."
+    },
+    {
+      "id": "mik-b4-mc1",
+      "chapterId": "mik-bab-4",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Jika harga turun lalu pendapatan dikompensasi agar utilitas tetap ($U = \\bar{U}$), hal ini berimplikasi pada hal berikut, KECUALI:",
+      "hint": "Karena utilitas dijaga tetap, individu tetap berada di kurva indiferen yang SAMA (tidak bergeser ke kanan atas).",
+      "options": [
+        "Kesejahteraan (utilitas) tetap walaupun terjadi penurunan harga",
+        "Dapat diderivasi menjadi kurva permintaan Hicksian (compensated demand)",
+        "Individu menggeser kurva indiferen ke kanan atas",
+        "Konsumsinya diubah sepanjang kurva indiferen agar $MRS$ sama dengan rasio harga baru"
+      ],
+      "answer": 2,
+      "explanation": "1. Kompensasi Hicksian menahan utilitas tetap di kurva indiferen awal ($U = \\bar{U}$).\n2. Jadi individu TIDAK menggeser kurva indiferen ke kanan atas."
+    },
+    {
+      "id": "mik-b4-mc2",
+      "chapterId": "mik-bab-4",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Pernyataan berikut benar mengenai kurva permintaan Marshallian (uncompensated demand), KECUALI:",
+      "hint": "Marshallian berasal dari MAKSIMISASI utilitas (kendala anggaran); MINIMISASI pengeluaran menghasilkan kurva HICKSIAN.",
+      "options": [
+        "Berhubungan dengan perubahan harga dengan pendapatan nominal konstan",
+        "Berasal dari upaya mengoptimalisasikan (memaksimalkan) kepuasan pada anggaran tertentu",
+        "Berasal dari upaya meminimalisasi pengeluaran pada tingkat utilitas konstan",
+        "Menggambarkan gabungan Efek Substitusi (ES) dan Efek Pendapatan (EP)"
+      ],
+      "answer": 2,
+      "explanation": "1. Kurva permintaan Marshallian ($d(P_x, P_y, I)$) diturunkan dari maksimisasi utilitas dan memuat ES + EP.\n2. Minimisasi pengeluaran pada utilitas konstan menurunkan kurva permintaan HICKSIAN ($h(P_x, P_y, \\bar{U})$)."
+    },
+    {
+      "id": "mik-b4-mc3",
+      "chapterId": "mik-bab-4",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Bila pendapatan RIIL (utilitas) dipertahankan konstan dalam menggambarkan kurva permintaan (kurva Hicksian), seberapa sering kurva permintaan tersebut berslope negatif (atau non-positif)?",
+      "hint": "Kurva Hicksian hanya memuat Efek Substitusi, yang SELALU negatif.",
+      "options": [
+        "Selalu",
+        "Tidak pernah",
+        "Kadang-kadang",
+        "Sering kali"
+      ],
+      "answer": 0,
+      "explanation": "1. Kurva permintaan Hicksian hanya mencerminkan efek substitusi murni.\n2. Karena efek substitusi selalu non-positif ($\\frac{\\partial h_x}{\\partial P_x} \\le 0$), kurva Hicksian SELALU berslope negatif."
+    },
+    {
+      "id": "mik-b4-mc4",
+      "chapterId": "mik-bab-4",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Efek substitusi dari PENURUNAN harga barang $X$ (ceteris paribus) ditunjukkan secara grafis oleh:",
+      "hint": "$P_x \\downarrow \\implies X \\uparrow, Y \\downarrow$ sepanjang kurva indiferen yang sama (bergerak ke bawah/kanan sepanjang kurva indiferen).",
+      "options": [
+        "Pergerakan ke atas sepanjang kurva indiferen tertentu",
+        "Pergerakan dari kurva indiferen tertinggi ke terendah",
+        "Pergerakan ke bawah (kanan) sepanjang kurva indiferen yang sama",
+        "Perpindahan garis anggaran sejajar ke kanan atas"
+      ],
+      "answer": 2,
+      "explanation": "1. Penurunan $P_x$ menurunkan rasio harga $\\frac{P_x}{P_y}$ (garis anggaran makin landai).\n2. Titik singgung bergerak ke kanan bawah di sepanjang kurva indiferen yang sama ($X \\uparrow, Y \\downarrow$)."
+    },
+    {
+      "id": "mik-b4-mc5",
+      "chapterId": "mik-bab-4",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Apakah perbedaan utama kurva permintaan Marshallian dan Hicksian?",
+      "hint": "Marshallian memuat ES + EP, sedangkan Hicksian hanya memuat ES.",
+      "options": [
+        "Kedua kurva permintaan tidak berhubungan satu sama lain",
+        "Kurva permintaan Marshallian selalu lebih curam untuk barang normal",
+        "Kurva permintaan Marshallian memuat Efek Substitusi (ES) sekaligus Efek Pendapatan (EP), sedangkan Hicksian hanya ES",
+        "Kurva permintaan Hicksian selalu lebih landai untuk barang normal"
+      ],
+      "answer": 2,
+      "explanation": "1. Kurva Marshallian $x(P_x, P_y, I)$ menggabungkan ES + EP (pendapatan nominal tetap).\n2. Kurva Hicksian $h_x(P_x, P_y, \\bar{U})$ hanya menangkap ES (utilitas tetap)."
+    },
+    {
+      "id": "mik-b5-tf1",
+      "chapterId": "mik-bab-5",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Terkait efek pendapatan pada persamaan Slutsky, pada barang inferior respon permintaan barang tersebut terhadap perubahan pendapatan ($I$) adalah SEARAH ($\\frac{\\partial X}{\\partial I} > 0$).",
+      "hint": "Pada barang inferior, respon terhadap pendapatan adalah BERLAWANAN arah ($\\frac{\\partial X}{\\partial I} < 0$).",
+      "answer": false,
+      "explanation": "1. Searah ($\\frac{\\partial X}{\\partial I} > 0$) adalah definisi barang NORMAL.\n2. Untuk barang INFERIOR, $\\frac{\\partial X}{\\partial I} < 0$ (berlawanan arah dengan perubahan pendapatan)."
+    },
+    {
+      "id": "mik-b5-tf2",
+      "chapterId": "mik-bab-5",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Surplus konsumen adalah salah satu cara yang digunakan ekonom untuk mengukur dampak perubahan harga terhadap kesejahteraan individual.",
+      "hint": "Area di bawah kurva permintaan dan di atas harga mencerminkan manfaat bersih konsumen.",
+      "answer": true,
+      "explanation": "1. Surplus konsumen (area di bawah kurva permintaan di atas $P$) mengukur selisih kesediaan membayar dengan harga aktual, sehingga sering dipakai mengukur perubahan kesejahteraan akibat perubahan harga."
+    },
+    {
+      "id": "mik-b5-tf3",
+      "chapterId": "mik-bab-5",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Pada persamaan Slutsky $\\frac{\\partial X}{\\partial P_x} = \\left.\\frac{\\partial X}{\\partial P_x}\\right|_U - X\\frac{\\partial X}{\\partial I}$, tanda negatif di depan suku efek pendapatan mencerminkan bahwa pada barang NORMAL efek pendapatan BERLAWANAN arah dengan efek substitusi.",
+      "hint": "Pada barang normal, $\\frac{\\partial X}{\\partial I} > 0$ sehingga $-X\\frac{\\partial X}{\\partial I} < 0$ — justru SEARAH dengan efek substitusi yang juga negatif!",
+      "answer": false,
+      "explanation": "1. Pada barang normal: $\\left.\\frac{\\partial X}{\\partial P_x}\\right|_U < 0$ dan $-X\\frac{\\partial X}{\\partial I} < 0$.\n2. Keduanya sama-sama negatif, artinya SEARAH (saling memperkuat), bukan berlawanan arah."
+    },
+    {
+      "id": "mik-b5-tf4",
+      "chapterId": "mik-bab-5",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Elastisitas permintaan Marshallian ($e_{x,p_x}$) nilainya akan mendekati sama dengan elastisitas Hicksian ($e^c_{x,p_x}$) jika elastisitas pendapatan ($e_{x,I}$) sangat BESAR.",
+      "hint": "Dari Slutsky bentuk elastisitas: $e_{x,p_x} = e^c_{x,p_x} - s_x e_{x,I}$. Keduanya sama jika $s_x e_{x,I} \\approx 0$ (sangat KECIL, bukan besar).",
+      "answer": false,
+      "explanation": "1. Persamaan Slutsky dalam elastisitas: $e_{x,p_x} = e^c_{x,p_x} - s_x e_{x,I}$.\n2. Agar $e_{x,p_x} \\approx e^c_{x,p_x}$, pangsa anggaran $s_x$ atau elastisitas pendapatan $e_{x,I}$ harus sangat KECIL (mendekati 0), bukan besar."
+    },
+    {
+      "id": "mik-b5-tf5",
+      "chapterId": "mik-bab-5",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Berdasarkan agregasi Engel ($s_{\\text{pangan}} e_{\\text{pangan},I} + s_{\\text{non}} e_{\\text{non},I} = 1$), karena elastisitas pendapatan pangan umumnya $< 1$, maka elastisitas pendapatan barang non-pangan juga pasti $< 1$.",
+      "hint": "Rata-rata tertimbang keduanya sama dengan $1$. Jika satu $< 1$, maka yang lain harus $> 1$!",
+      "answer": false,
+      "explanation": "1. Agregasi Engel: $s_1 e_{1,I} + s_2 e_{2,I} = 1$ dengan $s_1 + s_2 = 1$.\n2. Karena $e_{\\text{pangan},I} < 1$, maka agar rata-rata tertimbangnya $= 1$, elastisitas pendapatan barang non-pangan harus LEBIH BESAR dari $1$ ($e_{\\text{non},I} > 1$)."
+    },
+    {
+      "id": "mik-b5-mc1",
+      "chapterId": "mik-bab-5",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Jika harga suatu barang turun, menurut Persamaan Slutsky, efek substitusi cenderung menyebabkan:",
+      "hint": "Efek substitusi selalu berlawanan arah dengan perubahan harga.",
+      "options": [
+        "Konsumen mengurangi pembelian barang tersebut",
+        "Konsumen membeli lebih banyak barang tersebut karena harga relatifnya turun",
+        "Konsumen membeli lebih banyak barang lain",
+        "Konsumen tidak terpengaruh oleh perubahan harga"
+      ],
+      "answer": 1,
+      "explanation": "1. Efek substitusi $\\left.\\frac{\\partial X}{\\partial P_x}\\right|_U < 0$: saat $P_x$ turun, barang $X$ relatif lebih murah sehingga konsumen membeli lebih banyak barang $X$."
+    },
+    {
+      "id": "mik-b5-mc2",
+      "chapterId": "mik-bab-5",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Dampak dari kenaikan harga pada barang NORMAL terhadap jumlah yang diminta adalah:",
+      "hint": "Pada barang normal, ES dan EP bergerak SEARAH (keduanya menurunkan $Q_d$).",
+      "options": [
+        "ES menurunkan jumlah diminta, EP menurunkan jumlah diminta, dan secara total menurunkan jumlah diminta",
+        "ES menurunkan jumlah diminta, EP menaikkan jumlah diminta, total turun",
+        "ES menaikkan jumlah diminta, EP menurunkan jumlah diminta, total naik",
+        "ES dan EP sama-sama menaikkan jumlah diminta"
+      ],
+      "answer": 0,
+      "explanation": "1. Pada barang normal saat $P_x \\uparrow$: ES menurunkan $X$ (barang lebih mahal) dan EP menurunkan $X$ (daya beli turun).\n2. Secara total jumlah diminta turun."
+    },
+    {
+      "id": "mik-b5-mc3",
+      "chapterId": "mik-bab-5",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Konsumen menghabiskan $70\\%$ pendapatannya untuk nasi padang ($s_N = 0{,}7$) dan $30\\%$ untuk cendol ($s_C = 0{,}3$). Jika elastisitas pendapatan cendol $e_{C,I} = 0{,}25$, berapakah elastisitas pendapatan nasi padang ($e_{N,I}$)?",
+      "hint": "Gunakan Agregasi Engel: $s_N e_{N,I} + s_C e_{C,I} = 1$.",
+      "options": [
+        "$-1{,}32$",
+        "$1{,}32$",
+        "$-1$",
+        "$1$"
+      ],
+      "answer": 1,
+      "explanation": "1. Agregasi Engel: $0{,}7\\,e_{N,I} + 0{,}3(0{,}25) = 1$.\n2. $0{,}7\\,e_{N,I} + 0{,}075 = 1 \\implies 0{,}7\\,e_{N,I} = 0{,}925$.\n3. $e_{N,I} = \\frac{0{,}925}{0{,}7} \\approx 1{,}32$."
+    },
+    {
+      "id": "mik-b5-mc4",
+      "chapterId": "mik-bab-5",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Berdasarkan hasil $e_{N,I} \\approx 1{,}32 > 0$ pada soal sebelumnya, maka nasi padang merupakan jenis barang:",
+      "hint": "$e_{Q,I} > 0$ berarti barang normal (bahkan barang mewah karena $> 1$).",
+      "options": [
+        "Normal",
+        "Inferior",
+        "Barang substitusi",
+        "Barang komplementer"
+      ],
+      "answer": 0,
+      "explanation": "1. Karena elastisitas pendapatan $e_{N,I} = 1{,}32 > 0$, permintaan nasi padang naik saat pendapatan naik $\\implies$ barang NORMAL."
+    },
+    {
+      "id": "mik-b5-mc5",
+      "chapterId": "mik-bab-5",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Perhitungan $s_N e_{N,I} + s_C e_{C,I} = 1$ pada dua soal di atas menggunakan konsep hubungan antar elastisitas:",
+      "hint": "$\\sum s_i e_{i,I} = 1$ adalah Engel Aggregation.",
+      "options": [
+        "Agregasi Engel",
+        "Agregasi Cournot",
+        "Homogenitas",
+        "Slutsky"
+      ],
+      "answer": 0,
+      "explanation": "1. Agregasi Engel menyatakan bahwa rata-rata tertimbang (oleh pangsa anggaran $s_i$) dari elastisitas pendapatan semua barang sama dengan 1: $\\sum s_i e_{i,I} = 1$."
+    },
+    {
+      "id": "mik-b5-mc6",
+      "chapterId": "mik-bab-5",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Saat harga naik dan jumlah barang yang dikonsumsi turun, pernyataan berikut yang SALAH adalah:",
+      "hint": "ES dan EP tidak SELALU searah — pada barang inferior non-Giffen, ES dan EP berlawanan arah namun $|ES| > |EP|$.",
+      "options": [
+        "Efek substitusi menyebabkan konsumsi barang menurun",
+        "Barang tersebut dapat merupakan barang normal",
+        "Efek substitusi selalu berjalan searah dengan efek pendapatan",
+        "Barang tersebut dapat merupakan barang inferior jika $|ES| > |EP|$"
+      ],
+      "answer": 2,
+      "explanation": "1. Pada barang inferior, ES dan EP bergerak BERLAWANAN arah.\n2. Jadi pernyataan 'ES selalu searah dengan EP' SALAH."
+    },
+    {
+      "id": "mik-b6-tf1",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dua barang yang bersifat gross complements ($\\frac{\\partial X}{\\partial P_y} < 0$) juga mungkin merupakan net substitutes ($\\left.\\frac{\\partial X}{\\partial P_y}\\right|_U > 0$).",
+      "hint": "Pada model 2 barang, $X$ dan $Y$ PASTI net substitutes, tetapi jika efek pendapatan sangat kuat, keduanya bisa menjadi gross complements.",
+      "answer": true,
+      "explanation": "1. Gross effect = Net substitution effect + Income effect.\n2. Dua barang bisa berupa net substitutes ($>0$), namun karena efek pendapatan negatifnya lebih dominan, totalnya menjadi gross complements ($<0$)."
+    },
+    {
+      "id": "mik-b6-tf2",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam konteks dua barang saja, X dan Y selalu merupakan net substitutes karena pada utilitas konstan, mengurangi satu barang mengharuskan menambah barang lainnya.",
+      "hint": "Pada kurva indiferen 2 barang ($U(X,Y)=\\bar{U}$), $\\frac{dY}{dX} < 0$, sehingga keduanya pasti net substitutes.",
+      "answer": true,
+      "explanation": "1. Dengan hanya 2 barang pada utilitas konstan, kenaikan $P_y$ mengurangi $Y$ dan memaksa konsumen menambah $X$ agar tetap di kurva indiferen yang sama ($\\left.\\frac{\\partial X}{\\partial P_y}\\right|_U > 0$)."
+    },
+    {
+      "id": "mik-b6-tf3",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Istilah 'most goods must be substitutes' menyiratkan bahwa efek substitusi yang diisolasi oleh fungsi compensated demand menunjukkan kecenderungan konsumen mengganti barang saat harga berubah.",
+      "hint": "Dalam model banyak barang, jumlah tertimbang elastisitas substitusi silang bernilai positif sehingga secara neto sebagian besar barang adalah net substitutes.",
+      "answer": true,
+      "explanation": "1. Dari homogenitas derajat 0 permintaan Hicksian, $\\sum_{j \\neq i} e^c_{i,j} = -e^c_{i,i} > 0$.\n2. Artinya secara rata-rata, sebagian besar pasangan barang bersifat net substitutes."
+    },
+    {
+      "id": "mik-b6-tf4",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Jika harga sekelompok barang berubah dengan proporsi/laju yang sama, barang-barang tersebut dapat diperlakukan sebagai satu komoditas komposit (composite commodity).",
+      "hint": "Ini adalah isi dari Hicks' Composite Commodity Theorem.",
+      "answer": true,
+      "explanation": "1. Composite Commodity Theorem (Hicks) menyatakan jika harga relatif dalam sekelompok barang tetap konstan (berubah proporsional sama), kelompok itu dapat dianalisis sebagai 1 barang tunggal."
+    },
+    {
+      "id": "mik-b6-tf5",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Harga bayangan (shadow price) mencerminkan nilai ekonomis (marginal value) dari suatu barang atau kendala yang tidak memiliki harga pasar langsung.",
+      "hint": "Contoh: nilai waktu dalam model produksi rumah tangga atau multiplier Lagrange $\\lambda$.",
+      "answer": true,
+      "explanation": "1. Shadow price mengukur biaya peluang/nilai marjinal implisit dari suatu sumber daya atau barang rumah tangga yang tidak diperdagangkan langsung di pasar."
+    },
+    {
+      "id": "mik-b6-tf6",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Dalam model atribut linear (Lancaster), atribut barang dianggap hanya meningkatkan utilitas jika dikonsumsi dalam proporsi tetap (saling melengkapi sempurna).",
+      "hint": "Dalam model atribut linear, atribut dijumlahkan secara linear ($a_i = \\sum b_{ij} x_j$), bukan harus proporsi tetap.",
+      "answer": false,
+      "explanation": "1. Dalam model atribut linear, jumlah total suatu atribut adalah kombinasi linear dari barang-barang yang dibeli ($a_i = \\sum_j b_{ij} x_j$), sehingga barang-barang dapat saling menggantikan dalam menyediakan atribut."
+    },
+    {
+      "id": "mik-b6-mc1",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Jika X dan Y adalah gross substitutes, lalu harga barang X turun ($P_x \\downarrow$) sementara $P_y$ tetap, maka:",
+      "hint": "Gross substitutes berarti $\\frac{\\partial Y}{\\partial P_x} > 0$: jika $P_x$ turun, permintaan $Y$ ikut turun (konsumen beralih ke $X$ yang lebih murah).",
+      "options": [
+        "Konsumen mengurangi pembelian X dan meningkatkan pembelian Y",
+        "Konsumen membeli lebih banyak barang X dan mengurangi pembelian barang Y",
+        "Konsumsi barang Y selalu tetap konstan",
+        "Permintaan barang Y meningkat proporsional"
+      ],
+      "answer": 1,
+      "explanation": "1. Definisi gross substitutes: $\\frac{\\partial Y}{\\partial P_x} > 0$.\n2. Maka ketika $P_x$ turun, konsumen membeli lebih banyak $X$ dan mengurangi pembelian $Y$."
+    },
+    {
+      "id": "mik-b6-mc2",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Dalam konteks Net Substitutes dan Net Complements, manakah pernyataan berikut yang BENAR?",
+      "hint": "Net complements: $\\left.\\frac{\\partial B}{\\partial P_A}\\right|_U < 0$ (harga A naik $\\implies$ permintaan B turun).",
+      "options": [
+        "Jika A dan B adalah net complements, kenaikan harga A menyebabkan penurunan permintaan terkompensasi untuk B",
+        "Jika A dan B adalah net substitutes, penurunan harga A tidak memengaruhi permintaan B",
+        "Net complements menyebabkan penurunan permintaan B saat harga A turun",
+        "Jika A dan B adalah net substitutes, kenaikan harga B menurunkan permintaan A"
+      ],
+      "answer": 0,
+      "explanation": "1. Net complements: $\\left.\\frac{\\partial B}{\\partial P_A}\\right|_U < 0$, sehingga saat $P_A \\uparrow$, permintaan terkompensasi untuk $B$ turun."
+    },
+    {
+      "id": "mik-b6-mc3",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Dalam teori substitusi banyak barang, manakah pernyataan yang TIDAK KONSISTEN (salah)?",
+      "hint": "Pada substitusi sempurna, perubahan harga satu barang justru memicu perpindahan permintaan yang SANGAT BESAR ke barang substitusinya.",
+      "options": [
+        "Jika harga $x_1$ naik dan $x_2$ substitusi, permintaan $x_2$ cenderung meningkat",
+        "Substitusi sempurna memiliki elastisitas substitusi sangat tinggi ($\\sigma \\to \\infty$)",
+        "Dalam kasus substitusi sempurna, perubahan harga satu barang tidak mempengaruhi permintaan barang substitusinya",
+        "Jika dua barang substitusi kuat, kenaikan harga satu barang mendorong pembelian barang substitusinya"
+      ],
+      "answer": 2,
+      "explanation": "1. Pada substitusi sempurna, perubahan harga sedikit saja membuat konsumen beralih penuh ke barang yang lebih murah.\n2. Jadi pernyataan 'tidak mempengaruhi permintaan substitusinya' tidak konsisten."
+    },
+    {
+      "id": "mik-b6-mc4",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Dalam konteks Composite Commodity Theorem, manakah pernyataan yang TIDAK BENAR?",
+      "hint": "Teorema komoditas komposit TETAP memperhitungkan kendala anggaran konsumen!",
+      "options": [
+        "Menyederhanakan analisis dengan menggabungkan barang-barang yang harga relatifnya bergerak bersamaan",
+        "Jika harga barang dalam kelompok bergerak berbeda, barang tersebut harus dipisahkan",
+        "Harga relatif antar barang dalam kelompok komposit tetap konstan",
+        "Composite Commodity Theorem mengabaikan anggaran konsumen dalam analisis permintaan"
+      ],
+      "answer": 3,
+      "explanation": "1. Composite Commodity Theorem tetap memaksimalkan utilitas dengan kendala anggaran $P_x X + P_y Y = I$ (di mana $Y$ adalah komoditas komposit), tidak mengabaikan anggaran."
+    },
+    {
+      "id": "mik-b6-mc5",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Dalam Model Produksi Rumah Tangga (Household Production Model), bagaimana utilitas individu diperoleh?",
+      "hint": "Barang pasar ($x, y, z$) adalah input untuk memproduksi barang rumah tangga ($a_1, a_2$) yang langsung memberi utilitas $U(a_1, a_2)$.",
+      "options": [
+        "Kepuasan diperoleh langsung dari barang pasar tanpa proses produksi rumah tangga",
+        "Kepuasan tidak dipengaruhi oleh barang yang diproduksi di rumah",
+        "Kepuasan diperoleh langsung dari barang yang diproduksi di rumah ($a_1, a_2$) hasil kombinasi barang pasar ($x, y, z$) dan waktu",
+        "Model ini tidak memperhitungkan kendala anggaran"
+      ],
+      "answer": 2,
+      "explanation": "1. Dalam Household Production Model (Becker), utilitas adalah fungsi dari barang/jasa yang diproduksi rumah tangga $U(a_1, a_2)$ menggunakan input barang pasar dan waktu."
+    },
+    {
+      "id": "mik-b6-mc6",
+      "chapterId": "mik-bab-6",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Dalam Model Atribut Linear, bagaimana model ini memperlakukan atribut barang?",
+      "hint": "Total atribut adalah kombinasi linear dari jumlah barang yang dikonsumsi.",
+      "options": [
+        "Atribut barang selalu saling bertentangan dan mengurangi utilitas",
+        "Atribut/utilitas dihitung sebagai kombinasi linier dari atribut-atribut yang terkandung dalam barang yang dikonsumsi",
+        "Konsumen tidak mempertimbangkan atribut barang, hanya kuantitas",
+        "Atribut barang tidak relevan dalam model ini"
+      ],
+      "answer": 1,
+      "explanation": "1. Model atribut linear (Lancaster) menyatakan setiap barang menyediakan paket atribut secara linear ($a_i = \\sum_j b_{ij} x_j$) yang menjadi sumber utilitas konsumen."
+    },
+    {
+      "id": "mik-b7-tf1",
+      "chapterId": "mik-bab-7",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Perubahan permintaan suatu barang yang disebabkan oleh perubahan harga barang itu sendiri dihitung dengan elastisitas SILANG.",
+      "hint": "Harga barang itu sendiri = elastisitas HARGA SENDIRI (own-price elasticity), bukan silang.",
+      "answer": false,
+      "explanation": "1. Respon terhadap harga barang itu sendiri adalah elastisitas HARGA SENDIRI ($e_{Q,P}$).\n2. Elastisitas silang ($e_{Q_x, P_y}$) mengukur respon terhadap harga barang LAIN."
+    },
+    {
+      "id": "mik-b7-tf2",
+      "chapterId": "mik-bab-7",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Apabila suatu barang memiliki elastisitas pendapatan lebih dari 0 ($e_{Q,I} > 0$), maka barang tersebut dikatakan gross complement.",
+      "hint": "$e_{Q,I} > 0$ adalah definisi barang NORMAL (bukan gross complement).",
+      "answer": false,
+      "explanation": "1. $e_{Q,I} > 0$ mendefinisikan barang NORMAL.\n2. Gross complement ditentukan oleh elastisitas harga SILANG negatif ($e_{Q_x, P_y} < 0$)."
+    },
+    {
+      "id": "mik-b7-tf3",
+      "chapterId": "mik-bab-7",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Kurva permintaan dengan fungsi linear ($Q = a - bP$) memiliki elastisitas harga yang konstan dan tetap di setiap titik.",
+      "hint": "$e_{Q,P} = -b \\cdot \\frac{P}{Q}$: karena rasio $\\frac{P}{Q}$ berubah di sepanjang garis lurus, elastisitasnya TIDAK konstan!",
+      "answer": false,
+      "explanation": "1. Pada kurva linear $Q = a - bP$, yang konstan adalah SLOPE ($-b$), bukan elastisitas.\n2. Elastisitas $e_{Q,P} = -b \\frac{P}{Q}$ berubah dari $-\\infty$ di puncak hingga $0$ di sumbu horizontal."
+    },
+    {
+      "id": "mik-b7-tf4",
+      "chapterId": "mik-bab-7",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Fungsi permintaan pasar adalah penjumlahan HORIZONTAL dari fungsi permintaan individu-individu.",
+      "hint": "Pada setiap tingkat harga $P$, kita menjumlahkan kuantitas ($Q_{\\text{pasar}} = \\sum q_i(P)$) = penjumlahan horizontal.",
+      "answer": true,
+      "explanation": "1. Permintaan pasar untuk barang privat diperoleh dengan menjumlahkan kuantitas semua individu pada setiap tingkat harga: $Q_M(P) = \\sum_{i=1}^n q_i(P)$ (penjumlahan horizontal)."
+    },
+    {
+      "id": "mik-b7-tf5",
+      "chapterId": "mik-bab-7",
+      "source": "Modul Responsi Mikro I",
+      "type": "true_false",
+      "prompt": "Suatu barang dikatakan sebagai barang normal jika mengalami peningkatan permintaan saat terjadi peningkatan pendapatan.",
+      "hint": "$\\frac{\\partial Q}{\\partial I} > 0 \\iff e_{Q,I} > 0$.",
+      "answer": true,
+      "explanation": "1. Definisi barang normal: permintaan meningkat ketika pendapatan meningkat ($e_{Q,I} > 0$)."
+    },
+    {
+      "id": "mik-b7-mc1",
+      "chapterId": "mik-bab-7",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Apabila suatu barang memiliki nilai elastisitas pendapatan $e_{Q,I} > 0$, maka dapat disimpulkan:",
+      "hint": "$e_{Q,I} > 0 \\implies$ barang normal (permintaan naik jika pendapatan naik).",
+      "options": [
+        "Barang normal, artinya permintaan meningkat jika harganya meningkat",
+        "Barang inferior, artinya permintaan menurun jika pendapatan meningkat",
+        "Barang normal, artinya permintaan meningkat jika pendapatan meningkat",
+        "Barang inferior, artinya permintaan meningkat jika harganya meningkat"
+      ],
+      "answer": 2,
+      "explanation": "1. $e_{Q,I} = \\frac{\\%\\Delta Q}{\\%\\Delta I} > 0$ menunjukkan barang normal: kenaikan pendapatan meningkatkan jumlah yang diminta."
+    },
+    {
+      "id": "mik-b7-mc2",
+      "chapterId": "mik-bab-7",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Hal yang dapat menyebabkan kurva permintaan pasar suatu barang (normal) BERGESER KE KANAN adalah:",
+      "hint": "Peningkatan pendapatan menggeser kurva permintaan barang normal ke kanan.",
+      "options": [
+        "Peningkatan pendapatan",
+        "Peningkatan harga barang komplementer",
+        "Penurunan harga barang substitusi",
+        "Peningkatan harga barang itu sendiri"
+      ],
+      "answer": 0,
+      "explanation": "1. Kenaikan pendapatan menggeser kurva permintaan barang normal ke kanan.\n2. Kenaikan harga komplementer & penurunan harga substitusi menggeser ke kiri; perubahan harga sendiri hanya menggerakkan titik di sepanjang kurva."
+    },
+    {
+      "id": "mik-b7-mc3",
+      "chapterId": "mik-bab-7",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Hal berikut yang SALAH terkait permintaan pasar (barang privat) adalah:",
+      "hint": "Permintaan pasar barang privat adalah penjumlahan HORIZONTAL, bukan vertikal.",
+      "options": [
+        "Dipengaruhi oleh harga barang itu sendiri",
+        "Dipengaruhi oleh harga barang lain",
+        "Didapatkan dengan penjumlahan vertikal dari permintaan individu",
+        "Dipengaruhi oleh pendapatan konsumen"
+      ],
+      "answer": 2,
+      "explanation": "1. Permintaan pasar barang privat didapatkan dari penjumlahan HORIZONTAL ($Q = \\sum q_i(P)$).\n2. Penjumlahan vertikal hanya berlaku untuk barang publik (public goods)."
+    },
+    {
+      "id": "mik-b7-mc4",
+      "chapterId": "mik-bab-7",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Pada barang normal, efek substitusi (ES) dan efek pendapatan (EP) bergerak:",
+      "hint": "Keduanya sama-sama menurunkan $Q$ saat $P$ naik, dan sama-sama menaikkan $Q$ saat $P$ turun.",
+      "options": [
+        "Searah",
+        "Berlawanan arah",
+        "Dengan arah tak bisa ditentukan",
+        "Sepanjang budget line"
+      ],
+      "answer": 0,
+      "explanation": "1. Pada barang normal, ES dan EP selalu bergerak SEARAH (saling memperkuat)."
+    },
+    {
+      "id": "mik-b7-mc5",
+      "chapterId": "mik-bab-7",
+      "source": "Modul Responsi Mikro I",
+      "type": "single_choice",
+      "prompt": "Hal berikut yang TIDAK TEPAT terkait elastisitas adalah:",
+      "hint": "Fungsi permintaan linear TIDAK memiliki elastisitas konstan.",
+      "options": [
+        "Mengukur respon persentase perubahan suatu variabel terhadap variabel lain",
+        "Bernilai konstan pada fungsi permintaan yang linear",
+        "Elastisitas silang dapat mengidentifikasi hubungan substitusi atau komplementer",
+        "Elastisitas harga (Marshallian) juga dipengaruhi oleh elastisitas pendapatan (via Slutsky)"
+      ],
+      "answer": 1,
+      "explanation": "1. Pada fungsi permintaan linear $Q = a - bP$, elastisitas $e = -b\\frac{P}{Q}$ berubah di setiap titik (tidak konstan).\n2. Fungsi dengan elastisitas konstan adalah fungsi pangkat $Q = a P^b$."
+    }
+  ]
+}
