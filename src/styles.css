@@ -1366,3 +1366,157 @@ html, body {
   border: 1.5px solid var(--duo-red);
   color: #A81C1C;
 }
+
+/* ==================== QUESTION CODE, TIMER & PROFILE ANALYTICS ==================== */
+.quiz-timer-badge {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-muted);
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border);
+  padding: 4px 8px;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pill-code {
+  background: #2B2B2B;
+  color: #FFFFFF;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+}
+
+.storage-pill {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.link-danger {
+  color: var(--duo-red-dark);
+}
+
+.type-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.type-stat-card {
+  background: var(--bg-soft);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.type-stat-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.type-stat-val {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--duo-green-dark);
+}
+
+.type-stat-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.session-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.session-card {
+  background: #FFFFFF;
+  border: 2px solid var(--border);
+  box-shadow: 0 3px 0 var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.session-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.session-deck-title {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.session-date {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.btn-delete-session {
+  background: #FFFFFF;
+  border: 1.5px solid #FFD0D0;
+  color: var(--duo-red-dark);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.btn-delete-session:active {
+  background: var(--duo-red-light);
+}
+
+.session-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.session-chip {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--duo-green-soft);
+  color: var(--duo-green-dark);
+}
+
+.session-chip.muted {
+  background: var(--bg-soft);
+  color: var(--text-muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 24px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  border: 2px dashed var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}

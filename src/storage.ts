@@ -2,7 +2,8 @@ import type {
   DeckProgress,
   OngoingSession,
   ProgressStore,
-  QuestionStatus
+  QuestionStatus,
+  SessionRecord
 } from './types';
 
 const STORAGE_KEY = 'quiz_atantya_progress_v2';
@@ -240,4 +241,59 @@ export function clearOngoingSession(): void {
   } catch {
     // ignore
   }
+}
+
+// ==================== SESSION HISTORY & ANALYTICS ====================
+const HISTORY_KEY = 'quiz_atantya_sessions_v1';
+
+export function loadSessionHistory(): SessionRecord[] {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as SessionRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveSessionHistory(history: SessionRecord[]): void {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  } catch (err) {
+    console.warn('Failed to save session history:', err);
+  }
+}
+
+export function appendSessionRecord(record: SessionRecord): SessionRecord[] {
+  const history = loadSessionHistory();
+  history.unshift(record); // newest first
+  saveSessionHistory(history);
+  return history;
+}
+
+export function deleteSessionRecord(sessionId: string): SessionRecord[] {
+  const history = loadSessionHistory().filter((s) => s.id !== sessionId);
+  saveSessionHistory(history);
+  return history;
+}
+
+export function clearSessionHistory(): SessionRecord[] {
+  saveSessionHistory([]);
+  return [];
+}
+
+export function estimateStorageUsageKB(): string {
+  let bytes = 0;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      const v = localStorage.getItem(k) || '';
+      bytes += (k.length + v.length) * 2;
+    }
+  } catch {
+    // ignore
+  }
+  return `${(bytes / 1024).toFixed(1)} KB`;
 }

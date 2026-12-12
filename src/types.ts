@@ -105,7 +105,36 @@ export interface OngoingSession {
   correctCount: number;
   wrongIds: string[];
   sessionXp: number;
+  items?: SessionItemLog[];
   savedAt?: string;
+}
+
+export interface SessionItemLog {
+  qId: string;
+  type: Question['type'];
+  isCorrect: boolean;
+  durationSec: number;
+}
+
+export interface TypeTimingStat {
+  count: number;
+  correct: number;
+  totalSec: number;
+  avgSec: number;
+}
+
+export interface SessionRecord {
+  id: string;
+  deckId: string;
+  deckTitle: string;
+  finishedAt: string;
+  totalQuestions: number;
+  correctCount: number;
+  accuracy: number;
+  totalDurationSec: number;
+  avgSecPerQuestion: number;
+  byType: Partial<Record<Question['type'], TypeTimingStat>>;
+  items: SessionItemLog[];
 }
 
 declare global {

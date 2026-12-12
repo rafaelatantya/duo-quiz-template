@@ -40,6 +40,7 @@
           </div>
         </div>
         <div class="header-actions">
+          <button id="btn-open-profile-courses" class="icon-btn" title="Profil & Analisis Session" aria-label="Profil">👤</button>
           <button id="btn-sound-courses" class="icon-btn" title="Suara" aria-label="Toggle suara">🔊</button>
           <button id="btn-open-progress-courses" class="icon-btn" title="Export / Import Progress" aria-label="Progress">💾</button>
         </div>
@@ -79,6 +80,7 @@
           </div>
         </div>
         <div class="header-actions">
+          <button id="btn-open-profile-home" class="icon-btn" title="Profil & Analisis Session" aria-label="Profil">👤</button>
           <button id="btn-sound-home" class="icon-btn" title="Suara" aria-label="Toggle suara">🔊</button>
           <button id="btn-open-progress" class="icon-btn" title="Export / Import Progress" aria-label="Progress">💾</button>
         </div>
@@ -220,12 +222,14 @@
             <div class="progress-shine"></div>
           </div>
         </div>
+        <div class="quiz-timer-badge" title="Waktu soal ini">⏱ <span id="quiz-q-timer">00:00</span></div>
         <div class="quiz-xp-badge">⚡ <span id="quiz-session-xp">0</span></div>
         <button id="btn-sound-quiz" class="icon-btn icon-btn-sm" aria-label="Toggle suara">🔊</button>
       </header>
 
       <main class="quiz-body">
         <div class="question-meta">
+          <span id="q-code-badge" class="pill pill-code">#CODE</span>
           <span id="q-chapter-badge" class="pill pill-chapter">Bab 1</span>
           <span id="q-type-badge" class="pill pill-type">Pilihan Ganda</span>
           <span id="q-source-badge" class="pill pill-source hidden">Sumber</span>
@@ -315,6 +319,61 @@
           KEMBALI KE MENU UJIAN
         </button>
       </footer>
+    </section>
+
+    <!-- ==================== PROFILE & ANALYTICS SCREEN ==================== -->
+    <section id="screen-profile" class="screen">
+      <header class="top-header">
+        <div class="brand">
+          <button id="btn-back-from-profile" class="icon-btn" title="Kembali" aria-label="Kembali">←</button>
+          <div>
+            <h1 class="brand-title">Profil &amp; Analisis</h1>
+            <p class="brand-sub">Kecepatan per Tipe Soal &amp; Riwayat Session</p>
+          </div>
+        </div>
+        <div class="storage-pill" id="profile-storage-usage" title="Penggunaan localStorage">0.0 KB</div>
+      </header>
+
+      <main class="home-content">
+        <div class="stats-strip" style="padding: 0;">
+          <div class="stat-pill">
+            <span class="stat-icon">📚</span>
+            <div>
+              <div id="prof-total-sessions" class="stat-val">0</div>
+              <div class="stat-lbl">Session</div>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">⏱</span>
+            <div>
+              <div id="prof-avg-time" class="stat-val">0d</div>
+              <div class="stat-lbl">Rata-rata</div>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">🎯</span>
+            <div>
+              <div id="prof-avg-acc" class="stat-val">0%</div>
+              <div class="stat-lbl">Akurasi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <h2>Kecepatan per Tipe Soal</h2>
+          </div>
+          <div id="profile-type-stats" class="type-stats-grid"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <h2>Riwayat Session</h2>
+            <button id="btn-clear-history" class="link-btn link-danger" type="button">Hapus Semua</button>
+          </div>
+          <div id="profile-session-list" class="session-history-list"></div>
+        </div>
+      </main>
     </section>
 
     <!-- ==================== PROGRESS MODAL (EXPORT / IMPORT) ==================== -->

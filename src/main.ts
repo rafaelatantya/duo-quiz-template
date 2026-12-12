@@ -11,7 +11,12 @@ import {
   resetDeckProgress,
   saveOngoingSession,
   loadOngoingSession,
-  clearOngoingSession
+  clearOngoingSession,
+  loadSessionHistory,
+  appendSessionRecord,
+  deleteSessionRecord,
+  clearSessionHistory,
+  estimateStorageUsageKB
 } from './storage';
 import type {
   CourseCatalog,
@@ -22,8 +27,11 @@ import type {
   Question,
   QuestionBank,
   QuestionStatus,
+  SessionItemLog,
+  SessionRecord,
   SingleChoiceQuestion,
-  TrueFalseQuestion
+  TrueFalseQuestion,
+  TypeTimingStat
 } from './types';
 
 type UserAnswer = boolean | number | Set<number> | string[] | null;
@@ -37,6 +45,8 @@ interface QuizSessionState {
   checked: boolean;
   userAnswer: UserAnswer;
   matchingChoices: string[];
+  items: SessionItemLog[];
+  questionStartedAt: number;
 }
 
 interface AppState {
@@ -47,7 +57,10 @@ interface AppState {
   store: ProgressStore;
   selectedChapters: Set<string>;
   session: QuizSessionState;
+  lastNonProfileScreen: 'courses' | 'home';
 }
+
+let questionTimerHandle: number | null = null;
 
 const state: AppState = {
   catalog: null,
@@ -56,6 +69,7 @@ const state: AppState = {
   bank: null,
   store: loadStore(),
   selectedChapters: new Set<string>(),
+  lastNonProfileScreen: 'courses',
   session: {
     queue: [],
     index: 0,
@@ -64,7 +78,9 @@ const state: AppState = {
     sessionXp: 0,
     checked: false,
     userAnswer: null,
-    matchingChoices: []
+    matchingChoices: [],
+    items: [],
+    questionStartedAt: 0
   }
 };
 
@@ -94,7 +110,8 @@ const screens = {
   courses: getEl('screen-courses'),
   home: getEl('screen-home'),
   quiz: getEl('screen-quiz'),
-  summary: getEl('screen-summary')
+  summary: getEl('screen-summary'),
+  profile: getEl('screen-profile')
 };
 
 type ScreenName = keyof typeof screens;
@@ -121,7 +138,42 @@ function renderMath(el: HTMLElement | null): void {
   });
 }
 
+function formatDurationMMSS(totalSec: number): string {
+  const s = Math.max(0, Math.floor(totalSec));
+  const mins = Math.floor(s / 60);
+  const secs = s % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function formatShortSec(sec: number): string {
+  if (sec < 60) return `${sec.toFixed(1)}d`;
+  const m = Math.floor(sec / 60);
+  const r = Math.round(sec % 60);
+  return `${m}m ${r}d`;
+}
+
+function stopQuestionTimer(): void {
+  if (questionTimerHandle !== null) {
+    window.clearInterval(questionTimerHandle);
+    questionTimerHandle = null;
+  }
+}
+
+function startQuestionTimer(): void {
+  stopQuestionTimer();
+  state.session.questionStartedAt = Date.now();
+  getEl('quiz-q-timer').textContent = '00:00';
+  questionTimerHandle = window.setInterval(() => {
+    const elapsed = (Date.now() - state.session.questionStartedAt) / 1000;
+    getEl('quiz-q-timer').textContent = formatDurationMMSS(elapsed);
+  }, 500);
+}
+
 function showScreen(name: ScreenName): void {
+  if (name !== 'quiz') stopQuestionTimer();
+  if (name === 'courses' || name === 'home') {
+    state.lastNonProfileScreen = name;
+  }
   (Object.entries(screens) as Array<[ScreenName, HTMLElement]>).forEach(([key, el]) => {
     el.classList.toggle('active', key === name);
   });
@@ -207,7 +259,9 @@ async function resumeOngoingSession(): Promise<void> {
     sessionXp: ongoing.sessionXp || 0,
     checked: false,
     userAnswer: null,
-    matchingChoices: []
+    matchingChoices: [],
+    items: Array.isArray(ongoing.items) ? ongoing.items : [],
+    questionStartedAt: Date.now()
   };
 
   showScreen('quiz');
@@ -222,7 +276,8 @@ function persistCurrentSession(): void {
     index: state.session.index,
     correctCount: state.session.correctCount,
     wrongIds: state.session.wrongIds,
-    sessionXp: state.session.sessionXp
+    sessionXp: state.session.sessionXp,
+    items: state.session.items
   });
 }
 
@@ -463,7 +518,9 @@ function startSession(questionsList: Question[]): void {
     sessionXp: 0,
     checked: false,
     userAnswer: null,
-    matchingChoices: []
+    matchingChoices: [],
+    items: [],
+    questionStartedAt: Date.now()
   };
 
   showScreen('quiz');
@@ -506,6 +563,7 @@ function renderCurrentQuestion(): void {
   const pct = Math.round((index / queue.length) * 100);
   getEl('quiz-progress-fill').style.width = `${pct}%`;
   getEl('quiz-session-xp').textContent = String(sessionXp);
+  getEl('q-code-badge').textContent = `#${q.id.toUpperCase()}`;
   getEl('q-chapter-badge').textContent = getChapterTitle(q.chapterId);
   getEl('q-type-badge').textContent = TYPE_LABELS[q.type];
   const srcBadge = getEl('q-source-badge');
@@ -517,6 +575,7 @@ function renderCurrentQuestion(): void {
   }
   getEl('q-counter').textContent = `${index + 1} / ${queue.length}`;
   getEl('q-prompt').textContent = q.prompt;
+  startQuestionTimer();
 
   const hintWrapper = getEl('hint-wrapper');
   const hintBox = getEl('hint-box');
@@ -726,6 +785,14 @@ function checkCurrentAnswer(): void {
   }
 
   state.session.checked = true;
+  stopQuestionTimer();
+  const durationSec = Math.max(0.5, Number(((Date.now() - state.session.questionStartedAt) / 1000).toFixed(1)));
+  state.session.items.push({
+    qId: q.id,
+    type: q.type,
+    isCorrect,
+    durationSec
+  });
   recordAttempt(state.store, state.activeDeckId, q.id, isCorrect);
 
   const footer = getEl('quiz-footer');
@@ -790,7 +857,144 @@ function goNextQuestion(): void {
   }
 }
 
+function saveCompletedSessionRecord(): void {
+  if (!state.activeDeckId || !state.session.items.length) return;
+  const items = state.session.items;
+  const deck = state.catalog?.decks.find((d) => d.id === state.activeDeckId);
+  const totalQuestions = items.length;
+  const correctCount = items.filter((i) => i.isCorrect).length;
+  const totalDurationSec = Number(items.reduce((acc, i) => acc + i.durationSec, 0).toFixed(1));
+  const avgSecPerQuestion = Number((totalDurationSec / totalQuestions).toFixed(1));
+
+  const byType: Partial<Record<Question['type'], TypeTimingStat>> = {};
+  items.forEach((it) => {
+    const cur = byType[it.type] || { count: 0, correct: 0, totalSec: 0, avgSec: 0 };
+    cur.count += 1;
+    cur.correct += it.isCorrect ? 1 : 0;
+    cur.totalSec = Number((cur.totalSec + it.durationSec).toFixed(1));
+    cur.avgSec = Number((cur.totalSec / cur.count).toFixed(1));
+    byType[it.type] = cur;
+  });
+
+  const record: SessionRecord = {
+    id: `sess-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    deckId: state.activeDeckId,
+    deckTitle: deck?.title || state.activeDeckId,
+    finishedAt: new Date().toISOString(),
+    totalQuestions,
+    correctCount,
+    accuracy: Math.round((correctCount / totalQuestions) * 100),
+    totalDurationSec,
+    avgSecPerQuestion,
+    byType,
+    items
+  };
+
+  appendSessionRecord(record);
+}
+
+function renderProfileScreen(): void {
+  const history = loadSessionHistory();
+  getEl('profile-storage-usage').textContent = estimateStorageUsageKB();
+  getEl('prof-total-sessions').textContent = String(history.length);
+
+  let totalQ = 0;
+  let totalCorrect = 0;
+  let totalSec = 0;
+  const aggByType: Record<Question['type'], TypeTimingStat> = {
+    true_false: { count: 0, correct: 0, totalSec: 0, avgSec: 0 },
+    single_choice: { count: 0, correct: 0, totalSec: 0, avgSec: 0 },
+    multiple_choice: { count: 0, correct: 0, totalSec: 0, avgSec: 0 },
+    matching: { count: 0, correct: 0, totalSec: 0, avgSec: 0 }
+  };
+
+  history.forEach((sess) => {
+    totalQ += sess.totalQuestions;
+    totalCorrect += sess.correctCount;
+    totalSec += sess.totalDurationSec;
+    (Object.keys(aggByType) as Array<Question['type']>).forEach((t) => {
+      const st = sess.byType?.[t];
+      if (st) {
+        aggByType[t].count += st.count;
+        aggByType[t].correct += st.correct;
+        aggByType[t].totalSec += st.totalSec;
+      }
+    });
+  });
+
+  getEl('prof-avg-time').textContent = totalQ ? formatShortSec(totalSec / totalQ) : '0d';
+  getEl('prof-avg-acc').textContent = totalQ ? `${Math.round((totalCorrect / totalQ) * 100)}%` : '0%';
+
+  const typeGrid = getEl('profile-type-stats');
+  typeGrid.innerHTML = '';
+  (Object.keys(aggByType) as Array<Question['type']>).forEach((t) => {
+    const st = aggByType[t];
+    const avg = st.count ? formatShortSec(st.totalSec / st.count) : '—';
+    const acc = st.count ? `${Math.round((st.correct / st.count) * 100)}% benar` : 'Belum ada data';
+    const card = document.createElement('div');
+    card.className = 'type-stat-card';
+    card.innerHTML = `
+      <div class="type-stat-name">${TYPE_LABELS[t]}</div>
+      <div class="type-stat-val">${avg} / soal</div>
+      <div class="type-stat-sub">${st.count} soal • ${acc}</div>
+    `;
+    typeGrid.appendChild(card);
+  });
+
+  const listEl = getEl('profile-session-list');
+  listEl.innerHTML = '';
+  if (!history.length) {
+    listEl.innerHTML = `<div class="empty-state">Belum ada riwayat session. Selesaikan latihan untuk melihat analisis kecepatanmu di sini!</div>`;
+  } else {
+    history.forEach((sess) => {
+      const d = new Date(sess.finishedAt);
+      const dateStr = d.toLocaleString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      const typeChips = (Object.entries(sess.byType || {}) as Array<[Question['type'], TypeTimingStat]>)
+        .map(([t, st]) => `<span class="session-chip muted">${TYPE_LABELS[t].split(' ')[0]}: ${formatShortSec(st.avgSec)}/soal</span>`)
+        .join('');
+
+      const card = document.createElement('div');
+      card.className = 'session-card';
+      card.innerHTML = `
+        <div class="session-card-top">
+          <div>
+            <div class="session-deck-title">${sess.deckTitle}</div>
+            <div class="session-date">${dateStr}</div>
+          </div>
+          <button type="button" class="btn-delete-session" data-id="${sess.id}">🗑️ Hapus</button>
+        </div>
+        <div class="session-metrics">
+          <span class="session-chip">🎯 ${sess.correctCount}/${sess.totalQuestions} (${sess.accuracy}%)</span>
+          <span class="session-chip">⏱ Total ${formatShortSec(sess.totalDurationSec)}</span>
+          <span class="session-chip">⚡ ${formatShortSec(sess.avgSecPerQuestion)}/soal</span>
+          ${typeChips}
+        </div>
+      `;
+
+      const delBtn = card.querySelector('.btn-delete-session') as HTMLButtonElement;
+      delBtn.addEventListener('click', () => {
+        if (!confirm('Hapus riwayat session ini untuk mengosongkan memori?')) return;
+        sound.playClick();
+        deleteSessionRecord(sess.id);
+        renderProfileScreen();
+      });
+
+      listEl.appendChild(card);
+    });
+  }
+
+  showScreen('profile');
+}
+
 function finishSession(): void {
+  saveCompletedSessionRecord();
   clearOngoingSession();
   getEl('quiz-progress-fill').style.width = '100%';
   sound.playComplete();
@@ -912,8 +1116,31 @@ function bindEvents(): void {
       return;
     }
     sound.playClick();
+    saveCompletedSessionRecord();
     clearOngoingSession();
     renderHome();
+  });
+
+  const openProfile = (): void => {
+    sound.playClick();
+    renderProfileScreen();
+  };
+  getEl('btn-open-profile-courses').addEventListener('click', openProfile);
+  getEl('btn-open-profile-home').addEventListener('click', openProfile);
+  getEl('btn-back-from-profile').addEventListener('click', () => {
+    sound.playClick();
+    if (state.lastNonProfileScreen === 'home' && state.activeDeckId) {
+      renderHome();
+    } else {
+      void renderCoursesScreen();
+    }
+  });
+
+  getEl('btn-clear-history').addEventListener('click', () => {
+    if (!confirm('Hapus SEMUA riwayat session untuk mengosongkan localStorage?')) return;
+    sound.playClick();
+    clearSessionHistory();
+    renderProfileScreen();
   });
 
   getEl('btn-toggle-hint').addEventListener('click', () => {
