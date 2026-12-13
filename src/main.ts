@@ -1623,16 +1623,16 @@ async function initVisitorCounter(): Promise<void> {
 
     const alreadyCounted = sessionStorage.getItem(SESSION_FLAG) === '1';
     const url = alreadyCounted
-      ? 'https://api.counterapi.dev/v1/quiz-atantya/visits'
-      : 'https://api.counterapi.dev/v1/quiz-atantya/visits/up';
+      ? 'https://abacus.jasoncameron.dev/get/quiz-atantya/visits'
+      : 'https://abacus.jasoncameron.dev/hit/quiz-atantya/visits';
 
     const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) return;
-    const data = (await res.json()) as { count?: number };
-    if (typeof data.count === 'number' && Number.isFinite(data.count)) {
+    const data = (await res.json()) as { value?: number };
+    if (typeof data.value === 'number' && Number.isFinite(data.value)) {
       sessionStorage.setItem(SESSION_FLAG, '1');
-      localStorage.setItem(LAST_KEY, String(data.count));
-      showCount(data.count);
+      localStorage.setItem(LAST_KEY, String(data.value));
+      showCount(data.value);
     }
   } catch {
     // Offline or blocked — fail silently
