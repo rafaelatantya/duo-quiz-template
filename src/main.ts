@@ -1,6 +1,6 @@
 import './styles.css';
 import { sound } from './audio';
-import { initLab, openLabCourse } from './lab';
+import { initLab, openLabCourse, updateCourseLandingBadge } from './lab';
 import {
   loadStore,
   saveStore,
@@ -346,6 +346,26 @@ async function renderCoursesScreen(): Promise<void> {
     });
 
     listEl.appendChild(card);
+
+    if (deck.id === 'makro1-uas') {
+      const labBtn = document.createElement('button');
+      labBtn.type = 'button';
+      labBtn.id = 'btn-open-lab';
+      labBtn.className = 'lab-entry-card';
+      labBtn.innerHTML = `
+        <div class="lab-entry-badge">🎛️ KURSUS INTERAKTIF MAKROEKONOMI</div>
+        <div class="lab-entry-title">Belajar 12 Halaman: IS–LM, Mundell-Fleming, AD–AS &amp; Phillips</div>
+        <div class="lab-entry-sub">Grafik interaktif (+ tombol Reset), mini-tes tiap halaman, auto-save &amp; masuk record Profil!</div>
+        <div id="lab-entry-progress" class="lab-entry-progress">12 halaman interaktif • Grafik + Mini-Tes + Auto-Save</div>
+      `;
+      labBtn.addEventListener('click', () => {
+        sound.playClick();
+        showScreen('lab');
+        openLabCourse();
+      });
+      listEl.appendChild(labBtn);
+      updateCourseLandingBadge();
+    }
   });
 
   showScreen('courses');
@@ -1183,6 +1203,26 @@ function renderBrowseScreen(): void {
     `;
 
     listEl.appendChild(card);
+
+    if (deck.id === 'makro1-uas') {
+      const labBtn = document.createElement('button');
+      labBtn.type = 'button';
+      labBtn.id = 'btn-open-lab';
+      labBtn.className = 'lab-entry-card';
+      labBtn.innerHTML = `
+        <div class="lab-entry-badge">🎛️ KURSUS INTERAKTIF MAKROEKONOMI</div>
+        <div class="lab-entry-title">Belajar 12 Halaman: IS–LM, Mundell-Fleming, AD–AS &amp; Phillips</div>
+        <div class="lab-entry-sub">Grafik interaktif (+ tombol Reset), mini-tes tiap halaman, auto-save &amp; masuk record Profil!</div>
+        <div id="lab-entry-progress" class="lab-entry-progress">12 halaman interaktif • Grafik + Mini-Tes + Auto-Save</div>
+      `;
+      labBtn.addEventListener('click', () => {
+        sound.playClick();
+        showScreen('lab');
+        openLabCourse();
+      });
+      listEl.appendChild(labBtn);
+      updateCourseLandingBadge();
+    }
   });
 
   renderMath(listEl);
@@ -1329,12 +1369,6 @@ function bindEvents(): void {
   getEl('btn-sound-courses').addEventListener('click', toggleMute);
   getEl('btn-sound-home').addEventListener('click', toggleMute);
   getEl('btn-sound-quiz').addEventListener('click', toggleMute);
-
-  getEl('btn-open-lab').addEventListener('click', () => {
-    sound.playClick();
-    showScreen('lab');
-    openLabCourse();
-  });
 
   getEl('btn-back-from-lab').addEventListener('click', () => {
     sound.playClick();
