@@ -304,6 +304,38 @@ function persistCurrentSession(): void {
   });
 }
 
+function applyHomeSearchFilter(): void {
+  const input = document.getElementById('home-search-input') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('btn-clear-search');
+  if (!input) return;
+  const q = input.value.trim().toLowerCase();
+  if (clearBtn) clearBtn.classList.toggle('hidden', q.length === 0);
+
+  const listEl = getEl('course-deck-list');
+  const cards = Array.from(listEl.querySelectorAll<HTMLElement>('.deck-card, .lab-entry-card'));
+  let visibleCount = 0;
+
+  cards.forEach((card) => {
+    const text = (card.textContent || '').toLowerCase();
+    const match = !q || text.includes(q);
+    card.classList.toggle('hidden', !match);
+    if (match) visibleCount++;
+  });
+
+  let emptyEl = document.getElementById('home-search-empty');
+  if (visibleCount === 0 && q.length > 0) {
+    if (!emptyEl) {
+      emptyEl = document.createElement('div');
+      emptyEl.id = 'home-search-empty';
+      emptyEl.className = 'empty-state';
+      listEl.appendChild(emptyEl);
+    }
+    emptyEl.textContent = `Tidak ditemukan materi atau ujian untuk "${input.value.trim()}".`;
+  } else if (emptyEl) {
+    emptyEl.remove();
+  }
+}
+
 async function renderCoursesScreen(): Promise<void> {
   if (!state.catalog) return;
   const listEl = getEl('course-deck-list');
@@ -368,6 +400,7 @@ async function renderCoursesScreen(): Promise<void> {
     }
   });
 
+  applyHomeSearchFilter();
   showScreen('courses');
 }
 
@@ -1353,6 +1386,15 @@ function bindEvents(): void {
   getEl('btn-back-from-lab').addEventListener('click', () => {
     sound.playClick();
     void renderCoursesScreen();
+  });
+
+  const searchInput = getEl<HTMLInputElement>('home-search-input');
+  searchInput.addEventListener('input', applyHomeSearchFilter);
+  getEl('btn-clear-search').addEventListener('click', () => {
+    sound.playClick();
+    searchInput.value = '';
+    applyHomeSearchFilter();
+    searchInput.focus();
   });
 
   getEl('btn-back-courses').addEventListener('click', () => {
