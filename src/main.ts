@@ -1636,11 +1636,11 @@ async function renderWrongStatsScreen(keepFilter = false): Promise<void> {
       row.className = 'session-card';
       row.innerHTML = `
         <div class="session-card-top">
-          <div>
-            <span class="pill pill-code">#${item.qId.toUpperCase()}</span>
-            <span class="session-date" style="margin-left:6px;">${item.deckTitle}</span>
+          <div style="min-width:0;">
+            <div><span class="pill pill-code">#${item.qId.toUpperCase()}</span></div>
+            <div class="session-date" style="margin-top:4px;">${item.deckTitle}</div>
           </div>
-          <button type="button" class="btn-collapse-fb" data-drill-deck="${item.deckId}">🎯 Latih</button>
+          <button type="button" class="btn-collapse-fb" data-drill-deck="${item.deckId}" style="flex-shrink:0;">🎯 Latih</button>
         </div>
         <div class="session-metrics">
           <span class="session-chip muted">📘 ${item.chapterTitle}</span>
