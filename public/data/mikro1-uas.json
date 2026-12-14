@@ -2,7 +2,7 @@
   "meta": {
     "id": "mikro1-uas",
     "title": "Teori Mikroekonomi I — UAS",
-    "subtitle": "EKO202 • Bab 8–13 (Modul Responsi Mikroekonomi I)"
+    "subtitle": "EKO202 • Bab 8–13 (Modul Responsi + UAS Mikro I Paket A & B)"
   },
   "chapters": [
     {
@@ -902,6 +902,504 @@
       "sampleAnswer": "(a) $Q_m = 20, P_m = 30, \\pi_m = 400$; (b) $Q_c = 40, P_c = 10$; (c) $DWL = 200$",
       "explanation": "1. Monopoli: $P = 50 - Q \\implies MR = 50 - 2Q$. Syarat $MR = MC \\implies 50 - 2Q = 10 \\implies Q_m = 20, P_m = 30$. Laba $\\pi_m = (30 - 10)(20) = 400$.\n2. Persaingan sempurna: $P = MC = 10 \\implies Q_c = 50 - 10 = 40$.\n3. Deadweight Loss: $DWL = \\frac{1}{2}(P_m - MC)(Q_c - Q_m) = \\frac{1}{2}(30 - 10)(40 - 20) = 200$.",
       "explanationImage": "./assets/graphs/mikro_monopoly.png"
+    },
+    {
+      "id": "uasmik-a-tf1",
+      "chapterId": "mik-bab-8",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "true_false",
+      "prompt": "Slope isoquant menunjukkan bagaimana satu input (misal $l$) dapat dipertukarkan dengan input lain ($k$) sambil mempertahankan output ($q$) tetap konstan.",
+      "hint": "Ingat definisi $RTS = -\\left.\\frac{dk}{dl}\\right|_{q=\\bar{q}}$.",
+      "answer": true,
+      "explanation": "1. Sepanjang kurva isoquant, tingkat output $q$ konstan.\n2. Slope isoquant ($RTS = -\\frac{dk}{dl} = \\frac{MP_l}{MP_k}$) menunjukkan tingkat pertukaran teknis antara input $l$ dan $k$ pada $q$ tetap."
+    },
+    {
+      "id": "uasmik-a-tf2",
+      "chapterId": "mik-bab-8",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "true_false",
+      "prompt": "Marginal product ($MP$) dari suatu input bergantung pada seberapa banyak input tersebut digunakan.",
+      "hint": "Karena diminishing marginal product, nilai $MP_l = \\frac{\\partial f(k,l)}{\\partial l}$ berubah mengikuti jumlah $l$ (dan $k$) yang dipakai.",
+      "answer": true,
+      "explanation": "1. Secara umum $MP_l = f_l(k, l)$ adalah fungsi dari jumlah input yang digunakan.\n2. Semakin banyak input dipakai, $MP$ umumnya berubah (meningkat dulu lalu menurun karena law of diminishing returns)."
+    },
+    {
+      "id": "uasmik-a-tf3",
+      "chapterId": "mik-bab-9",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "true_false",
+      "prompt": "Syarat untuk meminimumkan biaya produksi untuk menghasilkan sejumlah output tertentu tercapai pada saat isocost BERPOTONGAN dengan isoquant.",
+      "hint": "Apakah isocost dan isoquant harus berpotongan atau BERSINGGUNGAN (tangent)?",
+      "answer": false,
+      "explanation": "1. Minimisasi biaya tercapai saat kurva isocost BERSINGGUNGAN (tangent) dengan isoquant ($RTS = \\frac{w}{v}$), bukan sekadar berpotongan.\n2. Jika hanya berpotongan, masih ada kurva isocost lebih rendah yang mampu menghasilkan output yang sama.",
+      "detailedExplanation": "Kenapa Salah & Seharusnya Bagaimana:\n• Salahnya: menyebut 'berpotongan'.\n• Seharusnya: isocost BERSINGGUNGAN (tangent) dengan isoquant sehingga $RTS = \\frac{MP_l}{MP_k} = \\frac{w}{v}$."
+    },
+    {
+      "id": "uasmik-a-tf4",
+      "chapterId": "mik-bab-9",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "true_false",
+      "prompt": "Pada saat biaya marjinal ($MC$) lebih tinggi dibandingkan biaya rata-rata ($AC$), maka biaya rata-rata ($AC$) berada dalam posisi meningkat.",
+      "hint": "Ingat hubungan $\\frac{dAC}{dq} = \\frac{MC - AC}{q}$.",
+      "answer": true,
+      "explanation": "1. Turunan biaya rata-rata: $\\frac{dAC}{dq} = \\frac{MC - AC}{q}$.\n2. Jika $MC > AC$, maka $\\frac{dAC}{dq} > 0$, sehingga kurva $AC$ sedang MENINGKAT.",
+      "explanationImage": "./assets/graphs/mikro_cost_curves.png"
+    },
+    {
+      "id": "uasmik-a-tf5",
+      "chapterId": "mik-bab-11",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "true_false",
+      "prompt": "Jika kurva permintaan relatif lebih inelastis, maka penurunan penawaran akan menyebabkan kenaikan harga yang besar dengan penurunan kuantitas yang lebih kecil.",
+      "hint": "Permintaan inelastis berbentuk curam — pergeseran $S$ ke kiri menaikkan $P$ tajam namun $Q$ turun sedikit.",
+      "answer": true,
+      "explanation": "1. Pada kurva permintaan inelastis (curam), konsumen kurang sensitif terhadap harga.\n2. Saat penawaran turun ($S$ geser kiri), harga melonjak besar ($\\Delta P$ besar) sementara kuantitas hanya turun sedikit ($\\Delta Q$ kecil)."
+    },
+    {
+      "id": "uasmik-a-tf6",
+      "chapterId": "mik-bab-12",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "true_false",
+      "prompt": "Pada jangka panjang, low cost firm pada industri yang berada pada pasar persaingan sempurna akan memiliki laba (Ricardian rent) positif.",
+      "hint": "Dalam model Ricardian rent, perusahaan berbiaya rendah menikmati sewa/laba jangka panjang sementara perusahaan marginal impas ($P = AC$).",
+      "answer": true,
+      "explanation": "1. Jika perusahaan memiliki akses input unggul/biaya lebih rendah (low cost firm), harga pasar ditentukan oleh perusahaan marginal ($P = AC_{\\text{marginal}}$).\n2. Karena $AC_{\\text{low cost}} < P$, low cost firm menikmati laba/sewa Ricardian positif di jangka panjang."
+    },
+    {
+      "id": "uasmik-a-tf7",
+      "chapterId": "mik-bab-13",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "true_false",
+      "prompt": "Karena perusahaan monopoli adalah satu-satunya penjual di pasar, kurva permintaannya adalah kurva permintaan pasar yang miring dari atas ke bawah.",
+      "hint": "Monopolis = seluruh industri, sehingga $D_{\\text{monopoli}} = D_{\\text{pasar}}$.",
+      "answer": true,
+      "explanation": "1. Sebagai penjual tunggal, monopoli menghadapi langsung kurva permintaan pasar yang berslope negatif (miring dari kiri atas ke kanan bawah).",
+      "explanationImage": "./assets/graphs/mikro_monopoly.png"
+    },
+    {
+      "id": "uasmik-a-tf8",
+      "chapterId": "mik-bab-10",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "true_false",
+      "prompt": "Dalam konsep maksimisasi keuntungan, necessary condition-nya adalah $MR = MC$, dan sufficient condition-nya adalah marginal profit ($\\frac{d\\pi}{dq}$) berada pada posisi menurun.",
+      "hint": "FOC: $\\frac{d\\pi}{dq} = MR - MC = 0$; SOC: $\\frac{d^2\\pi}{dq^2} < 0$ (marginal profit menurun).",
+      "answer": true,
+      "explanation": "1. Necessary condition (FOC): $\\frac{d\\pi}{dq} = MR - MC = 0 \\implies MR = MC$.\n2. Sufficient condition (SOC): $\\frac{d^2\\pi}{dq^2} < 0$, artinya marginal profit sedang menurun."
+    },
+    {
+      "id": "uasmik-a-tf9",
+      "chapterId": "mik-bab-10",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "true_false",
+      "prompt": "Dengan melihat hubungan antara fungsi Marginal Revenue ($MR$) dan fungsi permintaan, ketika fungsi permintaan inelastis ($|e| < 1$) maka nilai $MR$ adalah negatif.",
+      "hint": "$MR = P\\left(1 + \\frac{1}{e}\\right)$. Jika $-1 < e < 0$, maka $1 + \\frac{1}{e} < 0$.",
+      "answer": true,
+      "explanation": "1. Dari rumus $MR = P\\left(1 + \\frac{1}{e}\\right)$, jika permintaan inelastis ($-1 < e < 0$), maka $\\frac{1}{e} < -1$.\n2. Akibatnya $MR < 0$ (negatif)."
+    },
+    {
+      "id": "uasmik-a-tf10",
+      "chapterId": "mik-bab-13",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "true_false",
+      "prompt": "Secara konsep, syarat maksimisasi keuntungan pada perusahaan monopolis dan perusahaan di pasar kompetitif adalah sama, yakni ketika $MR = MC$.",
+      "hint": "Keduanya memakai $MR = MC$; bedanya di pasar kompetitif $P = MR$, sedangkan di monopoli $P > MR$.",
+      "answer": true,
+      "explanation": "1. Baik monopoli maupun persaingan sempurna memaksimalkan laba pada $MR = MC$.\n2. Perbedaannya hanya pada kurva permintaan: di persaingan sempurna $P = MR$, sedangkan di monopoli $P > MR$."
+    },
+    {
+      "id": "uasmik-a-mc1",
+      "chapterId": "mik-bab-8",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "single_choice",
+      "prompt": "Berikut pernyataan yang benar terkait dengan marginal product ($MP$), KECUALI:",
+      "hint": "Daerah rasional (Tahap II produksi) dimulai saat $AP$ maksimum ($MP = AP$) hingga $MP = 0$ — di situ $MP \\le AP$ (di bawah $AP$).",
+      "options": [
+        "Marginal product adalah perubahan output yang disebabkan oleh perubahan salah satu input produksinya",
+        "Kurva marginal product dapat bernilai negatif",
+        "Pada daerah rasional, kurva marginal product di atas kurva average product",
+        "Pada daerah rasional, kurva marginal product bernilai positif"
+      ],
+      "answer": 2,
+      "explanation": "1. Daerah produksi rasional (Tahap II) berada di antara $AP$ maksimum ($MP = AP$) dan $TP$ maksimum ($MP = 0$).\n2. Di seluruh daerah rasional, $0 \\le MP \\le AP$, jadi kurva $MP$ berada DI BAWAH kurva $AP$ (bukan di atas)."
+    },
+    {
+      "id": "uasmik-a-mc2",
+      "chapterId": "mik-bab-8",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "single_choice",
+      "prompt": "Average product ($AP$) mencapai nilai maksimumnya ketika:",
+      "hint": "$\\frac{dAP}{dl} = \\frac{MP - AP}{l} = 0 \\implies MP = AP$.",
+      "options": [
+        "Nilainya sama dengan marginal product ($AP = MP$)",
+        "Marginal product bernilai nol",
+        "Nilainya lebih kecil dibandingkan marginal product",
+        "Terjadi increasing returns to scale"
+      ],
+      "answer": 0,
+      "explanation": "1. Syarat $AP$ maksimum: $\\frac{dAP}{dl} = \\frac{MP - AP}{l} = 0 \\implies AP = MP$."
+    },
+    {
+      "id": "uasmik-a-mc3",
+      "chapterId": "mik-bab-11",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "single_choice",
+      "prompt": "Kurva penawaran jangka panjang ($LRS$) akan memiliki slope NEGATIF (decreasing cost industry) dengan penjelasan berikut, KECUALI:",
+      "hint": "Agar $LRS$ berslope negatif, pergeseran penawaran harus CUKUP BESAR sehingga harga keseimbangan jangka panjang MENURUN (bukan meningkat).",
+      "options": [
+        "Masuknya perusahaan baru saat harga naik menyebabkan penurunan biaya produksi",
+        "Masuknya perusahaan baru akan menggeser kurva penawaran ke kanan bawah",
+        "Pergeseran kurva penawaran tidak cukup besar sehingga harga keseimbangan jangka panjang meningkat",
+        "Pergeseran kurva penawaran cukup besar sehingga harga keseimbangan jangka panjang menurun"
+      ],
+      "answer": 2,
+      "explanation": "1. Pada decreasing cost industry, ekspansi industri menurunkan biaya input sehingga penawaran bergeser besar ke kanan bawah dan harga jangka panjang TURUN.\n2. Jadi opsi C ('harga keseimbangan jangka panjang meningkat') adalah KECUALI."
+    },
+    {
+      "id": "uasmik-a-mc4",
+      "chapterId": "mik-bab-11",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "single_choice",
+      "prompt": "Jika ditemukan teknologi produksi baru yang meningkatkan produktivitas (penawaran bergeser ke kanan) di mana kurva permintaan pasar cenderung lebih ELASTIS, maka:",
+      "hint": "Permintaan elastis (landai) + penawaran geser kanan $\\implies$ harga turun kecil, kuantitas naik besar.",
+      "options": [
+        "Harga keseimbangan naik cukup besar dan penurunan kuantitas kecil",
+        "Harga keseimbangan naik relatif kecil dan kenaikan kuantitas besar",
+        "Harga keseimbangan turun cukup besar dan kenaikan kuantitas kecil",
+        "Harga keseimbangan akan turun relatif kecil dan terjadi kenaikan kuantitas yang besar"
+      ],
+      "answer": 3,
+      "explanation": "1. Teknologi baru menggeser kurva penawaran ($S$) ke kanan.\n2. Karena kurva permintaan elastis (landai), harga keseimbangan turun relatif KECIL sementara kuantitas naik BESAR."
+    },
+    {
+      "id": "uasmik-a-mc5",
+      "chapterId": "mik-bab-13",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "single_choice",
+      "prompt": "Monopoli BERBEDA dengan persaingan sempurna dalam hal:",
+      "hint": "Di persaingan sempurna $P$ konstan sehingga $TR = P \\cdot Q$ linier; di monopoli $P(Q)$ menurun sehingga $TR$ naik lalu turun (berbentuk parabola terbalik).",
+      "options": [
+        "Kurva permintaan industri dalam persaingan sempurna berbentuk horizontal",
+        "Struktur biaya monopoli selalu lebih tinggi dari persaingan sempurna",
+        "Total Revenue ($TR$) perusahaan persaingan sempurna adalah linier, sedangkan $TR$ monopoli meningkat lalu menurun seiring kuantitas terjual",
+        "Monopoli memiliki kurva penawaran spesifik sedangkan persaingan sempurna tidak"
+      ],
+      "answer": 2,
+      "explanation": "1. Pada persaingan sempurna, $P$ konstan $\\implies TR = P \\cdot Q$ berbentuk garis lurus (linier).\n2. Pada monopoli, $P = a - bQ \\implies TR = aQ - bQ^2$, naik hingga $MR = 0$ lalu menurun."
+    },
+    {
+      "id": "uasmik-a-mc7",
+      "chapterId": "mik-bab-10",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "single_choice",
+      "prompt": "Pada pasar kompetitif, ketika perusahaan menghadapi harga lebih rendah dari $AVC$ ($P < AVC$), maka dalam jangka pendek perusahaan tersebut:",
+      "hint": "Shutdown condition jangka pendek: $P < \\min AVC \\implies q = 0$ (tidak beroperasi).",
+      "options": [
+        "Perusahaan akan keluar (exit) dari industri",
+        "Perusahaan akan tetap berproduksi seperti biasa",
+        "Perusahaan tidak akan memproduksi barang (tidak beroperasi / shut down)",
+        "Perusahaan akan beroperasi dengan menanggung kerugian"
+      ],
+      "answer": 2,
+      "explanation": "1. Jika $P < AVC$, penerimaan tidak menutup biaya variabel sehingga kerugian minimum dicapai dengan berhenti produksi ($q = 0$, shut down)."
+    },
+    {
+      "id": "uasmik-a-mc8",
+      "chapterId": "mik-bab-10",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "single_choice",
+      "prompt": "Apakah implikasi dari sifat 'Nondecreasing in output price' pada fungsi keuntungan $\\pi(P, v, w)$?",
+      "hint": "Jika harga output $P$ naik, bahkan tanpa mengubah input/output sekalipun laba tidak mungkin turun ($\\frac{\\partial \\pi}{\\partial P} = q \\ge 0$).",
+      "options": [
+        "Ketika terjadi inflasi perusahaan tidak mengubah rencana produksinya",
+        "Perusahaan dapat merespons kenaikan harga outputnya dengan tidak mengubah penggunaan input maupun level outputnya (laba tetap naik/tidak turun)",
+        "Jika perusahaan merespons kenaikan harga input tanpa mengubah input maka biaya naik",
+        "Rata-rata keuntungan dari dua harga output sama dengan keuntungan pada harga rata-rata"
+      ],
+      "answer": 1,
+      "explanation": "1. Nondecreasing in $P$: jika $P_2 > P_1$, perusahaan selalu bisa mempertahankan rencana input/output lama dan sudah memperoleh laba lebih besar ($\\pi(P_2) \\ge \\pi(P_1)$)."
+    },
+    {
+      "id": "uasmik-a-mc9",
+      "chapterId": "mik-bab-8",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "single_choice",
+      "prompt": "Fungsi produksi $q = K \\cdot L$ menunjukkan:",
+      "hint": "Jumlah pangkat: $1 + 1 = 2 > 1$.",
+      "options": [
+        "Constant returns to scale",
+        "Decreasing returns to scale",
+        "Increasing returns to scale",
+        "Flexible returns to scale"
+      ],
+      "answer": 2,
+      "explanation": "1. $f(tK, tL) = (tK)(tL) = t^2 KL = t^2 q$.\n2. Karena pangkat $2 > 1$, fungsi produksi ini menunjukkan Increasing Returns to Scale (IRS)."
+    },
+    {
+      "id": "uasmik-a-mc10",
+      "chapterId": "mik-bab-9",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "single_choice",
+      "prompt": "Terkait konsep biaya jangka pendek dan jangka panjang, pernyataan berikut BENAR, KECUALI:",
+      "hint": "Pada titik $AC$ ($LAC$) minimum, kurva $SAC$ BERSINGGUNGAN (tangent) dengan $AC$, bukan berada di atasnya.",
+      "options": [
+        "Kurva $SAC$ merupakan tangen dari kurva $AC$ pada titik $AC$ minimum",
+        "Kurva $MC$ memotong kurva $AC$ pada titik $AC$ minimum",
+        "Kurva $SMC$ memotong kurva $SAC$ pada titik $AC$ minimum",
+        "Kurva $SAC$ berada di atas kurva $AC$ pada titik $AC$ minimum"
+      ],
+      "answer": 3,
+      "explanation": "1. Pada titik $LAC$ minimum, kurva $SAC$ bersinggungan tepat di titik tersebut ($SAC = LAC = SMC = LMC$), bukan berada di atasnya."
+    },
+    {
+      "id": "uasmik-a-es1",
+      "chapterId": "mik-bab-8",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "essay",
+      "prompt": "Diketahui fungsi produksi $q = -\\frac{1}{3}x^3 + 5x^2 - 24x$. Tentukan: (a) fungsi $MP$ dan $AP$, serta (b) besar input $x$ pada saat $MP$ maksimum dan $AP$ maksimum!",
+      "hint": "$MP = \\frac{dq}{dx}$, $AP = \\frac{q}{x}$; maksimum saat turunan pertamanya $= 0$.",
+      "sampleAnswer": "(a) $MP = -x^2 + 10x - 24$, $AP = -\\frac{1}{3}x^2 + 5x - 24$; (b) $MP$ maks saat $x = 5$, $AP$ maks saat $x = 7{,}5$",
+      "explanation": "1. $MP = \\frac{dq}{dx} = -x^2 + 10x - 24$.\n2. $AP = \\frac{q}{x} = -\\frac{1}{3}x^2 + 5x - 24$.\n3. $MP$ maksimum: $\\frac{dMP}{dx} = -2x + 10 = 0 \\implies x = 5$.\n4. $AP$ maksimum: $\\frac{dAP}{dx} = -\\frac{2}{3}x + 5 = 0 \\implies x = 7{,}5$."
+    },
+    {
+      "id": "uasmik-a-es2",
+      "chapterId": "mik-bab-9",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "essay",
+      "prompt": "Fungsi biaya perusahaan mie instan INDF di pasar persaingan sempurna adalah $C(Q) = 200 + 2Q^2$. Tentukan: (a) $FC$, $VC$, $MC$, dan $AVC$, serta (b) fungsi market supply jika terdapat $100$ perusahaan identik!",
+      "hint": "$P = MC \\implies q(P)$, lalu kalikan $100$ untuk market supply $Q_S = 100q$.",
+      "sampleAnswer": "(a) $FC=200, VC=2Q^2, MC=4Q, AVC=2Q$; (b) $Q_S = 25P$",
+      "explanation": "1. Dari $C(Q) = 200 + 2Q^2$: $FC = 200$, $VC = 2Q^2$, $MC = C'(Q) = 4Q$, dan $AVC = \\frac{VC}{Q} = 2Q$.\n2. Penawaran 1 perusahaan ($P = MC$): $P = 4q \\implies q = 0{,}25P$.\n3. Market supply ($100$ perusahaan): $Q_S = 100(0{,}25P) = 25P$."
+    },
+    {
+      "id": "uasmik-a-es3",
+      "chapterId": "mik-bab-8",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "essay",
+      "prompt": "Marginal product of labor ($MP_l$) dalam produksi chip komputer adalah $50$ chip/jam. Tingkat $RTS$ dari jam kerja buruh terhadap jam mesin adalah $0{,}5$. Berapakah nilai marginal product of capital ($MP_k$)?",
+      "hint": "Gunakan $RTS = \\frac{MP_l}{MP_k}$.",
+      "sampleAnswer": "$MP_k = 100$ chip/jam",
+      "explanation": "1. Rumus $RTS = \\frac{MP_l}{MP_k}$.\n2. Substitusi: $0{,}5 = \\frac{50}{MP_k} \\implies MP_k = \\frac{50}{0{,}5} = 100$ chip/jam."
+    },
+    {
+      "id": "uasmik-a-es4",
+      "chapterId": "mik-bab-11",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "essay",
+      "prompt": "Jelaskan penurunan kurva penawaran jangka panjang ($LRS$) pada kasus INCREASING COST INDUSTRY mulai dari kondisi sebelum entry, saat permintaan naik, hingga sesudah entry perusahaan baru!",
+      "hint": "Kenaikan $D \\implies P$ naik ($P_1 \\to P_2$) $\\implies$ laba positif $\\implies$ entry perusahaan baru $\\implies$ harga input naik ($AC, MC$ geser ke atas) $\\implies$ $P$ baru $P_3 > P_1$.",
+      "sampleAnswer": "Kurva $LRS$ miring ke atas (slope positif) karena entry menaikkan harga input sehingga $P_3 > P_1$.",
+      "explanation": "1. Awalnya pasar seimbang di $(P_1, Q_1)$ dengan laba ekonomi $= 0$.\n2. Permintaan naik ($D \\to D'$): jangka pendek harga naik ke $P_2$, perusahaan lama untung positif ($q_1 \\to q_2$).\n3. Laba positif menarik perusahaan baru masuk ($S \\to S'$), menaikkan permintaan input & harga input sehingga kurva $AC$ dan $MC$ bergeser ke atas ($AC', MC'$).\n4. Keseimbangan jangka panjang baru tercapai di $P_3 > P_1$ ($Q_3 > Q_1$), membentuk kurva $LRS$ yang miring ke atas."
+    },
+    {
+      "id": "uasmik-a-es5",
+      "chapterId": "mik-bab-13",
+      "source": "UAS Mikro I (Paket A)",
+      "type": "essay",
+      "prompt": "Perusahaan monopoli menghadapi fungsi permintaan $Q = 1000 - 20P$ dengan $MC$ konstan sebesar $\\$8$. Berapa harga ($P$) yang ditetapkan untuk mendapatkan keuntungan maksimum?",
+      "hint": "Ubah ke fungsi invers $P = 50 - 0{,}05Q$, cari $MR = 50 - 0{,}1Q$, lalu samakan $MR = MC = 8$.",
+      "sampleAnswer": "$P = \\$29$ (pada $Q = 420$)",
+      "explanation": "1. Fungsi invers permintaan: $20P = 1000 - Q \\implies P = 50 - 0{,}05Q$.\n2. $TR = 50Q - 0{,}05Q^2 \\implies MR = 50 - 0{,}1Q$.\n3. Syarat $MR = MC \\implies 50 - 0{,}1Q = 8 \\implies 0{,}1Q = 42 \\implies Q = 420$.\n4. Harga optimal: $P = 50 - 0{,}05(420) = 50 - 21 = \\$29$.",
+      "explanationImage": "./assets/graphs/mikro_monopoly.png"
+    },
+    {
+      "id": "uasmik-b-mc1",
+      "chapterId": "mik-bab-8",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "single_choice",
+      "prompt": "Pernyataan berikut yang BENAR terkait dengan kurva Isoquant adalah:",
+      "hint": "Iso = sama, quant = kuantitas (output).",
+      "options": [
+        "Menggambarkan berbagai alternatif input yang menghasilkan biaya yang sama",
+        "Menggambarkan kombinasi input yang dapat dibeli dengan anggaran tertentu",
+        "Menunjukkan kombinasi output yang memberikan kepuasan yang sama",
+        "Menunjukkan berbagai kombinasi input yang menghasilkan output dalam jumlah yang sama"
+      ],
+      "answer": 3,
+      "explanation": "1. Kurva isoquant adalah lokus kombinasi input $(k, l)$ yang menghasilkan tingkat output ($q$) yang sama."
+    },
+    {
+      "id": "uasmik-b-mc2",
+      "chapterId": "mik-bab-8",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "single_choice",
+      "prompt": "Kurva isoquant yang bentuknya cembung terhadap titik asal menggambarkan $RTS$ yang:",
+      "hint": "Cembung ke asal = diminishing $RTS$.",
+      "options": [
+        "Semakin meningkat",
+        "Semakin menurun",
+        "Konstan",
+        "Tidak menentu"
+      ],
+      "answer": 1,
+      "explanation": "1. Kurva isoquant cembung mencerminkan diminishing $RTS$: semakin banyak $l$ dipakai, semakin sedikit $k$ yang bisa digantikan oleh 1 unit tambahan $l$."
+    },
+    {
+      "id": "uasmik-b-mc3",
+      "chapterId": "mik-bab-8",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "single_choice",
+      "prompt": "Produksi rata-rata ($AP$) mencapai maksimum pada saat Produksi marjinal ($MP$):",
+      "hint": "$MP$ selalu memotong $AP$ tepat di titik maksimum $AP$.",
+      "options": [
+        "$MP = AP$",
+        "$MP$ maksimum",
+        "$MP = 0$",
+        "$MP$ negatif"
+      ],
+      "answer": 0,
+      "explanation": "1. $\\frac{dAP}{dl} = \\frac{MP - AP}{l} = 0 \\implies MP = AP$."
+    },
+    {
+      "id": "uasmik-b-mc4",
+      "chapterId": "mik-bab-10",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "single_choice",
+      "prompt": "Dalam penggunaan input untuk maksimisasi keuntungan (dengan harga input $w$ dan harga output $P$), syarat optimalnya adalah $P \\cdot MP = w$ (atau $MP = \\frac{w}{P}$, dan bila $w=1$ maka $MP$ sejalan rasio harga). Dari pilihan berikut, manakah yang menunjukkan hubungan $MP$ dan harga?",
+      "hint": "Syarat maksimisasi keuntungan input: $VMP = P \\cdot MP = w$.",
+      "options": [
+        "$MP = 0$",
+        "$AP = MP$",
+        "$AP = 0$",
+        "$MP$ ditentukan oleh rasio harga input/output (bukan $MP=0$ atau $AP=0$)"
+      ],
+      "answer": 3,
+      "explanation": "1. Laba maksimum dicapai bukan saat $MP = 0$ (itu output maksimum), melainkan saat nilai produk marjinal sama dengan harga input: $P \\cdot MP = w \\iff MP = \\frac{w}{P}$."
+    },
+    {
+      "id": "uasmik-b-mc5",
+      "chapterId": "mik-bab-10",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "single_choice",
+      "prompt": "Syarat penting (necessary condition) sebuah perusahaan dalam memaksimumkan keuntungan yaitu pada:",
+      "hint": "$\\frac{d\\pi}{dq} = MR - MC = 0$.",
+      "options": [
+        "Keuntungan marjinal menurun saja",
+        "Penerimaan marjinal sama dengan biaya marjinal ($MR = MC$)",
+        "Biaya total minimum",
+        "Penerimaan marjinal maksimum"
+      ],
+      "answer": 1,
+      "explanation": "1. Necessary condition (FOC) laba maksimum adalah $MR = MC$."
+    },
+    {
+      "id": "uasmik-b-mc6",
+      "chapterId": "mik-bab-10",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "single_choice",
+      "prompt": "Perusahaan berada pada shut-down price (titik tutup usaha jangka pendek) apabila:",
+      "hint": "Shut-down price = titik minimum $AVC$.",
+      "options": [
+        "Tingkat harga sama dengan biaya variabel per unit ($P = \\min AVC$)",
+        "Tingkat harga sama dengan biaya tetap per unit ($AFC$)",
+        "Tingkat harga sama dengan biaya total ($TC$)",
+        "Tingkat biaya sama dengan tingkat harga"
+      ],
+      "answer": 0,
+      "explanation": "1. Shut-down price terjadi saat $P = \\min AVC$. Di bawah harga ini, perusahaan lebih baik berhenti beroperasi ($q = 0$)."
+    },
+    {
+      "id": "uasmik-b-mc7",
+      "chapterId": "mik-bab-12",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "single_choice",
+      "prompt": "Sebuah keseimbangan kompetisi menghasilkan solusi yang memaksimalkan kesejahteraan ekonomi. Dengan kata lain:",
+      "hint": "Total kesejahteraan = Surplus Konsumen ($CS$) + Surplus Produsen ($PS$).",
+      "options": [
+        "Hanya surplus konsumen yang dimaksimalkan",
+        "Hanya surplus produsen yang dimaksimalkan",
+        "Surplus konsumen dan surplus produsen ($CS + PS$) dimaksimalkan saat pasar mencapai keseimbangan kompetitifnya",
+        "Terjadi transfer dari surplus konsumen ke surplus produsen"
+      ],
+      "answer": 2,
+      "explanation": "1. Pada ekuilibrium kompetitif ($P = MC$), jumlah $CS + PS$ (total surplus) mencapai nilai maksimum tanpa DWL."
+    },
+    {
+      "id": "uasmik-b-mc8",
+      "chapterId": "mik-bab-11",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "single_choice",
+      "prompt": "Kurva permintaan (dan penerimaan rata-rata $AR$) yang dihadapi sebuah perusahaan pada pasar persaingan sempurna adalah:",
+      "hint": "Perusahaan adalah price taker sehingga menghadapi garis harga yang horizontal pada $P^*$.",
+      "options": [
+        "Horizontal",
+        "Miring dari kiri atas ke kanan bawah",
+        "Vertikal",
+        "Memiliki slope positif"
+      ],
+      "answer": 0,
+      "explanation": "1. Sebagai price taker, perusahaan kompetitif menghadapi kurva permintaan horizontal ($P = AR = MR$ konstan)."
+    },
+    {
+      "id": "uasmik-b-mc9",
+      "chapterId": "mik-bab-11",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "single_choice",
+      "prompt": "Di antara pernyataan berikut, manakah yang SALAH terkait penyebab pergeseran kurva PENAWARAN?",
+      "hint": "Perubahan pendapatan konsumen menggeser kurva PERMINTAAN ($D$), bukan penawaran ($S$).",
+      "options": [
+        "Perubahan harga input",
+        "Perubahan pendapatan konsumen",
+        "Perubahan teknologi produksi",
+        "Pemberian subsidi pupuk"
+      ],
+      "answer": 1,
+      "explanation": "1. Harga input, teknologi, dan subsidi menggeser kurva penawaran ($S$).\n2. Perubahan pendapatan konsumen menggeser kurva PERMINTAAN ($D$), bukan penawaran."
+    },
+    {
+      "id": "uasmik-b-mc10",
+      "chapterId": "mik-bab-13",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "single_choice",
+      "prompt": "Dalam jangka pendek, keuntungan perusahaan monopoli adalah:",
+      "hint": "Tergantung posisi $P_m$ terhadap $AC$: bisa $P_m > AC$ (untung), $P_m = AC$ (normal), atau $P_m < AC$ (rugi).",
+      "options": [
+        "Selalu impas",
+        "Selalu negatif",
+        "Selalu memperoleh keuntungan murni/positif",
+        "Mungkin memperoleh keuntungan murni/positif, normal (impas), atau negatif (rugi)"
+      ],
+      "answer": 3,
+      "explanation": "1. Dalam jangka pendek, monopoli bisa untung ($P_m > AC$), impas ($P_m = AC$), atau rugi ($AVC \\le P_m < AC$)."
+    },
+    {
+      "id": "uasmik-b-es1",
+      "chapterId": "mik-bab-8",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "essay",
+      "prompt": "Diketahui fungsi produksi $Q = -L^3 + 5L^2 - 7L$. Tentukan: (a) $MP_L$ dan $AP_L$, serta (b) nilai $L$ saat $MP_L$ maksimum dan saat $AP_L$ maksimum!",
+      "hint": "$MP_L = -3L^2 + 10L - 7$; $AP_L = -L^2 + 5L - 7$.",
+      "sampleAnswer": "(a) $MP_L = -3L^2 + 10L - 7$, $AP_L = -L^2 + 5L - 7$; (b) $MP_L$ maks saat $L = 1{,}67$, $AP_L$ maks saat $L = 2{,}5$",
+      "explanation": "1. $MP_L = \\frac{dQ}{dL} = -3L^2 + 10L - 7$ dan $AP_L = \\frac{Q}{L} = -L^2 + 5L - 7$.\n2. $MP_L$ maksimum: $\\frac{dMP_L}{dL} = -6L + 10 = 0 \\implies L = \\frac{10}{6} \\approx 1{,}67$.\n3. $AP_L$ maksimum: $\\frac{dAP_L}{dL} = -2L + 5 = 0 \\implies L = 2{,}5$."
+    },
+    {
+      "id": "uasmik-b-es2",
+      "chapterId": "mik-bab-11",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "essay",
+      "prompt": "Saat harga Rp15.000 permintaan lampu $4.000$ unit, dan setiap kenaikan harga Rp1.000 permintaan turun $500$ unit. Tentukan: (a) fungsi permintaan $Q_d$, dan (b) keseimbangan $(P^*, Q^*)$ jika penawaran $P_s = Q + 5000$!",
+      "hint": "Slope $\\frac{\\Delta Q}{\\Delta P} = \\frac{-500}{1000} = -0{,}5$, lalu substitusi $P = Q + 5000$.",
+      "sampleAnswer": "(a) $Q_d = 11.500 - 0{,}5P$; (b) $Q^* = 6.000$, $P^* = \\text{Rp }11.000$",
+      "explanation": "1. $Q - 4000 = -0{,}5(P - 15000) \\implies Q_d = 11.500 - 0{,}5P$.\n2. Substitusi $P = Q + 5000$: $Q = 11.500 - 0{,}5(Q + 5000) = 9.000 - 0{,}5Q$.\n3. $1{,}5Q = 9.000 \\implies Q^* = 6.000$, dan $P^* = 6.000 + 5.000 = \\text{Rp }11.000$."
+    },
+    {
+      "id": "uasmik-b-es3",
+      "chapterId": "mik-bab-13",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "essay",
+      "prompt": "Perusahaan monopoli memiliki dua segmen pasar: Pasar 1 ($Q_1 = 1200 - 5P_1$) dan Pasar 2 ($Q_2 = 2800 - 10P_2$) dengan biaya total $TC = 16000 + 20Q$ ($Q = Q_1 + Q_2$). Tentukan $P_1, Q_1$, $P_2, Q_2$, dan keuntungan total $\\pi$!",
+      "hint": "Gunakan diskriminasi harga derajat 3: $MR_1 = MC = 20$ dan $MR_2 = MC = 20$.",
+      "sampleAnswer": "Pasar 1: $Q_1 = 550, P_1 = 130$; Pasar 2: $Q_2 = 1300, P_2 = 150$; $\\pi = 213.500$ (fixed cost $16.000$ dihitung sekali)",
+      "explanation": "1. Pasar 1: $P_1 = 240 - 0{,}2Q_1 \\implies MR_1 = 240 - 0{,}4Q_1 = 20 \\implies Q_1 = 550, P_1 = 130$.\n2. Pasar 2: $P_2 = 280 - 0{,}1Q_2 \\implies MR_2 = 280 - 0{,}2Q_2 = 20 \\implies Q_2 = 1300, P_2 = 150$.\n3. $TR = (130)(550) + (150)(1300) = 71.500 + 195.000 = 266.500$.\n4. $TC = 16.000 + 20(550 + 1300) = 53.000 \\implies \\pi = 266.500 - 53.000 = 213.500$."
+    },
+    {
+      "id": "uasmik-b-es4",
+      "chapterId": "mik-bab-13",
+      "source": "UAS Mikro I (Paket B)",
+      "type": "essay",
+      "prompt": "Perusahaan monopoli menghadapi permintaan $P = 190 - 5Q$ dan biaya total $TC = 60 + 70Q + 5Q^2$. Tentukan $(P, Q)$ jika perusahaan menginginkan: (a) keuntungan maksimum, dan (b) penerimaan ($TR$) maksimum!",
+      "hint": "(a) Laba maksimum: $MR = MC$; (b) Penerimaan maksimum: $MR = 0$.",
+      "sampleAnswer": "(a) Laba maks: $Q = 6, P = 160$; (b) Revenue maks: $Q = 19, P = 95$",
+      "explanation": "1. $TR = 190Q - 5Q^2 \\implies MR = 190 - 10Q$; $MC = 70 + 10Q$.\n2. (a) Laba maksimum ($MR = MC$): $190 - 10Q = 70 + 10Q \\implies 20Q = 120 \\implies Q = 6$, $P = 190 - 5(6) = 160$.\n3. (b) Revenue maksimum ($MR = 0$): $190 - 10Q = 0 \\implies Q = 19$, $P = 190 - 5(19) = 95$."
     }
   ]
 }
