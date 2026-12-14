@@ -1412,6 +1412,126 @@
       "sampleAnswer": "$\\pi_{2007} = 5\\%$",
       "explanation": "1. Persamaan Kurva Phillips: $\\pi = \\pi_{-1} - \\beta(u - u^n) + v$.\n2. Diketahui $\\pi_{-1} = 5\\%$, $\\beta = \\frac{1\\%}{2\\%} = 0{,}5$, $(u - u^n) = 6\\%$, dan $v = 3\\%$.\n3. Substitusi: $\\pi_{2007} = 5\\% - 0{,}5(6\\%) + 3\\% = 5\\% - 3\\% + 3\\% = 5\\%$.",
       "explanationImage": "./assets/graphs/phillips_curve.png"
+    },
+    {
+      "id": "mp-b9-es2",
+      "chapterId": "bab-9",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Invasi AS ke Irak menghentikan pasokan minyak sehingga harga minyak dunia melonjak tajam pada 1980-an. Jelaskan dampaknya terhadap output ($Y$) dan tingkat harga ($P$) dalam jangka pendek dan keseimbangan jangka panjang!",
+      "hint": "Lonjakan harga minyak = adverse supply shock ($SRAS$ bergeser ke kiri atas).",
+      "sampleAnswer": "Jangka pendek: stagflasi ($Y \\downarrow, P \\uparrow$). Jangka panjang (tanpa akomodasi): $Y$ kembali ke $\\bar{Y}$ dan $P$ turun kembali.",
+      "explanation": "1. Lonjakan harga minyak meningkatkan biaya produksi secara luas (adverse supply shock), menggeser $SRAS$ ke kiri atas.\n2. Jangka pendek: terjadi stagflasi — output turun ($Y < \\bar{Y}$, pengangguran naik) dan tingkat harga melonjak ($P \\uparrow$).\n3. Jangka panjang (jika $AD$ konstan): pengangguran tinggi perlahan menekan upah nominal turun sehingga $SRAS$ bergeser kembali ke bawah menuju $\\bar{Y}$."
+    },
+    {
+      "id": "mp-b10-es2",
+      "chapterId": "bab-10",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Dengan diagram AD–AS, bandingkan efek jangka panjang kenaikan harga minyak: (a) jika pemerintah/BI TIDAK mengakomodasi shock (titik C), dan (b) jika mengakomodasi shock dengan ekspansi $AD$ (titik D)!",
+      "hint": "A = awal, B = stagflasi jangka pendek, C = balik ke A (harga awal, resesi lama), D = $Y=\\bar{Y}$ cepat tapi harga $P$ naik permanen.",
+      "sampleAnswer": "Tanpa akomodasi (C): kembali ke harga awal namun lewat resesi lama. Dengan akomodasi (D): output cepat pulih ke $\\bar{Y}$, namun inflasi/harga naik permanen.",
+      "explanation": "1. Titik A (awal) $\\to$ Titik B (jangka pendek): kenaikan harga minyak menggeser $SRAS$ ke atas ($Y \\downarrow, P \\uparrow$).\n2. Tanpa akomodasi ($AD$ tetap $\\to$ Titik C): ekonomi mengalami resesi berkepanjangan hingga upah turun dan $SRAS$ kembali ke titik A.\n3. Dengan akomodasi ($AD$ geser kanan $\\to$ Titik D): output cepat pulih ke $\\bar{Y}$, tetapi tingkat harga ($P$) naik lebih tinggi secara permanen."
+    },
+    {
+      "id": "mp-b10-es3",
+      "chapterId": "bab-10",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Krisis subprime mortgage di AS mengguncang pasar keuangan global. Sebagai small open economy dengan AS sebagai mitra dagang utama, jelaskan: (a) mekanisme dampaknya ke Indonesia, (b) pengaruhnya pada impor Indonesia, dan (c) langkah kebijakan stabilisasi yang tepat!",
+      "hint": "Resesi AS $\\implies$ ekspor RI turun ($NX \\downarrow$) & capital outflow $\\implies AD$ geser kiri.",
+      "sampleAnswer": "(a) Ekspor turun & capital outflow menekan $Y$; (b) Impor turun karena $Y$ turun & kurs melemah; (c) Stimulus fiskal ($G\\uparrow/T\\downarrow$) & pelonggaran moneter ($r\\downarrow$).",
+      "explanation": "1. Resesi AS menurunkan permintaan ekspor Indonesia ($NX \\downarrow$) dan memicu capital outflow global, menggeser $AD$ Indonesia ke kiri.\n2. Penurunan pendapatan domestik ($Y \\downarrow$) dan pelemahan rupiah membuat permintaan impor Indonesia ikut menurun.\n3. Respons stabilisasi: kebijakan fiskal ekspansif ($G \\uparrow$, pemotongan pajak) dan pelonggaran moneter BI untuk menjaga likuiditas serta mendorong $AD$ kembali ke kanan."
+    },
+    {
+      "id": "mp-b10-es4",
+      "chapterId": "bab-10",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Perekonomian tertutup memiliki $C = 1000 + 0{,}73(Y - T)$, $I = 500$, $G = 600$, $T = 600$. Hitung: (a) pendapatan keseimbangan $Y^*$, (b) multiplier $G$ dan multiplier $T$, serta (c) $Y^*$ baru jika pajak dinaikkan menjadi $T = 1000$!",
+      "hint": "$Y = C + I + G$; $k_G = \\frac{1}{1-0{,}73} \\approx 3{,}70$; $k_T = \\frac{-0{,}73}{1-0{,}73} \\approx -2{,}70$.",
+      "sampleAnswer": "(a) $Y^* \\approx 6.155{,}56$; (b) $k_G \\approx 3{,}70$, $k_T \\approx -2{,}70$; (c) $Y_{\\text{baru}}^* \\approx 5.074{,}07$",
+      "explanation": "1. $E = 1000 + 0{,}73(Y - 600) + 500 + 600 = 1662 + 0{,}73Y$.\n2. Keseimbangan $Y = E \\implies 0{,}27Y = 1662 \\implies Y^* = \\frac{1662}{0{,}27} \\approx 6.155{,}56$.\n3. Multiplier: $k_G = \\frac{1}{0{,}27} \\approx 3{,}70$ dan $k_T = \\frac{-0{,}73}{0{,}27} \\approx -2{,}70$.\n4. Jika $T$ naik $\\Delta T = +400$: $\\Delta Y = -2{,}7037 \\times 400 \\approx -1.081{,}48 \\implies Y_{\\text{baru}}^* \\approx 5.074{,}07$."
+    },
+    {
+      "id": "mp-b11-es2",
+      "chapterId": "bab-11",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Jelaskan 4 kasus khusus IS–LM berikut dan efektivitas kebijakan fiskal vs moneternya: (a) IS vertikal ($I$ tidak sensitif $r$), (b) LM vertikal (kasus klasik, $L$ tidak sensitif $r$), dan (c) LM horizontal (liquidity trap)!",
+      "hint": "IS vertikal / LM horizontal $\\implies$ fiskal sangat efektif (tanpa crowding out), moneter tumpul. LM vertikal $\\implies$ moneter sangat efektif, fiskal crowding out penuh.",
+      "sampleAnswer": "IS vertikal & LM horizontal: fiskal efektif penuh, moneter tumpul. LM vertikal: moneter efektif penuh, fiskal crowding out 100%.",
+      "explanation": "1. IS vertikal ($I$ tidak bergantung pada $r$): perubahan $r$ tidak memengaruhi $I$, sehingga moneter tumpul dan fiskal efektif penuh tanpa crowding out.\n2. LM vertikal ($L$ tidak bergantung pada $r$ / kasus klasik): ekspansi fiskal hanya menaikkan $r$ (crowding out penuh, $\\Delta Y = 0$), sedangkan moneter sangat efektif.\n3. LM horizontal (liquidity trap — $L$ sangat sensitif $r$): ekspansi moneter gagal menurunkan $r$, sedangkan ekspansi fiskal sangat efektif tanpa menaikkan $r$."
+    },
+    {
+      "id": "mp-b12-es2",
+      "chapterId": "bab-12",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Muncul wacana agar Indonesia kembali ke sistem kurs tetap (fixed exchange rate). Analisislah kelebihan dan kelemahan wacana tersebut menggunakan konsep Impossible Trinity (Trilemma)!",
+      "hint": "Mustahil memiliki kurs tetap, mobilitas modal bebas, dan kebijakan moneter independen secara bersamaan.",
+      "sampleAnswer": "Kelebihan: kepastian kurs bagi perdagangan. Kelemahan: kehilangan independensi moneter BI dan butuh cadangan devisa sangat besar (rentan serangan spekulatif).",
+      "explanation": "1. Menurut Impossible Trinity, dengan arus modal terbuka (bebas), memilih kurs tetap memaksa BI melepaskan independensi kebijakan moneter (suku bunga & $M^s$ hanya dipakai menjaga kurs).\n2. Risiko besar: saat terjadi capital outflow/krisis, BI harus menguras cadangan devisa secara masif untuk mempertahankan patokan kurs (seperti krisis 1997/1998).\n3. Kesimpulan: bagi ekonomi besar & terbuka seperti Indonesia, kurs mengambang terkendali (managed floating) lebih aman."
+    },
+    {
+      "id": "mp-b12-es3",
+      "chapterId": "bab-12",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Gunakan model Mundell-Fleming untuk memprediksi dampak terhadap $Y$, kurs $e$, dan $NX$ (di bawah kurs mengambang vs kurs tetap) jika: (a) keyakinan masyarakat turun sehingga tabungan naik ($C \\downarrow$), dan (b) peluncuran ATM menurunkan permintaan uang ($L \\downarrow$)!",
+      "hint": "(a) $C \\downarrow \\implies IS^*$ geser kiri. (b) $L \\downarrow \\implies LM^*$ geser kanan.",
+      "sampleAnswer": "(a) Floating: $e\\downarrow, NX\\uparrow, Y$ tetap; Fixed: $M\\downarrow, Y\\downarrow$. (b) Floating: $e\\downarrow, NX\\uparrow, Y\\uparrow$; Fixed: $M\\downarrow, Y$ tetap.",
+      "explanation": "1. Kasus (a) $C \\downarrow$ ($IS^*$ geser kiri): pada kurs mengambang, $e$ terdepresiasi sehingga $NX$ naik dan $Y$ tetap; pada kurs tetap, BI menyerap rupiah ($M \\downarrow$) untuk menahan depresiasi sehingga $Y$ turun.\n2. Kasus (b) ATM menurunkan permintaan uang ($LM^*$ geser kanan): pada kurs mengambang, $e$ terdepresiasi, $NX$ naik, dan $Y$ meningkat; pada kurs tetap, BI mengurangi $M$ untuk menahan depresiasi sehingga $LM^*$ balik ke awal dan $Y$ tetap."
+    },
+    {
+      "id": "mp-b12-es4",
+      "chapterId": "bab-12",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "(a) Pemerintah mengurangi subsidi BBM (kontraksi fiskal) dengan asumsi kurs mengambang — apakah dampaknya besar pada output $Y$ menurut Mundell-Fleming? (b) Jika bencana alam menaikkan risiko bisnis ($\\theta \\uparrow$), bagaimana dampaknya pada investasi $I$?",
+      "hint": "(a) Pada kurs mengambang, kontraksi fiskal menggeser $IS^*$ kiri $\\implies e \\downarrow \\implies NX \\uparrow$ mengompensasi $\\Delta Y = 0$. (b) $\\theta \\uparrow \\implies r = r^* + \\theta \\uparrow \\implies I(r) \\downarrow$.",
+      "sampleAnswer": "(a) Dampak pada $Y$ kecil/nol karena depresiasi kurs menaikkan $NX$. (b) Premi risiko naik menaikkan $r$ domestik sehingga investasi $I$ turun.",
+      "explanation": "1. (a) Pengurangan subsidi BBM (kontraksi fiskal) menggeser $IS^*$ ke kiri. Pada kurs mengambang ($LM^*$ vertikal), rupiah terdepresiasi ($e \\downarrow$) sehingga $NX$ naik dan mengimbangi penurunan permintaan domestik ($\\Delta Y \\approx 0$).\n2. (b) Bencana alam menaikkan premi risiko ($\\theta \\uparrow$) sehingga suku bunga domestik naik ($r = r^* + \\theta \\uparrow$) dan investasi swasta $I(r)$ menurun."
+    },
+    {
+      "id": "mp-b13-es2",
+      "chapterId": "bab-13",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Dengan asumsi ekspektasi rasional dan model upah/harga kaku, jelaskan mengapa HANYA perubahan jumlah uang beredar yang TIDAK DIANTISIPASI yang memengaruhi PDB riil ($Y$), sedangkan kebijakan yang sudah diantisipasi tidak berdampak riil (Policy Irrelevance Proposition)!",
+      "hint": "Jika $M \\uparrow$ sudah diantisipasi saat kontrak upah/harga dibuat, $E[P]$ langsung naik sebesar $P$ sehingga $P - E[P] = 0$.",
+      "sampleAnswer": "Kebijakan yang diantisipasi langsung menaikkan $E[P]$ sehingga $P - E[P] = 0$ dan $Y = \\bar{Y}$; hanya kejutan ($P \\neq E[P]$) yang menggeser $Y$.",
+      "explanation": "1. Dari persamaan SRAS: $Y = \\bar{Y} + \\alpha(P - E[P])$.\n2. Jika kenaikan $M$ sudah diantisipasi sebelumnya, pekerja dan perusahaan langsung menaikkan ekspektasi harga $E[P]$ dan kontrak upah/harga secara proporsional $\\implies P = E[P] \\implies Y = \\bar{Y}$ (tidak ada efek riil).\n3. Hanya kejutan moneter tak terduga (setelah kontrak ditetapkan) yang membuat $P \\neq E[P]$ dan menggeser output riil $Y$."
+    },
+    {
+      "id": "mp-uas-es2",
+      "chapterId": "bab-11",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Ketika harga minyak dunia naik tajam, mengapa defisit anggaran pemerintah Indonesia justru meningkat (padahal Indonesia dulu anggota OPEC), dan bagaimana dampak pengurangan subsidi BBM terhadap harga, output, dan anggaran?",
+      "hint": "Indonesia menjadi net oil importer sehingga beban subsidi BBM di APBN membengkak saat harga minyak naik.",
+      "sampleAnswer": "Defisit naik karena Indonesia net importer minyak & subsidi BBM membengkak. Pengurangan subsidi menaikkan inflasi jangka pendek (supply shock) namun menyehatkan anggaran (tabungan publik naik).",
+      "explanation": "1. Karena konsumsi BBM domestik melebihi produksi (net importer), kenaikan harga minyak dunia membuat belanja subsidi BBM melonjak lebih cepat daripada penerimaan migas $\\implies$ defisit APBN melebar.\n2. Pengurangan subsidi BBM menaikkan biaya energi ($SRAS$ geser kiri atas $\\implies P \\uparrow, Y \\downarrow$ jangka pendek), namun menurunkan belanja subsidi ($G \\downarrow$) sehingga tabungan publik $(T - G)$ membaik dalam jangka panjang."
+    },
+    {
+      "id": "mp-uas-es3",
+      "chapterId": "bab-13",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Jelaskan secara ringkas: (a) mengapa perilaku kurva Penawaran Agregat ($AS$) berbeda di jangka pendek (miring ke atas) dan jangka panjang (vertikal), serta (b) apa perbedaan utama 3 teori penjelas $SRAS$!",
+      "hint": "Jangka pendek: harga/upah kaku. Jangka panjang: harga fleksibel penuh ($Y = \\bar{Y}$). 3 teori: Sticky Wage, Sticky Price, Imperfect Information.",
+      "sampleAnswer": "(a) Jangka pendek harga/upah kaku ($Y$ merespons $P$); jangka panjang fleksibel penuh ($Y = \\bar{Y}$). (b) Sticky Wage ($W$ kaku), Sticky Price (menu costs), Imperfect Info (salah baca sinyal harga).",
+      "explanation": "1. (a) Di jangka pendek, kekakuan upah/harga membuat kenaikan $P$ meningkatkan profitabilitas produksi sehingga $SRAS$ miring ke atas. Di jangka panjang, semua harga fleksibel sehingga $LRAS$ vertikal di $\\bar{Y}$.\n2. (b) Perbedaan 3 teori SRAS:\n• Sticky-Wage: kontrak mengunci upah nominal $W$ ($P\\uparrow \\implies W/P\\downarrow \\implies L\\uparrow$).\n• Sticky-Price: menu costs membuat sebagian perusahaan lambat ubah harga.\n• Imperfect-Information: produsen mengira kenaikan harga umum sebagai kenaikan harga relatif produknya."
+    },
+    {
+      "id": "mp-uas-es4",
+      "chapterId": "bab-9",
+      "source": "Modul Praktikum 2025",
+      "type": "essay",
+      "prompt": "Banjir bandang, gempa bumi, dan tsunami melanda suatu wilayah. (a) Dipandang sebagai apakah kejadian tersebut dalam teori makroekonomi? (b) Bagaimana dampaknya terhadap $P$ dan $Y$, serta apa dilema yang dihadapi otoritas moneter (BI)?",
+      "hint": "Bencana alam merusak modal & distribusi = adverse supply shock ($SRAS$ kiri atas).",
+      "sampleAnswer": "(a) Adverse supply shock. (b) Stagflasi ($Y \\downarrow, P \\uparrow$); dilema BI: akomodasi ($M\\uparrow$) pulihkan $Y$ tapi inflasi tinggi, tahan $M$ jaga inflasi tapi resesi lebih lama.",
+      "explanation": "1. (a) Bencana alam yang merusak infrastruktur dan kapasitas produksi adalah guncangan penawaran negatif (adverse supply shock).\n2. (b) Kurva $SRAS$ bergeser ke kiri atas $\\implies$ output turun ($Y \\downarrow$) dan harga naik ($P \\uparrow$, stagflasi).\n3. Dilema BI: jika menaikkan $M$ ($AD$ geser kanan), output cepat pulih tetapi inflasi makin tinggi; jika menahan $M$, inflasi terkendali tetapi pengangguran tinggi bertahan lebih lama."
     }
   ]
 }

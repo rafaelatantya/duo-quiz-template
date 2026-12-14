@@ -405,7 +405,7 @@ async function renderCoursesScreen(): Promise<void> {
       epBtn.className = 'lab-entry-card';
       epBtn.innerHTML = `
         <div class="lab-entry-badge">🎬 ANIMASI ESAI MAKROEKONOMI</div>
-        <div class="lab-entry-title">Walkthrough Animasi 5 Soal Esai Makro UAS</div>
+        <div class="lab-entry-title">Walkthrough Animasi 17 Soal Esai Makro UAS</div>
         <div class="lab-entry-sub">Play animasi kurva &amp; langkah hitung step-by-step (Play/Pause &amp; Scrub timeline).</div>
       `;
       epBtn.addEventListener('click', () => {
