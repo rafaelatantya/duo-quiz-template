@@ -1,32 +1,25 @@
 {
-  "version": "2.5.1",
+  "version": "2.5.0",
   "date": "15 Des 2026",
-  "title": "Update v2.5.1 — Riwayat Versi & Analisis Soal Salah 🔥",
+  "title": "Update v2.5.0 — Analisis Soal Salah & Filter Baru 🔥",
   "items": [
-    "🏷️ Badge versi yang bisa diklik langsung di homepage & tab riwayat versi di dalam pop-up changelog — bisa lihat perubahan & tanggal tiap versi kapan saja.",
-    "🔥 Halaman Khusus Analisis Soal Paling Sering Salah di Profil — lengkap dengan grafik distribusi per Bab & per Soal (Top 10), filter matkul, dan tombol 🎯 Latih.",
-    "📊 Tracking Counter Benar & Salah per Soal + sinkronisasi otomatis dari soal opsional Materi Interaktif.",
-    "⚙️ Filter Tambahan Hitungan / Teori / Keduanya (opsional & terlipat default)."
+    "🔥 Halaman Khusus Analisis Soal Paling Sering Salah di Profil — grafik distribusi kesalahan per Bab & per Soal (Top 10), filter mata kuliah, serta tombol 🎯 Latih langsung.",
+    "📊 Tracking Counter Benar & Salah per Soal — setiap soal kini mencatat total berapa kali benar & salah (100% kompatibel dengan progress lama).",
+    "🔄 Sinkronisasi Soal Opsional Materi Interaktif — hasil pengerjaan soal terkait di Kursus Interaktif langsung masuk ke progress global & daftar soal salah/benar.",
+    "⚙️ Filter Tambahan Hitungan / Teori / Keduanya (opsional & terlipat rapi secara default).",
+    "🏷️ Badge versi yang bisa diklik di homepage & tab riwayat versi di dalam pop-up changelog."
   ],
   "releases": [
-    {
-      "version": "2.5.1",
-      "date": "15 Des 2026",
-      "title": "Update v2.5.1 — Riwayat Versi & Credit di Atas 🏷️",
-      "items": [
-        "🏷️ Badge versi yang bisa diklik langsung di homepage & tab riwayat versi di dalam pop-up changelog — bisa lihat perubahan & tanggal tiap versi kapan saja.",
-        "❤️ Badge credit Made with ❤️ by @atantya kini tampil di bagian atas homepage & pop-up changelog."
-      ]
-    },
     {
       "version": "2.5.0",
       "date": "15 Des 2026",
       "title": "Update v2.5.0 — Analisis Soal Salah & Filter Baru 🔥",
       "items": [
-        "🔥 Halaman Khusus Analisis Soal Paling Sering Salah di Profil — grafik distribusi per Bab & per Soal (Top 10), filter matkul, serta tombol 🎯 Latih langsung.",
+        "🔥 Halaman Khusus Analisis Soal Paling Sering Salah di Profil — grafik distribusi kesalahan per Bab & per Soal (Top 10), filter mata kuliah, serta tombol 🎯 Latih langsung.",
         "📊 Tracking Counter Benar & Salah per Soal (100% backward compatible dengan progress lama).",
         "🔄 Sinkronisasi Soal Opsional Materi Interaktif ke progress global & daftar soal salah/benar.",
-        "⚙️ Filter Tambahan Hitungan / Teori / Keduanya (opsional & terlipat rapi secara default)."
+        "⚙️ Filter Tambahan Hitungan / Teori / Keduanya (opsional & terlipat rapi secara default).",
+        "🏷️ Badge versi yang bisa diklik di homepage & tab riwayat versi di dalam pop-up changelog."
       ]
     },
     {
