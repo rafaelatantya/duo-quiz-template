@@ -358,6 +358,7 @@ let progress: CourseProgress = loadCourseProgress();
 let s1 = 0; // primary slider (-2..+2)
 let s2 = 0; // secondary slider (-2..+2)
 let uasBankCache: Question[] | null = null;
+const relatedIndexMap: Record<string, number> = {};
 
 async function ensureUasBank(): Promise<Question[]> {
   if (uasBankCache) return uasBankCache;
@@ -442,97 +443,128 @@ async function renderRelatedQuestions(pageId: string): Promise<void> {
   listEl.innerHTML = '';
   const letters = ['A', 'B', 'C', 'D', 'E'];
 
-  relQs.forEach((q, idx) => {
-    const saved = ansMap[q.id];
-    const item = document.createElement('div');
-    item.className = `lab-rel-item${saved ? (saved.isCorrect ? ' is-correct' : ' is-wrong') : ''}`;
+  let curIdx = relatedIndexMap[pageId] ?? 0;
+  if (curIdx < 0 || curIdx >= relQs.length) curIdx = 0;
+  relatedIndexMap[pageId] = curIdx;
 
-    const header = document.createElement('div');
-    header.className = 'question-meta';
-    header.innerHTML = `
-      <span class="pill pill-code">#${q.id.toUpperCase()}</span>
-      <span class="pill pill-type">${q.type === 'true_false' ? 'Benar / Salah' : 'Pilihan Ganda'}</span>
-      <span class="q-counter">${idx + 1}/${relQs.length}</span>
-    `;
+  const q = relQs[curIdx];
+  const saved = ansMap[q.id];
+  const item = document.createElement('div');
+  item.className = `lab-rel-item${saved ? (saved.isCorrect ? ' is-correct' : ' is-wrong') : ''}`;
 
-    const promptP = document.createElement('p');
-    promptP.className = 'lab-rel-prompt';
-    promptP.textContent = q.prompt;
+  const header = document.createElement('div');
+  header.className = 'question-meta';
+  header.innerHTML = `
+    <span class="pill pill-code">#${q.id.toUpperCase()}</span>
+    <span class="pill pill-type">${q.type === 'true_false' ? 'Benar / Salah' : 'Pilihan Ganda'}</span>
+    <span class="q-counter">Soal ${curIdx + 1} / ${relQs.length}</span>
+  `;
 
-    const optsWrap = document.createElement('div');
-    optsWrap.className = 'lab-rel-opts';
+  const promptP = document.createElement('p');
+  promptP.className = 'lab-rel-prompt';
+  promptP.textContent = q.prompt;
 
-    const expEl = document.createElement('div');
-    expEl.className = `lab-rel-exp${saved ? '' : ' hidden'}`;
-    if (saved) expEl.textContent = q.explanation || '';
+  const optsWrap = document.createElement('div');
+  optsWrap.className = 'lab-rel-opts';
 
-    const handlePick = (chosen: number | boolean): void => {
-      if (ansMap[q.id]) return;
-      const isCorrect =
-        q.type === 'true_false' ? chosen === q.answer : q.type === 'single_choice' ? chosen === q.answer : false;
-      ansMap[q.id] = { chosen, isCorrect };
-      saveCourseProgress(progress);
+  const expEl = document.createElement('div');
+  expEl.className = `lab-rel-exp${saved ? '' : ' hidden'}`;
+  if (saved) expEl.textContent = q.explanation || '';
 
-      if (isCorrect) sound.playCorrect();
-      else sound.playWrong();
+  const handlePick = (chosen: number | boolean): void => {
+    if (ansMap[q.id]) return;
+    const isCorrect =
+      q.type === 'true_false' ? chosen === q.answer : q.type === 'single_choice' ? chosen === q.answer : false;
+    ansMap[q.id] = { chosen, isCorrect };
+    saveCourseProgress(progress);
 
-      item.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
-      expEl.textContent = q.explanation || '';
-      expEl.classList.remove('hidden');
-      renderMathSafe(expEl);
+    if (isCorrect) sound.playCorrect();
+    else sound.playWrong();
 
-      optsWrap.querySelectorAll<HTMLButtonElement>('.lab-rel-opt').forEach((b) => {
+    item.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+    expEl.textContent = q.explanation || '';
+    expEl.classList.remove('hidden');
+    renderMathSafe(expEl);
+
+    optsWrap.querySelectorAll<HTMLButtonElement>('.lab-rel-opt').forEach((b) => {
+      b.disabled = true;
+      const bVal = b.dataset.val;
+      const correctVal = q.type === 'true_false' ? String(q.answer) : q.type === 'single_choice' ? String(q.answer) : '';
+      if (bVal === correctVal) b.classList.add('correct');
+      else if (bVal === String(chosen) && !isCorrect) b.classList.add('wrong');
+    });
+
+    updateHeaderStats();
+  };
+
+  if (q.type === 'true_false') {
+    [
+      { label: '👍 BENAR', val: true },
+      { label: '👎 SALAH', val: false }
+    ].forEach((o) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lab-rel-opt';
+      b.dataset.val = String(o.val);
+      b.textContent = o.label;
+      if (saved) {
         b.disabled = true;
-        const bVal = b.dataset.val;
-        const correctVal = q.type === 'true_false' ? String(q.answer) : q.type === 'single_choice' ? String(q.answer) : '';
-        if (bVal === correctVal) b.classList.add('correct');
-        else if (bVal === String(chosen) && !isCorrect) b.classList.add('wrong');
-      });
+        if (o.val === q.answer) b.classList.add('correct');
+        else if (o.val === saved.chosen && !saved.isCorrect) b.classList.add('wrong');
+      }
+      b.addEventListener('click', () => handlePick(o.val));
+      optsWrap.appendChild(b);
+    });
+  } else if (q.type === 'single_choice') {
+    q.options.forEach((optText, oIdx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lab-rel-opt';
+      b.dataset.val = String(oIdx);
+      b.textContent = `${letters[oIdx] || oIdx + 1}. ${optText}`;
+      if (saved) {
+        b.disabled = true;
+        if (oIdx === q.answer) b.classList.add('correct');
+        else if (oIdx === saved.chosen && !saved.isCorrect) b.classList.add('wrong');
+      }
+      b.addEventListener('click', () => handlePick(oIdx));
+      optsWrap.appendChild(b);
+    });
+  }
 
-      updateHeaderStats();
-    };
-
-    if (q.type === 'true_false') {
-      [
-        { label: '👍 BENAR', val: true },
-        { label: '👎 SALAH', val: false }
-      ].forEach((o) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'lab-rel-opt';
-        b.dataset.val = String(o.val);
-        b.textContent = o.label;
-        if (saved) {
-          b.disabled = true;
-          if (o.val === q.answer) b.classList.add('correct');
-          else if (o.val === saved.chosen && !saved.isCorrect) b.classList.add('wrong');
-        }
-        b.addEventListener('click', () => handlePick(o.val));
-        optsWrap.appendChild(b);
-      });
-    } else if (q.type === 'single_choice') {
-      q.options.forEach((optText, oIdx) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'lab-rel-opt';
-        b.dataset.val = String(oIdx);
-        b.textContent = `${letters[oIdx] || oIdx + 1}. ${optText}`;
-        if (saved) {
-          b.disabled = true;
-          if (oIdx === q.answer) b.classList.add('correct');
-          else if (oIdx === saved.chosen && !saved.isCorrect) b.classList.add('wrong');
-        }
-        b.addEventListener('click', () => handlePick(oIdx));
-        optsWrap.appendChild(b);
-      });
-    }
-
-    item.appendChild(header);
-    item.appendChild(promptP);
-    item.appendChild(optsWrap);
-    item.appendChild(expEl);
-    listEl.appendChild(item);
+  const navRow = document.createElement('div');
+  navRow.className = 'resume-actions';
+  const prevRel = document.createElement('button');
+  prevRel.type = 'button';
+  prevRel.className = 'btn-3d btn-outline btn-sm';
+  prevRel.textContent = '← Prev';
+  prevRel.disabled = curIdx === 0;
+  prevRel.addEventListener('click', () => {
+    sound.playClick();
+    relatedIndexMap[pageId] = Math.max(0, curIdx - 1);
+    void renderRelatedQuestions(pageId);
   });
+
+  const nextRel = document.createElement('button');
+  nextRel.type = 'button';
+  nextRel.className = 'btn-3d btn-green btn-sm';
+  nextRel.textContent = 'Next →';
+  nextRel.disabled = curIdx >= relQs.length - 1;
+  nextRel.addEventListener('click', () => {
+    sound.playClick();
+    relatedIndexMap[pageId] = Math.min(relQs.length - 1, curIdx + 1);
+    void renderRelatedQuestions(pageId);
+  });
+
+  navRow.appendChild(prevRel);
+  navRow.appendChild(nextRel);
+
+  item.appendChild(header);
+  item.appendChild(promptP);
+  item.appendChild(optsWrap);
+  item.appendChild(expEl);
+  listEl.appendChild(item);
+  listEl.appendChild(navRow);
 
   updateHeaderStats();
   renderMathSafe(listEl);
@@ -862,6 +894,7 @@ export function initLab(): void {
     if (!confirm(`Reset progress latihan soal terkait di halaman "${page.shortTitle}"?`)) return;
     sound.playClick();
     progress.relatedAnswers[page.id] = {};
+    relatedIndexMap[page.id] = 0;
     saveCourseProgress(progress);
     void renderRelatedQuestions(page.id);
   });
