@@ -1,12 +1,11 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "date": "14 Des 2026",
-  "title": "Ada yang Baru di quiz.atantya.com! 🎉",
+  "title": "Update Besar v2.4.0 — Siap Tempur UAS! 🚀",
   "items": [
-    "🎛️ Kursus Interaktif Makroekonomi (12 Halaman) — grafik interaktif IS-LM, Mundell-Fleming, AD-AS, & Kurva Phillips lengkap dengan tombol Reset, mini-tes, dan auto-save!",
-    "📘 Bank Soal UAS Teori Mikroekonomi I kini 104 soal (termasuk Paket A & B + soal Esai resmi).",
-    "📖 Mode Baca Soal + filter bab langsung di dalam layar & kotak konteks untuk soal berkelompok.",
-    "✍️ Tipe soal Esai (Self-Check) + 3. Filter Tipe Soal (Pilihan Ganda, Benar/Salah, Esai).",
-    "⏱️ Timer Session & Timer Per Soal terpisah + analisis waktu Idle/Baca di Profil."
+    "🎬 Animasi Esai Interaktif (Terpisah Makro 17 Esai & Mikro 15 Esai) — animasi kurva smooth, tombol Play/Pause, dan timeline scrubber!",
+    "🎛️ Kursus Interaktif Makroekonomi (12 Halaman) — grafik interaktif IS-LM, Mundell-Fleming, AD-AS, & Phillips + Latihan Soal Terkait (Prev/Next & Live Progress Bar).",
+    "🔍 Search Bar di halaman awal untuk cari matkul, UTS/UAS, atau materi interaktif dengan cepat.",
+    "📘 Bank Soal UAS Makro (104 soal) & UAS Mikro (104 soal) lengkap dengan Mode Baca Soal + Esai Self-Check."
   ]
 }
