@@ -79,6 +79,12 @@
         <div id="course-deck-list" class="course-deck-list">
           <!-- Populated from courses.json -->
         </div>
+
+        <button id="btn-open-lab" type="button" class="lab-entry-card">
+          <div class="lab-entry-badge">🎛️ MATERI INTERAKTIF</div>
+          <div class="lab-entry-title">Simulator Kurva IS–LM &amp; Mini-Tes</div>
+          <div class="lab-entry-sub">Geser kurva IS/LM langsung, lihat efek Crowding Out, &amp; tes pemahaman dengan soal dinamik!</div>
+        </button>
       </main>
 
       <footer class="courses-footer">
@@ -418,6 +424,102 @@
       <div id="browse-chapter-bar" class="browse-chapter-bar"></div>
 
       <main id="browse-list" class="browse-list"></main>
+    </section>
+
+    <!-- ==================== INTERACTIVE IS-LM LAB SCREEN ==================== -->
+    <section id="screen-lab" class="screen">
+      <header class="top-header">
+        <div class="brand">
+          <button id="btn-back-from-lab" class="icon-btn" title="Kembali" aria-label="Kembali">←</button>
+          <div>
+            <h1 class="brand-title">Lab Interaktif IS–LM</h1>
+            <p class="brand-sub">Simulator Grafik &amp; Mini-Tes Dinamik</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="home-content">
+        <!-- Interactive SVG IS-LM Graph -->
+        <div class="lab-card">
+          <div class="lab-status-row">
+            <span id="lab-y-status" class="session-chip">Output (Y*): Tetap •</span>
+            <span id="lab-r-status" class="session-chip">Suku Bunga (r*): Tetap •</span>
+          </div>
+
+          <svg viewBox="0 0 360 245" class="lab-svg" role="img" aria-label="Grafik Interaktif Kurva IS-LM">
+            <!-- Axes -->
+            <line x1="48" y1="20" x2="48" y2="212" stroke="#4B4B4B" stroke-width="2.2" />
+            <line x1="48" y1="212" x2="338" y2="212" stroke="#4B4B4B" stroke-width="2.2" />
+            <text x="16" y="120" transform="rotate(-90 16 120)" font-size="11" font-weight="800" fill="#4B4B4B" text-anchor="middle">Suku Bunga (r)</text>
+            <text x="193" y="236" font-size="11" font-weight="800" fill="#4B4B4B" text-anchor="middle">Pendapatan / Output Nasional (Y)</text>
+
+            <!-- Baseline IS0 & LM0 -->
+            <line x1="70" y1="39" x2="302" y2="197" stroke="#CCCCCC" stroke-width="2" stroke-dasharray="5 4" />
+            <line x1="70" y1="197" x2="302" y2="39" stroke="#CCCCCC" stroke-width="2" stroke-dasharray="5 4" />
+            <circle cx="186" cy="118" r="4" fill="#AFAFAF" />
+            <text x="193" y="131" font-size="10" font-weight="800" fill="#999999">E₀</text>
+
+            <!-- Drop lines for E* -->
+            <line id="svg-drop-x" x1="186" y1="118" x2="186" y2="212" stroke="#89E219" stroke-width="1.6" stroke-dasharray="4 3" />
+            <line id="svg-drop-y" x1="48" y1="118" x2="186" y2="118" stroke="#89E219" stroke-width="1.6" stroke-dasharray="4 3" />
+
+            <!-- Active IS & LM -->
+            <line id="svg-is-active" x1="70" y1="39" x2="302" y2="197" stroke="#58CC02" stroke-width="3.2" stroke-linecap="round" />
+            <line id="svg-lm-active" x1="70" y1="197" x2="302" y2="39" stroke="#2F9E44" stroke-width="3.2" stroke-linecap="round" />
+
+            <!-- Legend -->
+            <text x="278" y="34" font-size="11" font-weight="900" fill="#2F9E44">LM</text>
+            <text x="292" y="190" font-size="11" font-weight="900" fill="#58CC02">IS</text>
+
+            <!-- Equilibrium Dot -->
+            <circle id="svg-eq-dot" cx="186" cy="118" r="6" fill="#237A34" stroke="#FFFFFF" stroke-width="2" />
+            <text id="svg-eq-label" x="194" y="110" font-size="11" font-weight="900" fill="#237A34">E*</text>
+          </svg>
+
+          <!-- Interactive Sliders -->
+          <div class="lab-sliders">
+            <label class="lab-slider-row">
+              <span>Kebijakan Fiskal (IS): $G \uparrow / T \downarrow$</span>
+              <input id="slider-fiscal" type="range" min="-2" max="2" step="0.5" value="0" />
+            </label>
+            <label class="lab-slider-row">
+              <span>Kebijakan Moneter (LM): $M^s \uparrow$</span>
+              <input id="slider-monetary" type="range" min="-2" max="2" step="0.5" value="0" />
+            </label>
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="preset-row">
+            <button type="button" class="preset-chip lab-preset-btn" data-f="0" data-m="0">Reset</button>
+            <button type="button" class="preset-chip lab-preset-btn" data-f="2" data-m="0">Fiskal Ekspansif (G↑)</button>
+            <button type="button" class="preset-chip lab-preset-btn" data-f="-2" data-m="0">Fiskal Kontraktif (T↑)</button>
+            <button type="button" class="preset-chip lab-preset-btn" data-f="0" data-m="2">Moneter Ekspansif (M↑)</button>
+            <button type="button" class="preset-chip lab-preset-btn" data-f="0" data-m="-2">Moneter Kontraktif (M↓)</button>
+            <button type="button" class="preset-chip lab-preset-btn" data-f="2" data-m="2">Policy Mix (G↑+M↑)</button>
+          </div>
+
+          <div id="lab-live-insight" class="lab-insight"></div>
+        </div>
+
+        <!-- Concise Cheat Sheet Summary -->
+        <div class="lab-card">
+          <h3 class="lab-sec-title">📘 Ringkasan Inti 2 Kurva</h3>
+          <p class="lab-text"><strong>1. Kurva IS (Pasar Barang):</strong> $Y = C(Y-T) + I(r) + G$. Miring ke bawah karena $r \downarrow \implies I \uparrow \implies Y \uparrow$. Digeser oleh kebijakan <strong>Fiskal</strong> ($G, T$).</p>
+          <p class="lab-text"><strong>2. Kurva LM (Pasar Uang):</strong> $M^s/P = L(r, Y)$. Miring ke atas karena $Y \uparrow \implies L \uparrow \implies r \uparrow$. Digeser oleh kebijakan <strong>Moneter</strong> ($M^s$).</p>
+          <p class="lab-text"><strong>3. Jembatan Suku Bunga ($r$):</strong> Ekspansi fiskal menaikkan $Y$ sekaligus $r$ (<em>crowding out</em>); ekspansi moneter menurunkan $r$ dan mendorong investasi $I \uparrow$.</p>
+        </div>
+
+        <!-- Dynamic Mini-Quiz -->
+        <div id="lab-drill-card" class="lab-card">
+          <div class="section-head" style="margin-bottom: 6px;">
+            <h3 class="lab-sec-title">⚡ Mini-Tes Dinamik (Langsung Cek Grafik!)</h3>
+            <button id="btn-lab-next-drill" type="button" class="link-btn">Ganti Soal ↻</button>
+          </div>
+          <p id="lab-drill-prompt" class="lab-drill-prompt"></p>
+          <div id="lab-drill-options" class="answer-area"></div>
+          <div id="lab-drill-feedback" class="lab-drill-feedback hidden"></div>
+        </div>
+      </main>
     </section>
 
     <!-- ==================== PROFILE & ANALYTICS SCREEN ==================== -->

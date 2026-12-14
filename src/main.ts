@@ -1,5 +1,6 @@
 import './styles.css';
 import { sound } from './audio';
+import { initLab } from './lab';
 import {
   loadStore,
   saveStore,
@@ -119,7 +120,8 @@ const screens = {
   quiz: getEl('screen-quiz'),
   summary: getEl('screen-summary'),
   profile: getEl('screen-profile'),
-  browse: getEl('screen-browse')
+  browse: getEl('screen-browse'),
+  lab: getEl('screen-lab')
 };
 
 type ScreenName = keyof typeof screens;
@@ -1328,6 +1330,16 @@ function bindEvents(): void {
   getEl('btn-sound-home').addEventListener('click', toggleMute);
   getEl('btn-sound-quiz').addEventListener('click', toggleMute);
 
+  getEl('btn-open-lab').addEventListener('click', () => {
+    sound.playClick();
+    showScreen('lab');
+  });
+
+  getEl('btn-back-from-lab').addEventListener('click', () => {
+    sound.playClick();
+    void renderCoursesScreen();
+  });
+
   getEl('btn-back-courses').addEventListener('click', () => {
     sound.playClick();
     state.activeDeckId = null;
@@ -1644,6 +1656,7 @@ async function init(): Promise<void> {
   sound.setMuted(Boolean(state.store.muted));
   syncSoundIcons();
   bindEvents();
+  initLab();
   void initVisitorCounter();
 
   try {
