@@ -2381,3 +2381,32 @@ html, body {
   background: #FFFFFF;
   border-bottom: 2px solid var(--border);
 }
+
+/* ==================== COLLAPSIBLE EXTRA FILTER (HITUNGAN / TEORI) ==================== */
+.extra-filter-details {
+  margin-top: 10px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  padding: 10px 12px;
+}
+
+.extra-filter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+  cursor: pointer;
+  list-style: none;
+}
+
+.extra-filter-summary::-webkit-details-marker {
+  display: none;
+}
+
+.extra-filter-body {
+  margin-top: 10px;
+}

@@ -476,6 +476,20 @@ function getActiveStatusSet(): Set<QuestionStatus> {
   return set;
 }
 
+function isCalculationQuestion(q: Question): boolean {
+  const txt = `${q.prompt} ${q.context || ''}`;
+  return /(\d[\d.,]*\s*(%|juta|miliar|milyar|triliun|unit|rupiah|rb)|\b(hitung|berapakah|berapa\s+(besar|nilai|harga|output|pendapatan|biaya|laba|tingkat|multiplier|elastisitas|persen)|tentukan\s+(nilai|fungsi|besar|harga|output|pendapatan|keseimbangan))|\b[A-Za-z_]+\s*=\s*[-+]?\d|\bRp\s*\d|\$\d)/i.test(
+    txt
+  );
+}
+
+function getSelectedCategoryFilter(): 'both' | 'calc' | 'theory' {
+  const checked = document.querySelector<HTMLInputElement>('input[name="filter-category"]:checked');
+  const val = checked?.value;
+  if (val === 'calc' || val === 'theory') return val;
+  return 'both';
+}
+
 function matchesTypeFilter(type: Question['type']): boolean {
   if (type === 'true_false') return getEl<HTMLInputElement>('filter-type-tf').checked;
   if (type === 'essay') return getEl<HTMLInputElement>('filter-type-essay').checked;
@@ -486,9 +500,12 @@ function getFilteredQuestions(): Question[] {
   if (!state.bank || !state.activeDeckId) return [];
   const deckId = state.activeDeckId;
   const statuses = getActiveStatusSet();
+  const cat = getSelectedCategoryFilter();
   return state.bank.questions.filter((q) => {
     if (!state.selectedChapters.has(q.chapterId)) return false;
     if (!matchesTypeFilter(q.type)) return false;
+    if (cat === 'calc' && !isCalculationQuestion(q)) return false;
+    if (cat === 'theory' && isCalculationQuestion(q)) return false;
     const st = getQuestionStatus(state.store, deckId, q.id);
     return statuses.has(st);
   });
@@ -532,6 +549,8 @@ function updateStatsAndCounts(): void {
   let cTypeMc = 0;
   let cTypeTf = 0;
   let cTypeEssay = 0;
+  let cCatCalc = 0;
+  let cCatTheory = 0;
 
   inChapters.forEach((q) => {
     const st = getQuestionStatus(state.store, deckId, q.id);
@@ -542,6 +561,9 @@ function updateStatsAndCounts(): void {
     if (q.type === 'true_false') cTypeTf++;
     else if (q.type === 'essay') cTypeEssay++;
     else cTypeMc++;
+
+    if (isCalculationQuestion(q)) cCatCalc++;
+    else cCatTheory++;
   });
 
   getEl('count-unanswered').textContent = String(cUnanswered);
@@ -550,6 +572,13 @@ function updateStatsAndCounts(): void {
   getEl('count-type-mc').textContent = String(cTypeMc);
   getEl('count-type-tf').textContent = String(cTypeTf);
   getEl('count-type-essay').textContent = String(cTypeEssay);
+  getEl('count-cat-both').textContent = String(inChapters.length);
+  getEl('count-cat-calc').textContent = String(cCatCalc);
+  getEl('count-cat-theory').textContent = String(cCatTheory);
+
+  const cat = getSelectedCategoryFilter();
+  getEl('cat-filter-badge').textContent =
+    cat === 'calc' ? 'Hitungan' : cat === 'theory' ? 'Teori' : 'Keduanya';
 
   const matched = getFilteredQuestions();
   const available = matched.length;
@@ -1460,6 +1489,13 @@ function bindEvents(): void {
 
   ['filter-unanswered', 'filter-wrong', 'filter-correct', 'filter-type-mc', 'filter-type-tf', 'filter-type-essay'].forEach((id) => {
     getEl(id).addEventListener('change', () => {
+      sound.playClick();
+      updateStatsAndCounts();
+    });
+  });
+
+  document.querySelectorAll<HTMLInputElement>('input[name="filter-category"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
       sound.playClick();
       updateStatsAndCounts();
     });

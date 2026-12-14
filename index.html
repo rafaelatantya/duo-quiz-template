@@ -233,6 +233,40 @@
               </span>
             </label>
           </div>
+
+          <!-- Optional Collapsible Category Filter (Hitungan / Teori / Keduanya) -->
+          <details class="extra-filter-details">
+            <summary class="extra-filter-summary">
+              <span>⚙️ Filter Tambahan: Hitungan / Teori</span>
+              <span id="cat-filter-badge" class="hint-tag">Keduanya</span>
+            </summary>
+            <div class="status-grid extra-filter-body">
+              <label class="status-toggle">
+                <input type="radio" name="filter-category" value="both" checked />
+                <span class="status-card">
+                  <span class="status-emoji">📚</span>
+                  <span class="status-name">Keduanya</span>
+                  <span id="count-cat-both" class="status-count">0</span>
+                </span>
+              </label>
+              <label class="status-toggle">
+                <input type="radio" name="filter-category" value="calc" />
+                <span class="status-card">
+                  <span class="status-emoji">🧮</span>
+                  <span class="status-name">Hitungan</span>
+                  <span id="count-cat-calc" class="status-count">0</span>
+                </span>
+              </label>
+              <label class="status-toggle">
+                <input type="radio" name="filter-category" value="theory" />
+                <span class="status-card">
+                  <span class="status-emoji">📖</span>
+                  <span class="status-name">Teori</span>
+                  <span id="count-cat-theory" class="status-count">0</span>
+                </span>
+              </label>
+            </div>
+          </details>
         </div>
 
         <!-- Session Options -->
