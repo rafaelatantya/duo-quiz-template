@@ -342,6 +342,7 @@ function applyHomeSearchFilter(): void {
 
 async function renderCoursesScreen(): Promise<void> {
   if (!state.catalog) return;
+  state.store = loadStore();
   const listEl = getEl('course-deck-list');
   listEl.innerHTML = '';
   renderResumeBanner();
@@ -442,6 +443,7 @@ async function renderCoursesScreen(): Promise<void> {
 
 async function openDeck(deckId: string): Promise<void> {
   if (!state.catalog) return;
+  state.store = loadStore();
   const deck = state.catalog.decks.find((d) => d.id === deckId);
   if (!deck) return;
 

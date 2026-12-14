@@ -818,6 +818,9 @@ function renderPage(): void {
       if (isRight) sound.playCorrect();
       else sound.playWrong();
 
+      // Sync Mini-Tes Pemahaman with global progress counter too
+      recordAttempt(loadStore(), 'lab-makro', `lab-${page.id}`, isRight);
+
       if (!progress.completedPages.includes(idx)) progress.completedPages.push(idx);
       if (isRight && !progress.correctPages.includes(idx)) progress.correctPages.push(idx);
       saveCourseProgress(progress);
