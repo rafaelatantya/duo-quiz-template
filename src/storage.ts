@@ -61,7 +61,8 @@ export function recordAttempt(
   store: ProgressStore,
   deckId: string,
   questionId: string,
-  isCorrect: boolean
+  isCorrect: boolean,
+  isEvaluationMode = false
 ): DeckProgress {
   const dp = getDeckProgress(store, deckId);
   const prev = dp.records[questionId] || {
@@ -69,6 +70,7 @@ export function recordAttempt(
     attempts: 0,
     correctCount: 0,
     wrongCount: 0,
+    evaluated: 0 as 0 | 1,
     lastAttemptAt: ''
   };
 
@@ -77,11 +79,18 @@ export function recordAttempt(
       ? prev.correctCount
       : Math.max(0, (prev.attempts || 0) - (prev.wrongCount || 0));
 
+  const nextEvaluated: 0 | 1 = !isCorrect
+    ? 0
+    : isEvaluationMode
+      ? 1
+      : (prev.evaluated ?? 0);
+
   dp.records[questionId] = {
     status: isCorrect ? 'correct' : 'wrong',
     attempts: prev.attempts + 1,
     correctCount: prevCorrect + (isCorrect ? 1 : 0),
     wrongCount: prev.wrongCount + (isCorrect ? 0 : 1),
+    evaluated: nextEvaluated,
     lastAttemptAt: new Date().toISOString()
   };
 

@@ -90,6 +90,7 @@ export interface QuestionRecord {
   attempts: number;
   correctCount?: number;
   wrongCount: number;
+  evaluated?: 0 | 1;
   lastAttemptAt: string;
 }
 

@@ -52,6 +52,7 @@ interface QuizSessionState {
   questionStartedAt: number;
   sessionStartedAt: number;
   sessionElapsedBeforeSec: number;
+  isEvaluationMode?: boolean;
 }
 
 interface AppState {
@@ -659,16 +660,22 @@ function renderHome(): void {
 }
 
 // ==================== QUIZ ENGINE ====================
-function startSession(questionsList: Question[]): void {
+function startSession(
+  questionsList: Question[],
+  options?: { isEvaluationMode?: boolean }
+): void {
   if (!questionsList.length) return;
+  const isEvaluationMode = Boolean(options?.isEvaluationMode);
   let queue = [...questionsList];
-  if (getEl<HTMLInputElement>('opt-shuffle').checked) {
-    queue = shuffleArray(queue);
-  }
-  const req = getRequestedLimit();
-  if (!req.valid) return;
-  if (req.limit !== null) {
-    queue = queue.slice(0, req.limit);
+  if (!isEvaluationMode) {
+    if (getEl<HTMLInputElement>('opt-shuffle').checked) {
+      queue = shuffleArray(queue);
+    }
+    const req = getRequestedLimit();
+    if (!req.valid) return;
+    if (req.limit !== null) {
+      queue = queue.slice(0, req.limit);
+    }
   }
 
   state.session = {
@@ -683,7 +690,8 @@ function startSession(questionsList: Question[]): void {
     items: [],
     questionStartedAt: Date.now(),
     sessionStartedAt: Date.now(),
-    sessionElapsedBeforeSec: 0
+    sessionElapsedBeforeSec: 0,
+    isEvaluationMode
   };
 
   showScreen('quiz');
@@ -938,7 +946,7 @@ function gradeEssay(isCorrect: boolean): void {
     isCorrect,
     durationSec: pendingEssayDurationSec
   });
-  recordAttempt(state.store, state.activeDeckId, q.id, isCorrect);
+  recordAttempt(state.store, state.activeDeckId, q.id, isCorrect, Boolean(state.session.isEvaluationMode));
 
   if (isCorrect) {
     state.session.correctCount++;
@@ -1077,7 +1085,7 @@ function checkCurrentAnswer(): void {
     isCorrect,
     durationSec
   });
-  recordAttempt(state.store, state.activeDeckId, q.id, isCorrect);
+  recordAttempt(state.store, state.activeDeckId, q.id, isCorrect, Boolean(state.session.isEvaluationMode));
 
   const footer = getEl('quiz-footer');
   const nextBtn = getEl<HTMLButtonElement>('btn-next');
@@ -1439,6 +1447,7 @@ async function renderWrongStatsScreen(keepFilter = false): Promise<void> {
     chapterTitle: string;
     wrongCount: number;
     correctCount: number;
+    evaluated: 0 | 1;
   }
 
   // Load banks for decks that have any wrong records so we can resolve chapter names
@@ -1485,7 +1494,8 @@ async function renderWrongStatsScreen(keepFilter = false): Promise<void> {
           chapterId,
           chapterTitle,
           wrongCount: rec.wrongCount,
-          correctCount
+          correctCount,
+          evaluated: rec.evaluated === 1 ? 1 : 0
         });
       }
     });
@@ -1512,6 +1522,44 @@ async function renderWrongStatsScreen(keepFilter = false): Promise<void> {
   getEl('ws-unique-count').textContent = String(filtered.length);
   getEl('ws-total-wrong').textContent = String(totalWrong);
   getEl('ws-total-correct').textContent = String(totalCorrect);
+
+  // Configure Top-10 Evaluation Mode CTA (excludes evaluated === 1)
+  const unevaluated = filtered.filter((e) => e.evaluated !== 1);
+  const evalBtn = getEl<HTMLButtonElement>('btn-eval-top10');
+  const evalHint = getEl('eval-top10-hint');
+  if (!unevaluated.length) {
+    evalBtn.disabled = true;
+    evalBtn.textContent = filtered.length
+      ? '✅ SEMUA SOAL SALAH SUDAH TEREVALUASI'
+      : '🎯 KERJAKAN TOP 10 SOAL SALAH';
+    evalHint.textContent = filtered.length
+      ? 'Semua soal salah sudah lulus evaluasi! Jika salah lagi di kuis biasa, soal otomatis masuk kembali ke sini.'
+      : 'Belum ada soal yang pernah salah.';
+    evalBtn.onclick = null;
+  } else {
+    const targetDeckId = activeFilter !== 'all' ? activeFilter : unevaluated[0].deckId;
+    const deckUneval = unevaluated.filter((e) => e.deckId === targetDeckId);
+    const batch = deckUneval.slice(0, 10);
+    const targetDeckTitle = batch[0]?.deckTitle || targetDeckId;
+    evalBtn.disabled = false;
+    evalBtn.textContent = `🎯 KERJAKAN TOP ${batch.length} SOAL SALAH`;
+    evalHint.textContent = `Fokus evaluasi: ${targetDeckTitle} (${deckUneval.length} soal belum terevaluasi). Jawab benar = ditandai selesai (evaluated: 1).`;
+    evalBtn.onclick = async () => {
+      sound.playClick();
+      const deck = state.catalog?.decks.find((d) => d.id === targetDeckId);
+      if (!deck) return;
+      const bank = await loadDeckBank(deck);
+      state.activeDeckId = deck.id;
+      state.bank = bank;
+      const qMap = new Map<string, Question>(bank.questions.map((q) => [q.id, q]));
+      const orderedQs = batch
+        .map((b) => qMap.get(b.qId))
+        .filter((q): q is Question => Boolean(q));
+      if (orderedQs.length) {
+        startSession(orderedQs, { isEvaluationMode: true });
+      }
+    };
+  }
 
   // 1. Chapter Distribution Bar Chart
   const chapterChartEl = getEl('wrong-chart-chapter');
@@ -1596,6 +1644,7 @@ async function renderWrongStatsScreen(keepFilter = false): Promise<void> {
           <span class="session-chip muted">📘 ${item.chapterTitle}</span>
           <span class="session-chip muted">❌ ${item.wrongCount}× salah</span>
           <span class="session-chip">✅ ${item.correctCount}× benar</span>
+          ${item.evaluated === 1 ? '<span class="session-chip">🎓 Terevaluasi</span>' : ''}
         </div>
       `;
       const drillBtn = row.querySelector('[data-drill-deck]') as HTMLButtonElement;
