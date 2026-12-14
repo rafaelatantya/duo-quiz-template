@@ -2136,3 +2136,78 @@ html, body {
   max-height: 45vh;
   overflow-y: auto;
 }
+
+/* ==================== LAB OPTIONAL RELATED QUESTIONS ==================== */
+.lab-related-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lab-rel-item {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 12px;
+  background: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lab-rel-item.is-correct {
+  border-color: var(--duo-green);
+  background: var(--duo-green-soft);
+}
+
+.lab-rel-item.is-wrong {
+  border-color: var(--duo-red);
+  background: var(--duo-red-light);
+}
+
+.lab-rel-prompt {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.lab-rel-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lab-rel-opt {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+}
+.lab-rel-opt.correct {
+  border-color: var(--duo-green);
+  background: var(--duo-green-light);
+  color: #235C00;
+}
+.lab-rel-opt.wrong {
+  border-color: var(--duo-red);
+  background: var(--duo-red-light);
+  color: #A81C1C;
+}
+
+.lab-rel-exp {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-main);
+  white-space: pre-line;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.14);
+}

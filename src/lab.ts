@@ -1,6 +1,6 @@
 import { sound } from './audio';
 import { appendSessionRecord } from './storage';
-import type { SessionRecord } from './types';
+import type { Question, QuestionBank, SessionRecord } from './types';
 
 const COURSE_KEY = 'quiz_atantya_course_makro_v1';
 
@@ -27,6 +27,7 @@ interface CourseProgress {
   currentPage: number;
   completedPages: number[];
   correctPages: number[];
+  relatedAnswers: Record<string, Record<string, { chosen: number | boolean; isCorrect: boolean }>>;
   startedAt: number;
 }
 
@@ -318,16 +319,19 @@ function renderMathSafe(el: HTMLElement): void {
 function loadCourseProgress(): CourseProgress {
   try {
     const raw = localStorage.getItem(COURSE_KEY);
-    if (!raw) return { currentPage: 0, completedPages: [], correctPages: [], startedAt: Date.now() };
+    if (!raw) {
+      return { currentPage: 0, completedPages: [], correctPages: [], relatedAnswers: {}, startedAt: Date.now() };
+    }
     const p = JSON.parse(raw) as Partial<CourseProgress>;
     return {
       currentPage: typeof p.currentPage === 'number' ? Math.max(0, Math.min(PAGES.length - 1, p.currentPage)) : 0,
       completedPages: Array.isArray(p.completedPages) ? p.completedPages : [],
       correctPages: Array.isArray(p.correctPages) ? p.correctPages : [],
+      relatedAnswers: p.relatedAnswers && typeof p.relatedAnswers === 'object' ? p.relatedAnswers : {},
       startedAt: typeof p.startedAt === 'number' ? p.startedAt : Date.now()
     };
   } catch {
-    return { currentPage: 0, completedPages: [], correctPages: [], startedAt: Date.now() };
+    return { currentPage: 0, completedPages: [], correctPages: [], relatedAnswers: {}, startedAt: Date.now() };
   }
 }
 
@@ -353,6 +357,186 @@ export function updateCourseLandingBadge(): void {
 let progress: CourseProgress = loadCourseProgress();
 let s1 = 0; // primary slider (-2..+2)
 let s2 = 0; // secondary slider (-2..+2)
+let uasBankCache: Question[] | null = null;
+
+async function ensureUasBank(): Promise<Question[]> {
+  if (uasBankCache) return uasBankCache;
+  try {
+    const res = await fetch('./data/makro1-uas.json', { cache: 'no-cache' });
+    if (!res.ok) return [];
+    const bank = (await res.json()) as QuestionBank;
+    uasBankCache = bank.questions.filter((q) => q.type === 'true_false' || q.type === 'single_choice');
+    return uasBankCache;
+  } catch {
+    return [];
+  }
+}
+
+function getRelatedQuestionsForPage(pageId: string, allQs: Question[]): Question[] {
+  switch (pageId) {
+    case 'p1-is':
+      return allQs.filter((q) => q.chapterId === 'bab-10' && /IS|pajak|tabungan|konsumsi|belanja|transfer/i.test(q.prompt));
+    case 'p2-lm':
+      return allQs.filter((q) => (q.chapterId === 'bab-10' || q.chapterId === 'bab-11') && /LM|money|uang|GWM|SBN|obligasi|BI/i.test(q.prompt));
+    case 'p3-islm':
+      return allQs.filter((q) => q.chapterId === 'bab-11');
+    case 'p4-mf-float':
+      return allQs.filter((q) => q.chapterId === 'bab-12' && /mengambang|floating|Mundell|pencetakan|reserve|pembatasan impor/i.test(q.prompt));
+    case 'p5-mf-fixed':
+      return allQs.filter((q) => q.chapterId === 'bab-12' && /tetap|fixed|tarif|pialang/i.test(q.prompt));
+    case 'p6-adas':
+      return allQs.filter((q) => q.chapterId === 'bab-9' || (q.chapterId === 'bab-13' && /AS|listrik|BBM|jangka panjang|guncangan/i.test(q.prompt)));
+    case 'p7-phillips':
+      return allQs.filter((q) => q.chapterId === 'bab-13' && /Phillips|inflasi|pengangguran|disinflasi|hysteresis/i.test(q.prompt));
+    case 'p8-math-islm':
+      return allQs.filter((q) => q.chapterId === 'bab-10');
+    case 'p9-sras-models':
+      return allQs.filter((q) => q.chapterId === 'bab-13' && /kaku|sticky|informasi|Pigou|SRAS/i.test(q.prompt));
+    case 'p10-risk-capital':
+      return allQs.filter((q) => q.chapterId === 'bab-12' && /risiko|JIBOR|LIBOR|politik|modal|rupiah|kurs/i.test(q.prompt));
+    case 'p11-growth-cycle':
+      return allQs.filter((q) => q.chapterId === 'bab-9' && /Solow|Ak|retail|dikotomi|resesi|teknologi/i.test(q.prompt));
+    default:
+      return allQs.slice(0, 10);
+  }
+}
+
+async function renderRelatedQuestions(pageId: string): Promise<void> {
+  const allQs = await ensureUasBank();
+  const relQs = getRelatedQuestionsForPage(pageId, allQs);
+  const card = getEl('lab-related-card');
+  if (!relQs.length) {
+    card.classList.add('hidden');
+    return;
+  }
+  card.classList.remove('hidden');
+
+  if (!progress.relatedAnswers[pageId]) progress.relatedAnswers[pageId] = {};
+  const ansMap = progress.relatedAnswers[pageId];
+
+  const updateHeaderStats = (): void => {
+    const total = relQs.length;
+    let answered = 0;
+    let correct = 0;
+    let wrong = 0;
+    relQs.forEach((q) => {
+      const rec = ansMap[q.id];
+      if (rec) {
+        answered++;
+        if (rec.isCorrect) correct++;
+        else wrong++;
+      }
+    });
+    const pct = total ? Math.round((answered / total) * 100) : 0;
+    const acc = answered ? Math.round((correct / answered) * 100) : 0;
+    getEl('lab-related-bar').style.width = `${pct}%`;
+    getEl('lab-related-stats').innerHTML = `
+      <span class="session-chip">📋 ${answered}/${total} terjawab</span>
+      <span class="session-chip">✅ ${correct} benar</span>
+      <span class="session-chip muted">❌ ${wrong} salah</span>
+      <span class="session-chip">🎯 Akurasi ${acc}%</span>
+    `;
+  };
+
+  const listEl = getEl('lab-related-list');
+  listEl.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+
+  relQs.forEach((q, idx) => {
+    const saved = ansMap[q.id];
+    const item = document.createElement('div');
+    item.className = `lab-rel-item${saved ? (saved.isCorrect ? ' is-correct' : ' is-wrong') : ''}`;
+
+    const header = document.createElement('div');
+    header.className = 'question-meta';
+    header.innerHTML = `
+      <span class="pill pill-code">#${q.id.toUpperCase()}</span>
+      <span class="pill pill-type">${q.type === 'true_false' ? 'Benar / Salah' : 'Pilihan Ganda'}</span>
+      <span class="q-counter">${idx + 1}/${relQs.length}</span>
+    `;
+
+    const promptP = document.createElement('p');
+    promptP.className = 'lab-rel-prompt';
+    promptP.textContent = q.prompt;
+
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'lab-rel-opts';
+
+    const expEl = document.createElement('div');
+    expEl.className = `lab-rel-exp${saved ? '' : ' hidden'}`;
+    if (saved) expEl.textContent = q.explanation || '';
+
+    const handlePick = (chosen: number | boolean): void => {
+      if (ansMap[q.id]) return;
+      const isCorrect =
+        q.type === 'true_false' ? chosen === q.answer : q.type === 'single_choice' ? chosen === q.answer : false;
+      ansMap[q.id] = { chosen, isCorrect };
+      saveCourseProgress(progress);
+
+      if (isCorrect) sound.playCorrect();
+      else sound.playWrong();
+
+      item.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+      expEl.textContent = q.explanation || '';
+      expEl.classList.remove('hidden');
+      renderMathSafe(expEl);
+
+      optsWrap.querySelectorAll<HTMLButtonElement>('.lab-rel-opt').forEach((b) => {
+        b.disabled = true;
+        const bVal = b.dataset.val;
+        const correctVal = q.type === 'true_false' ? String(q.answer) : q.type === 'single_choice' ? String(q.answer) : '';
+        if (bVal === correctVal) b.classList.add('correct');
+        else if (bVal === String(chosen) && !isCorrect) b.classList.add('wrong');
+      });
+
+      updateHeaderStats();
+    };
+
+    if (q.type === 'true_false') {
+      [
+        { label: '👍 BENAR', val: true },
+        { label: '👎 SALAH', val: false }
+      ].forEach((o) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lab-rel-opt';
+        b.dataset.val = String(o.val);
+        b.textContent = o.label;
+        if (saved) {
+          b.disabled = true;
+          if (o.val === q.answer) b.classList.add('correct');
+          else if (o.val === saved.chosen && !saved.isCorrect) b.classList.add('wrong');
+        }
+        b.addEventListener('click', () => handlePick(o.val));
+        optsWrap.appendChild(b);
+      });
+    } else if (q.type === 'single_choice') {
+      q.options.forEach((optText, oIdx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lab-rel-opt';
+        b.dataset.val = String(oIdx);
+        b.textContent = `${letters[oIdx] || oIdx + 1}. ${optText}`;
+        if (saved) {
+          b.disabled = true;
+          if (oIdx === q.answer) b.classList.add('correct');
+          else if (oIdx === saved.chosen && !saved.isCorrect) b.classList.add('wrong');
+        }
+        b.addEventListener('click', () => handlePick(oIdx));
+        optsWrap.appendChild(b);
+      });
+    }
+
+    item.appendChild(header);
+    item.appendChild(promptP);
+    item.appendChild(optsWrap);
+    item.appendChild(expEl);
+    listEl.appendChild(item);
+  });
+
+  updateHeaderStats();
+  renderMathSafe(listEl);
+}
 
 function renderGraph(kind: GraphKind): void {
   const wrap = getEl('lab-graph-wrap');
@@ -612,6 +796,7 @@ function renderPage(): void {
   });
 
   renderMathSafe(getEl('lab-drill-card'));
+  void renderRelatedQuestions(page.id);
 
   // Prev / Next buttons
   const prevBtn = getEl<HTMLButtonElement>('btn-lab-prev');
@@ -670,6 +855,15 @@ export function initLab(): void {
     s1 = 0;
     s2 = 0;
     renderGraph(PAGES[progress.currentPage].graph);
+  });
+
+  getEl('btn-lab-reset-related').addEventListener('click', () => {
+    const page = PAGES[progress.currentPage];
+    if (!confirm(`Reset progress latihan soal terkait di halaman "${page.shortTitle}"?`)) return;
+    sound.playClick();
+    progress.relatedAnswers[page.id] = {};
+    saveCourseProgress(progress);
+    void renderRelatedQuestions(page.id);
   });
 
   getEl('btn-lab-prev').addEventListener('click', () => {
