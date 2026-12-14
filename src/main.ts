@@ -1,6 +1,7 @@
 import './styles.css';
 import { sound } from './audio';
 import { initLab, openLabCourse, updateCourseLandingBadge } from './lab';
+import { initEssayPlayer, openEssayPlayer } from './essay-player';
 import {
   loadStore,
   saveStore,
@@ -121,7 +122,8 @@ const screens = {
   summary: getEl('screen-summary'),
   profile: getEl('screen-profile'),
   browse: getEl('screen-browse'),
-  lab: getEl('screen-lab')
+  lab: getEl('screen-lab'),
+  essayPlayer: getEl('screen-essay-player')
 };
 
 type ScreenName = keyof typeof screens;
@@ -397,6 +399,22 @@ async function renderCoursesScreen(): Promise<void> {
       });
       listEl.appendChild(labBtn);
       updateCourseLandingBadge();
+
+      const epBtn = document.createElement('button');
+      epBtn.type = 'button';
+      epBtn.id = 'btn-open-essay-player';
+      epBtn.className = 'lab-entry-card';
+      epBtn.innerHTML = `
+        <div class="lab-entry-badge">🎬 ANIMASI PEMBAHASAN ESAI</div>
+        <div class="lab-entry-title">Walkthrough Interaktif Semua Soal Esai (Makro &amp; Mikro)</div>
+        <div class="lab-entry-sub">Play animasi kurva &amp; langkah hitung step-by-step, bisa Pause, Scrub timeline, &amp; Prev/Next!</div>
+      `;
+      epBtn.addEventListener('click', () => {
+        sound.playClick();
+        showScreen('essayPlayer');
+        void openEssayPlayer();
+      });
+      listEl.appendChild(epBtn);
     }
   });
 
@@ -1388,6 +1406,11 @@ function bindEvents(): void {
     void renderCoursesScreen();
   });
 
+  getEl('btn-back-from-ep').addEventListener('click', () => {
+    sound.playClick();
+    void renderCoursesScreen();
+  });
+
   const searchInput = getEl<HTMLInputElement>('home-search-input');
   searchInput.addEventListener('input', applyHomeSearchFilter);
   getEl('btn-clear-search').addEventListener('click', () => {
@@ -1754,6 +1777,7 @@ async function init(): Promise<void> {
   syncSoundIcons();
   bindEvents();
   initLab();
+  initEssayPlayer();
   void initVisitorCounter();
   void initChangelog();
 

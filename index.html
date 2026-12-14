@@ -499,6 +499,57 @@
       </footer>
     </section>
 
+    <!-- ==================== ANIMATED ESSAY WALKTHROUGH PLAYER SCREEN ==================== -->
+    <section id="screen-essay-player" class="screen">
+      <header class="quiz-topbar">
+        <button id="btn-back-from-ep" class="close-btn" aria-label="Kembali">←</button>
+        <div class="progress-track" aria-label="Progress esai">
+          <div id="ep-progress-fill" class="progress-fill" style="width: 5%">
+            <div class="progress-shine"></div>
+          </div>
+        </div>
+        <span id="ep-page-counter" class="q-counter">Esai 1 / 20</span>
+      </header>
+
+      <div id="ep-page-pills" class="browse-chapter-bar"></div>
+
+      <main class="home-content">
+        <div class="lab-header-meta">
+          <span id="ep-course-badge" class="pill pill-type">Makro UAS</span>
+        </div>
+
+        <!-- Animated Stage + Video-like Scrubber Controls -->
+        <div class="lab-card">
+          <div id="ep-anim-stage"></div>
+
+          <div class="ep-scrubber-row">
+            <span id="ep-step-label" class="ep-step-lbl">Step 1 / 4</span>
+            <input id="ep-scrubber" type="range" min="0" max="3" step="1" value="0" />
+          </div>
+
+          <div class="ep-controls-row">
+            <button id="btn-ep-step-prev" type="button" class="btn-3d btn-outline btn-sm">⏮ Prev</button>
+            <button id="btn-ep-play" type="button" class="btn-3d btn-green btn-sm">▶ Play</button>
+            <button id="btn-ep-step-next" type="button" class="btn-3d btn-outline btn-sm">⏭ Next</button>
+            <button id="btn-ep-replay" type="button" class="btn-3d btn-outline btn-sm" title="Ulang">↺</button>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Interactive Trail -->
+        <div class="lab-card">
+          <h3 class="lab-sec-title">🎬 Langkah Pembahasan (Klik step untuk lompat)</h3>
+          <div id="ep-step-trail" class="ep-step-trail"></div>
+        </div>
+      </main>
+
+      <footer class="bottom-cta-bar">
+        <div class="cta-btn-pair">
+          <button id="btn-ep-page-prev" type="button" class="btn-3d btn-outline btn-browse">← ESAI SEBELUMNYA</button>
+          <button id="btn-ep-page-next" type="button" class="btn-3d btn-green btn-block">ESAI BERIKUTNYA →</button>
+        </div>
+      </footer>
+    </section>
+
     <!-- ==================== PROFILE & ANALYTICS SCREEN ==================== -->
     <section id="screen-profile" class="screen">
       <header class="top-header">
