@@ -529,6 +529,23 @@
       </main>
     </section>
 
+    <!-- ==================== CHANGELOG POPUP MODAL (1x per version) ==================== -->
+    <div id="modal-changelog" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="changelog-title">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div>
+            <span id="changelog-version" class="pill pill-chapter">v2.3.0</span>
+            <h3 id="changelog-title" style="margin-top:6px;">Ada yang Baru! 🎉</h3>
+          </div>
+          <button id="btn-close-changelog" class="close-btn" aria-label="Tutup">✕</button>
+        </div>
+        <ul id="changelog-list" class="changelog-list"></ul>
+        <button id="btn-ack-changelog" type="button" class="btn-3d btn-green btn-block">
+          MENGERTI, LANJUT BELAJAR!
+        </button>
+      </div>
+    </div>
+
     <!-- ==================== IMAGE LIGHTBOX MODAL ==================== -->
     <div id="modal-lightbox" class="modal-overlay lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Perbesar grafik">
       <div class="lightbox-card">

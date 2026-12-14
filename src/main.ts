@@ -1631,6 +1631,46 @@ function bindEvents(): void {
   });
 }
 
+async function initChangelog(): Promise<void> {
+  const SEEN_KEY = 'quiz_atantya_seen_changelog_v1';
+  try {
+    const res = await fetch('./changelog.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const data = (await res.json()) as {
+      version: string;
+      date?: string;
+      title?: string;
+      items?: string[];
+    };
+    if (!data || !data.version || !Array.isArray(data.items)) return;
+
+    const seen = localStorage.getItem(SEEN_KEY);
+    if (seen === data.version) return;
+
+    getEl('changelog-version').textContent = `v${data.version}${data.date ? ` • ${data.date}` : ''}`;
+    getEl('changelog-title').textContent = data.title || 'Ada yang Baru! 🎉';
+    const listEl = getEl('changelog-list');
+    listEl.innerHTML = data.items.map((item) => `<li>${item}</li>`).join('');
+
+    const modal = getEl('modal-changelog');
+    const dismiss = (): void => {
+      sound.playClick();
+      localStorage.setItem(SEEN_KEY, data.version);
+      modal.classList.add('hidden');
+    };
+
+    getEl('btn-close-changelog').onclick = dismiss;
+    getEl('btn-ack-changelog').onclick = dismiss;
+    modal.onclick = (e) => {
+      if (e.target === modal) dismiss();
+    };
+
+    modal.classList.remove('hidden');
+  } catch {
+    // fail silently if offline
+  }
+}
+
 async function initVisitorCounter(): Promise<void> {
   const wrap = getEl('visitor-counter');
   const countEl = getEl('visitor-count');
@@ -1673,6 +1713,7 @@ async function init(): Promise<void> {
   bindEvents();
   initLab();
   void initVisitorCounter();
+  void initChangelog();
 
   try {
     const res = await fetch('./courses.json', { cache: 'no-cache' });
