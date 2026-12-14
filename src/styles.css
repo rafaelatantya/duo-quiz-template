@@ -237,23 +237,30 @@ html, body {
 
 .stats-strip {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
   padding: 14px 18px 4px;
 }
 
 .stat-pill {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 9px;
   border-radius: var(--radius-md);
   border: 2px solid var(--border);
   background: var(--bg-soft);
 }
 
+.stat-pill > div {
+  min-width: 0;
+  overflow: hidden;
+}
+
 .stat-icon {
-  font-size: 20px;
+  font-size: 18px;
+  flex-shrink: 0;
 }
 .stat-val {
   font-size: 15px;
@@ -265,6 +272,8 @@ html, body {
   font-weight: 700;
   color: var(--text-muted);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ==================== HOME CONTENT ==================== */
