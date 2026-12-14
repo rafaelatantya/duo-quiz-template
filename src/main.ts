@@ -1,6 +1,6 @@
 import './styles.css';
 import { sound } from './audio';
-import { initLab } from './lab';
+import { initLab, openLabCourse } from './lab';
 import {
   loadStore,
   saveStore,
@@ -1333,6 +1333,7 @@ function bindEvents(): void {
   getEl('btn-open-lab').addEventListener('click', () => {
     sound.playClick();
     showScreen('lab');
+    openLabCourse();
   });
 
   getEl('btn-back-from-lab').addEventListener('click', () => {
