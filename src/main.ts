@@ -1306,6 +1306,8 @@ function renderBrowseScreen(): void {
 }
 
 function renderProfileScreen(): void {
+  // Reload latest store (in case Lab updated global progress)
+  state.store = loadStore();
   const history = loadSessionHistory();
   getEl('profile-storage-usage').textContent = estimateStorageUsageKB();
   getEl('prof-total-sessions').textContent = String(history.length);
@@ -1353,6 +1355,77 @@ function renderProfileScreen(): void {
     `;
     typeGrid.appendChild(card);
   });
+
+  // Render Most-Wrong Questions + targeted practice button
+  const mostWrongEl = getEl('profile-most-wrong');
+  mostWrongEl.innerHTML = '';
+  const wrongEntries: Array<{
+    deckId: string;
+    deckTitle: string;
+    qId: string;
+    wrongCount: number;
+    correctCount: number;
+  }> = [];
+
+  Object.entries(state.store.decks || {}).forEach(([deckId, dp]) => {
+    const deck = state.catalog?.decks.find((d) => d.id === deckId);
+    const deckTitle = deck?.title || deckId;
+    Object.entries(dp.records || {}).forEach(([qId, rec]) => {
+      if (rec && rec.wrongCount > 0) {
+        const correctCount =
+          typeof rec.correctCount === 'number'
+            ? rec.correctCount
+            : Math.max(0, (rec.attempts || 0) - rec.wrongCount);
+        wrongEntries.push({
+          deckId,
+          deckTitle,
+          qId,
+          wrongCount: rec.wrongCount,
+          correctCount
+        });
+      }
+    });
+  });
+
+  wrongEntries.sort((a, b) => b.wrongCount - a.wrongCount);
+  const topWrong = wrongEntries.slice(0, 8);
+
+  if (!topWrong.length) {
+    mostWrongEl.innerHTML = `<div class="empty-state">Belum ada soal yang pernah salah. Mantap!</div>`;
+  } else {
+    topWrong.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'session-card';
+      row.innerHTML = `
+        <div class="session-card-top">
+          <div>
+            <span class="pill pill-code">#${item.qId.toUpperCase()}</span>
+            <span class="session-date" style="margin-left:6px;">${item.deckTitle}</span>
+          </div>
+          <button type="button" class="btn-collapse-fb" data-drill-deck="${item.deckId}">🎯 Latih</button>
+        </div>
+        <div class="session-metrics">
+          <span class="session-chip muted">❌ ${item.wrongCount}× salah</span>
+          <span class="session-chip">✅ ${item.correctCount}× benar</span>
+        </div>
+      `;
+      const drillBtn = row.querySelector('[data-drill-deck]') as HTMLButtonElement;
+      drillBtn.addEventListener('click', async () => {
+        sound.playClick();
+        const deck = state.catalog?.decks.find((d) => d.id === item.deckId);
+        if (!deck) return;
+        const bank = await loadDeckBank(deck);
+        state.activeDeckId = deck.id;
+        state.bank = bank;
+        const sameDeckWrongIds = new Set(
+          wrongEntries.filter((w) => w.deckId === deck.id).map((w) => w.qId)
+        );
+        const qs = bank.questions.filter((q) => sameDeckWrongIds.has(q.id));
+        if (qs.length) startSession(qs);
+      });
+      mostWrongEl.appendChild(row);
+    });
+  }
 
   const listEl = getEl('profile-session-list');
   listEl.innerHTML = '';

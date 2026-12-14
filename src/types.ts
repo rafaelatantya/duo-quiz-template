@@ -88,6 +88,7 @@ export interface QuestionBank {
 export interface QuestionRecord {
   status: 'correct' | 'wrong';
   attempts: number;
+  correctCount?: number;
   wrongCount: number;
   lastAttemptAt: string;
 }

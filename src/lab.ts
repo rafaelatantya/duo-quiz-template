@@ -1,5 +1,5 @@
 import { sound } from './audio';
-import { appendSessionRecord } from './storage';
+import { appendSessionRecord, loadStore, recordAttempt } from './storage';
 import type { Question, QuestionBank, SessionRecord } from './types';
 
 const COURSE_KEY = 'quiz_atantya_course_makro_v1';
@@ -477,6 +477,9 @@ async function renderRelatedQuestions(pageId: string): Promise<void> {
       q.type === 'true_false' ? chosen === q.answer : q.type === 'single_choice' ? chosen === q.answer : false;
     ansMap[q.id] = { chosen, isCorrect };
     saveCourseProgress(progress);
+    // Sync with global progress store (makro1-uas) so status, XP, correctCount & wrongCount stay unified!
+    const globalStore = loadStore();
+    recordAttempt(globalStore, 'makro1-uas', q.id, isCorrect);
 
     if (isCorrect) sound.playCorrect();
     else sound.playWrong();

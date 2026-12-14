@@ -67,13 +67,20 @@ export function recordAttempt(
   const prev = dp.records[questionId] || {
     status: 'wrong' as const,
     attempts: 0,
+    correctCount: 0,
     wrongCount: 0,
     lastAttemptAt: ''
   };
 
+  const prevCorrect =
+    typeof prev.correctCount === 'number'
+      ? prev.correctCount
+      : Math.max(0, (prev.attempts || 0) - (prev.wrongCount || 0));
+
   dp.records[questionId] = {
     status: isCorrect ? 'correct' : 'wrong',
     attempts: prev.attempts + 1,
+    correctCount: prevCorrect + (isCorrect ? 1 : 0),
     wrongCount: prev.wrongCount + (isCorrect ? 0 : 1),
     lastAttemptAt: new Date().toISOString()
   };
@@ -173,15 +180,22 @@ export function importSingleDeckIntoStore(
   if (parsed.progress.records && typeof parsed.progress.records === 'object') {
     for (const [qId, rec] of Object.entries(parsed.progress.records)) {
       if (rec && (rec.status === 'correct' || rec.status === 'wrong')) {
+        const attempts = typeof rec.attempts === 'number' && Number.isFinite(rec.attempts) ? rec.attempts : 1;
+        const wrongCount =
+          typeof rec.wrongCount === 'number' && Number.isFinite(rec.wrongCount)
+            ? rec.wrongCount
+            : rec.status === 'wrong'
+              ? 1
+              : 0;
+        const correctCount =
+          typeof rec.correctCount === 'number' && Number.isFinite(rec.correctCount)
+            ? rec.correctCount
+            : Math.max(0, attempts - wrongCount);
         dp.records[qId] = {
           status: rec.status,
-          attempts: typeof rec.attempts === 'number' && Number.isFinite(rec.attempts) ? rec.attempts : 1,
-          wrongCount:
-            typeof rec.wrongCount === 'number' && Number.isFinite(rec.wrongCount)
-              ? rec.wrongCount
-              : rec.status === 'wrong'
-                ? 1
-                : 0,
+          attempts,
+          correctCount,
+          wrongCount,
           lastAttemptAt: rec.lastAttemptAt || new Date().toISOString()
         };
       }
