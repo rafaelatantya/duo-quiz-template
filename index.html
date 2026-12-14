@@ -60,9 +60,14 @@
       </header>
 
       <main class="courses-content">
-        <div class="top-credit-bar">
-          Made with ❤️ by
-          <a href="https://instagram.com/atantya" target="_blank" rel="noopener noreferrer" class="ig-link">@atantya</a>
+        <div class="top-meta-row">
+          <div class="top-credit-bar">
+            Made with ❤️ by
+            <a href="https://instagram.com/atantya" target="_blank" rel="noopener noreferrer" class="ig-link">@atantya</a>
+          </div>
+          <button id="btn-open-changelog" type="button" class="version-pill-btn" title="Lihat Changelog & Riwayat Versi">
+            ✨ v2.5.1
+          </button>
         </div>
 
         <div id="resume-banner" class="resume-banner hidden">
@@ -726,11 +731,12 @@
       <div class="modal-sheet">
         <div class="modal-header">
           <div>
-            <span id="changelog-version" class="pill pill-chapter">v2.3.0</span>
+            <span id="changelog-version" class="pill pill-chapter">v2.5.1</span>
             <h3 id="changelog-title" style="margin-top:6px;">Ada yang Baru! 🎉</h3>
           </div>
           <button id="btn-close-changelog" class="close-btn" aria-label="Tutup">✕</button>
         </div>
+        <div id="changelog-version-tabs" class="changelog-version-tabs"></div>
         <ul id="changelog-list" class="changelog-list"></ul>
         <button id="btn-ack-changelog" type="button" class="btn-3d btn-green btn-block">
           MENGERTI, LANJUT BELAJAR!

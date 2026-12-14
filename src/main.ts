@@ -1974,6 +1974,12 @@ function bindEvents(): void {
 
 async function initChangelog(): Promise<void> {
   const SEEN_KEY = 'quiz_atantya_seen_changelog_v1';
+  interface ChangelogRelease {
+    version: string;
+    date?: string;
+    title?: string;
+    items: string[];
+  }
   try {
     const res = await fetch('./changelog.json', { cache: 'no-cache' });
     if (!res.ok) return;
@@ -1982,18 +1988,55 @@ async function initChangelog(): Promise<void> {
       date?: string;
       title?: string;
       items?: string[];
+      releases?: ChangelogRelease[];
     };
-    if (!data || !data.version || !Array.isArray(data.items)) return;
+    if (!data || !data.version) return;
 
-    const seen = localStorage.getItem(SEEN_KEY);
-    if (seen === data.version) return;
+    const releases: ChangelogRelease[] =
+      Array.isArray(data.releases) && data.releases.length > 0
+        ? data.releases
+        : [{ version: data.version, date: data.date, title: data.title, items: data.items || [] }];
 
-    getEl('changelog-version').textContent = `v${data.version}${data.date ? ` • ${data.date}` : ''}`;
-    getEl('changelog-title').textContent = data.title || 'Ada yang Baru! 🎉';
-    const listEl = getEl('changelog-list');
-    listEl.innerHTML = data.items.map((item) => `<li>${item}</li>`).join('');
+    const openBtn = getEl('btn-open-changelog');
+    openBtn.textContent = `✨ v${data.version}`;
 
     const modal = getEl('modal-changelog');
+    const tabsEl = getEl('changelog-version-tabs');
+    const listEl = getEl('changelog-list');
+
+    const renderRelease = (rel: ChangelogRelease): void => {
+      getEl('changelog-version').textContent = `v${rel.version}${rel.date ? ` • ${rel.date}` : ''}`;
+      getEl('changelog-title').textContent = rel.title || `Update v${rel.version}`;
+      listEl.innerHTML = rel.items.map((item) => `<li>${item}</li>`).join('');
+      tabsEl.querySelectorAll<HTMLButtonElement>('.changelog-ver-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.ver === rel.version);
+      });
+    };
+
+    tabsEl.innerHTML = '';
+    releases.forEach((rel) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'changelog-ver-tab';
+      btn.dataset.ver = rel.version;
+      btn.textContent = `v${rel.version}`;
+      btn.addEventListener('click', () => {
+        sound.playClick();
+        renderRelease(rel);
+      });
+      tabsEl.appendChild(btn);
+    });
+
+    const openChangelogModal = (): void => {
+      renderRelease(releases[0]);
+      modal.classList.remove('hidden');
+    };
+
+    openBtn.onclick = () => {
+      sound.playClick();
+      openChangelogModal();
+    };
+
     const dismiss = (): void => {
       sound.playClick();
       localStorage.setItem(SEEN_KEY, data.version);
@@ -2006,7 +2049,10 @@ async function initChangelog(): Promise<void> {
       if (e.target === modal) dismiss();
     };
 
-    modal.classList.remove('hidden');
+    const seen = localStorage.getItem(SEEN_KEY);
+    if (seen !== data.version) {
+      openChangelogModal();
+    }
   } catch {
     // fail silently if offline
   }
