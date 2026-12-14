@@ -1657,11 +1657,8 @@ async function renderWrongStatsScreen(keepFilter = false): Promise<void> {
         const bank = await loadDeckBank(deck);
         state.activeDeckId = deck.id;
         state.bank = bank;
-        const sameDeckWrongIds = new Set(
-          filtered.filter((w) => w.deckId === deck.id).map((w) => w.qId)
-        );
-        const qs = bank.questions.filter((q) => sameDeckWrongIds.has(q.id));
-        if (qs.length) startSession(qs);
+        const singleQ = bank.questions.find((q) => q.id === item.qId);
+        if (singleQ) startSession([singleQ], { isEvaluationMode: true });
       });
       listEl.appendChild(row);
     });
