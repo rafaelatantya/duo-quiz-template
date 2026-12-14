@@ -2410,3 +2410,130 @@ html, body {
 .extra-filter-body {
   margin-top: 10px;
 }
+
+/* ==================== PROFILE NAV CARD & WRONG-STATS CHARTS ==================== */
+.profile-nav-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #FFFFFF;
+  border: 2px solid var(--border);
+  border-bottom: 4px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.08s ease, border-color 0.15s ease;
+}
+
+.profile-nav-card:hover {
+  border-color: var(--duo-green);
+}
+
+.profile-nav-card:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.profile-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.profile-nav-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.profile-nav-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.profile-nav-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.profile-nav-arrow {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--duo-green-dark);
+  flex-shrink: 0;
+}
+
+.chart-card {
+  background: #FFFFFF;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bar-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.bar-label {
+  font-weight: 800;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.bar-val {
+  font-weight: 800;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.bar-track {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.bar-track-stacked {
+  display: flex;
+}
+
+.bar-fill-red {
+  height: 100%;
+  background: var(--duo-red);
+  transition: width 0.25s ease;
+}
+
+.bar-fill-green {
+  height: 100%;
+  background: var(--duo-green);
+  transition: width 0.25s ease;
+}

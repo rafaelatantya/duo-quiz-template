@@ -632,10 +632,16 @@
         </div>
 
         <div class="section-block">
-          <div class="section-head">
-            <h2>🔥 Soal Paling Sering Salah</h2>
-          </div>
-          <div id="profile-most-wrong" class="session-history-list"></div>
+          <button id="btn-open-wrong-stats" type="button" class="profile-nav-card">
+            <div class="profile-nav-left">
+              <span class="profile-nav-icon">🔥</span>
+              <div>
+                <div class="profile-nav-title">Soal Paling Sering Salah</div>
+                <div id="profile-wrong-summary" class="profile-nav-sub">Lihat grafik distribusi per bab &amp; soal</div>
+              </div>
+            </div>
+            <span class="profile-nav-arrow">→</span>
+          </button>
         </div>
 
         <div class="section-block">
@@ -644,6 +650,72 @@
             <button id="btn-clear-history" class="link-btn link-danger" type="button">Hapus Semua</button>
           </div>
           <div id="profile-session-list" class="session-history-list"></div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== MOST-WRONG ANALYTICS SCREEN ==================== -->
+    <section id="screen-wrong-stats" class="screen">
+      <header class="top-header">
+        <div class="brand">
+          <button id="btn-back-from-wrong-stats" class="icon-btn" title="Kembali ke Profil" aria-label="Kembali">←</button>
+          <div>
+            <h1 class="brand-title">Soal Sering Salah</h1>
+            <p class="brand-sub">Distribusi per Bab &amp; per Soal</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="home-content">
+        <div class="section-block">
+          <select id="wrong-stats-deck-filter" class="matching-select" aria-label="Filter mata kuliah">
+            <option value="all">Semua Mata Kuliah</option>
+          </select>
+        </div>
+
+        <div class="stats-strip" style="padding: 0;">
+          <div class="stat-pill">
+            <span class="stat-icon">🎯</span>
+            <div>
+              <div id="ws-unique-count" class="stat-val">0</div>
+              <div class="stat-lbl">Soal Unik</div>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">❌</span>
+            <div>
+              <div id="ws-total-wrong" class="stat-val">0</div>
+              <div class="stat-lbl">Total Salah</div>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">✅</span>
+            <div>
+              <div id="ws-total-correct" class="stat-val">0</div>
+              <div class="stat-lbl">Total Benar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block chart-card">
+          <div class="section-head">
+            <h2>📊 Distribusi Salah per Bab</h2>
+          </div>
+          <div id="wrong-chart-chapter" class="bar-chart"></div>
+        </div>
+
+        <div class="section-block chart-card">
+          <div class="section-head">
+            <h2>📈 Distribusi Salah per Soal (Top 10)</h2>
+          </div>
+          <div id="wrong-chart-question" class="bar-chart"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <h2>🔥 Daftar Lengkap Soal Salah</h2>
+          </div>
+          <div id="wrong-stats-list" class="session-history-list"></div>
         </div>
       </main>
     </section>

@@ -121,6 +121,7 @@ const screens = {
   quiz: getEl('screen-quiz'),
   summary: getEl('screen-summary'),
   profile: getEl('screen-profile'),
+  wrongStats: getEl('screen-wrong-stats'),
   browse: getEl('screen-browse'),
   lab: getEl('screen-lab'),
   essayPlayer: getEl('screen-essay-player')
@@ -1356,76 +1357,21 @@ function renderProfileScreen(): void {
     typeGrid.appendChild(card);
   });
 
-  // Render Most-Wrong Questions + targeted practice button
-  const mostWrongEl = getEl('profile-most-wrong');
-  mostWrongEl.innerHTML = '';
-  const wrongEntries: Array<{
-    deckId: string;
-    deckTitle: string;
-    qId: string;
-    wrongCount: number;
-    correctCount: number;
-  }> = [];
-
-  Object.entries(state.store.decks || {}).forEach(([deckId, dp]) => {
-    const deck = state.catalog?.decks.find((d) => d.id === deckId);
-    const deckTitle = deck?.title || deckId;
-    Object.entries(dp.records || {}).forEach(([qId, rec]) => {
+  // Update summary badge on the dedicated Most-Wrong analytics card
+  let totalWrongQuestions = 0;
+  let totalWrongHits = 0;
+  Object.values(state.store.decks || {}).forEach((dp) => {
+    Object.values(dp.records || {}).forEach((rec) => {
       if (rec && rec.wrongCount > 0) {
-        const correctCount =
-          typeof rec.correctCount === 'number'
-            ? rec.correctCount
-            : Math.max(0, (rec.attempts || 0) - rec.wrongCount);
-        wrongEntries.push({
-          deckId,
-          deckTitle,
-          qId,
-          wrongCount: rec.wrongCount,
-          correctCount
-        });
+        totalWrongQuestions += 1;
+        totalWrongHits += rec.wrongCount;
       }
     });
   });
-
-  wrongEntries.sort((a, b) => b.wrongCount - a.wrongCount);
-  const topWrong = wrongEntries.slice(0, 8);
-
-  if (!topWrong.length) {
-    mostWrongEl.innerHTML = `<div class="empty-state">Belum ada soal yang pernah salah. Mantap!</div>`;
-  } else {
-    topWrong.forEach((item) => {
-      const row = document.createElement('div');
-      row.className = 'session-card';
-      row.innerHTML = `
-        <div class="session-card-top">
-          <div>
-            <span class="pill pill-code">#${item.qId.toUpperCase()}</span>
-            <span class="session-date" style="margin-left:6px;">${item.deckTitle}</span>
-          </div>
-          <button type="button" class="btn-collapse-fb" data-drill-deck="${item.deckId}">🎯 Latih</button>
-        </div>
-        <div class="session-metrics">
-          <span class="session-chip muted">❌ ${item.wrongCount}× salah</span>
-          <span class="session-chip">✅ ${item.correctCount}× benar</span>
-        </div>
-      `;
-      const drillBtn = row.querySelector('[data-drill-deck]') as HTMLButtonElement;
-      drillBtn.addEventListener('click', async () => {
-        sound.playClick();
-        const deck = state.catalog?.decks.find((d) => d.id === item.deckId);
-        if (!deck) return;
-        const bank = await loadDeckBank(deck);
-        state.activeDeckId = deck.id;
-        state.bank = bank;
-        const sameDeckWrongIds = new Set(
-          wrongEntries.filter((w) => w.deckId === deck.id).map((w) => w.qId)
-        );
-        const qs = bank.questions.filter((q) => sameDeckWrongIds.has(q.id));
-        if (qs.length) startSession(qs);
-      });
-      mostWrongEl.appendChild(row);
-    });
-  }
+  getEl('profile-wrong-summary').textContent =
+    totalWrongQuestions > 0
+      ? `${totalWrongQuestions} soal unik • ${totalWrongHits}× salah — Lihat grafik & latih`
+      : 'Belum ada soal yang pernah salah. Mantap!';
 
   const listEl = getEl('profile-session-list');
   listEl.innerHTML = '';
@@ -1478,6 +1424,199 @@ function renderProfileScreen(): void {
   }
 
   showScreen('profile');
+}
+
+async function renderWrongStatsScreen(keepFilter = false): Promise<void> {
+  state.store = loadStore();
+  const filterSelect = getEl<HTMLSelectElement>('wrong-stats-deck-filter');
+  const prevFilter = keepFilter ? filterSelect.value : 'all';
+
+  interface WrongEntry {
+    deckId: string;
+    deckTitle: string;
+    qId: string;
+    chapterId: string;
+    chapterTitle: string;
+    wrongCount: number;
+    correctCount: number;
+  }
+
+  // Load banks for decks that have any wrong records so we can resolve chapter names
+  const deckIdsWithWrong = Object.entries(state.store.decks || {})
+    .filter(([, dp]) => Object.values(dp.records || {}).some((r) => r && r.wrongCount > 0))
+    .map(([deckId]) => deckId);
+
+  if (state.catalog) {
+    await Promise.all(
+      deckIdsWithWrong.map(async (deckId) => {
+        const deck = state.catalog?.decks.find((d) => d.id === deckId);
+        if (deck && !state.deckCache[deck.id]) {
+          try {
+            await loadDeckBank(deck);
+          } catch {
+            // ignore fetch failure
+          }
+        }
+      })
+    );
+  }
+
+  const allEntries: WrongEntry[] = [];
+  Object.entries(state.store.decks || {}).forEach(([deckId, dp]) => {
+    const deck = state.catalog?.decks.find((d) => d.id === deckId);
+    const deckTitle = deck?.title || deckId;
+    const bank = state.deckCache[deckId];
+    const qMap = new Map<string, Question>((bank?.questions || []).map((q) => [q.id, q]));
+    const chMap = new Map<string, string>((bank?.chapters || []).map((c) => [c.id, c.title]));
+
+    Object.entries(dp.records || {}).forEach(([qId, rec]) => {
+      if (rec && rec.wrongCount > 0) {
+        const correctCount =
+          typeof rec.correctCount === 'number'
+            ? rec.correctCount
+            : Math.max(0, (rec.attempts || 0) - rec.wrongCount);
+        const qObj = qMap.get(qId);
+        const chapterId = qObj?.chapterId || 'other';
+        const chapterTitle = chMap.get(chapterId) || (chapterId === 'other' ? 'Lainnya' : chapterId.toUpperCase());
+        allEntries.push({
+          deckId,
+          deckTitle,
+          qId,
+          chapterId,
+          chapterTitle,
+          wrongCount: rec.wrongCount,
+          correctCount
+        });
+      }
+    });
+  });
+
+  // Populate deck filter dropdown
+  const uniqueDecks = Array.from(new Map(allEntries.map((e) => [e.deckId, e.deckTitle])).entries());
+  filterSelect.innerHTML = `<option value="all">Semua Mata Kuliah (${allEntries.length} soal)</option>`;
+  uniqueDecks.forEach(([dId, dTitle]) => {
+    const cnt = allEntries.filter((e) => e.deckId === dId).length;
+    const opt = document.createElement('option');
+    opt.value = dId;
+    opt.textContent = `${dTitle} (${cnt} soal)`;
+    filterSelect.appendChild(opt);
+  });
+  filterSelect.value = uniqueDecks.some(([dId]) => dId === prevFilter) ? prevFilter : 'all';
+  const activeFilter = filterSelect.value;
+
+  const filtered = activeFilter === 'all' ? allEntries : allEntries.filter((e) => e.deckId === activeFilter);
+  filtered.sort((a, b) => b.wrongCount - a.wrongCount || a.correctCount - b.correctCount);
+
+  const totalWrong = filtered.reduce((s, e) => s + e.wrongCount, 0);
+  const totalCorrect = filtered.reduce((s, e) => s + e.correctCount, 0);
+  getEl('ws-unique-count').textContent = String(filtered.length);
+  getEl('ws-total-wrong').textContent = String(totalWrong);
+  getEl('ws-total-correct').textContent = String(totalCorrect);
+
+  // 1. Chapter Distribution Bar Chart
+  const chapterChartEl = getEl('wrong-chart-chapter');
+  chapterChartEl.innerHTML = '';
+  if (!filtered.length) {
+    chapterChartEl.innerHTML = `<div class="empty-state">Belum ada data kesalahan.</div>`;
+  } else {
+    const byChapter = new Map<string, { label: string; wrong: number; uniqueQ: number }>();
+    filtered.forEach((e) => {
+      const key = `${e.deckId}::${e.chapterId}`;
+      const cur = byChapter.get(key) || { label: e.chapterTitle, wrong: 0, uniqueQ: 0 };
+      cur.wrong += e.wrongCount;
+      cur.uniqueQ += 1;
+      byChapter.set(key, cur);
+    });
+    const chapterRows = Array.from(byChapter.values()).sort((a, b) => b.wrong - a.wrong);
+    const maxChWrong = Math.max(1, ...chapterRows.map((r) => r.wrong));
+
+    chapterRows.forEach((r) => {
+      const pct = Math.round((r.wrong / maxChWrong) * 100);
+      const share = totalWrong ? Math.round((r.wrong / totalWrong) * 100) : 0;
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML = `
+        <div class="bar-label-row">
+          <span class="bar-label">${r.label}</span>
+          <span class="bar-val">${r.wrong}× salah (${share}% • ${r.uniqueQ} soal)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill-red" style="width: ${pct}%"></div>
+        </div>
+      `;
+      chapterChartEl.appendChild(row);
+    });
+  }
+
+  // 2. Top-10 Question Distribution Bar Chart (Wrong vs Correct)
+  const qChartEl = getEl('wrong-chart-question');
+  qChartEl.innerHTML = '';
+  const top10 = filtered.slice(0, 10);
+  if (!top10.length) {
+    qChartEl.innerHTML = `<div class="empty-state">Belum ada data kesalahan.</div>`;
+  } else {
+    const maxTotal = Math.max(1, ...top10.map((e) => e.wrongCount + e.correctCount));
+    top10.forEach((e) => {
+      const wPct = Math.round((e.wrongCount / maxTotal) * 100);
+      const cPct = Math.round((e.correctCount / maxTotal) * 100);
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML = `
+        <div class="bar-label-row">
+          <span class="bar-label"><strong>#${e.qId.toUpperCase()}</strong> • ${e.chapterTitle}</span>
+          <span class="bar-val">❌ ${e.wrongCount} • ✅ ${e.correctCount}</span>
+        </div>
+        <div class="bar-track bar-track-stacked">
+          <div class="bar-fill-red" style="width: ${wPct}%"></div>
+          <div class="bar-fill-green" style="width: ${cPct}%"></div>
+        </div>
+      `;
+      qChartEl.appendChild(row);
+    });
+  }
+
+  // 3. Full List with Targeted Drill Buttons
+  const listEl = getEl('wrong-stats-list');
+  listEl.innerHTML = '';
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="empty-state">Belum ada soal yang pernah salah. Mantap!</div>`;
+  } else {
+    filtered.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'session-card';
+      row.innerHTML = `
+        <div class="session-card-top">
+          <div>
+            <span class="pill pill-code">#${item.qId.toUpperCase()}</span>
+            <span class="session-date" style="margin-left:6px;">${item.deckTitle}</span>
+          </div>
+          <button type="button" class="btn-collapse-fb" data-drill-deck="${item.deckId}">🎯 Latih</button>
+        </div>
+        <div class="session-metrics">
+          <span class="session-chip muted">📘 ${item.chapterTitle}</span>
+          <span class="session-chip muted">❌ ${item.wrongCount}× salah</span>
+          <span class="session-chip">✅ ${item.correctCount}× benar</span>
+        </div>
+      `;
+      const drillBtn = row.querySelector('[data-drill-deck]') as HTMLButtonElement;
+      drillBtn.addEventListener('click', async () => {
+        sound.playClick();
+        const deck = state.catalog?.decks.find((d) => d.id === item.deckId);
+        if (!deck) return;
+        const bank = await loadDeckBank(deck);
+        state.activeDeckId = deck.id;
+        state.bank = bank;
+        const sameDeckWrongIds = new Set(
+          filtered.filter((w) => w.deckId === deck.id).map((w) => w.qId)
+        );
+        const qs = bank.questions.filter((q) => sameDeckWrongIds.has(q.id));
+        if (qs.length) startSession(qs);
+      });
+      listEl.appendChild(row);
+    });
+  }
+
+  showScreen('wrongStats');
 }
 
 function finishSession(): void {
@@ -1656,6 +1795,18 @@ function bindEvents(): void {
   };
   getEl('btn-open-profile-courses').addEventListener('click', openProfile);
   getEl('btn-open-profile-home').addEventListener('click', openProfile);
+  getEl('btn-open-wrong-stats').addEventListener('click', () => {
+    sound.playClick();
+    void renderWrongStatsScreen();
+  });
+  getEl('btn-back-from-wrong-stats').addEventListener('click', () => {
+    sound.playClick();
+    renderProfileScreen();
+  });
+  getEl<HTMLSelectElement>('wrong-stats-deck-filter').addEventListener('change', () => {
+    sound.playClick();
+    void renderWrongStatsScreen(true);
+  });
   getEl('btn-back-from-profile').addEventListener('click', () => {
     sound.playClick();
     if (state.lastNonProfileScreen === 'home' && state.activeDeckId) {
