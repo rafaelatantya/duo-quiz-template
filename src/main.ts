@@ -402,19 +402,35 @@ async function renderCoursesScreen(): Promise<void> {
 
       const epBtn = document.createElement('button');
       epBtn.type = 'button';
-      epBtn.id = 'btn-open-essay-player';
       epBtn.className = 'lab-entry-card';
       epBtn.innerHTML = `
-        <div class="lab-entry-badge">🎬 ANIMASI PEMBAHASAN ESAI</div>
-        <div class="lab-entry-title">Walkthrough Interaktif Semua Soal Esai (Makro &amp; Mikro)</div>
-        <div class="lab-entry-sub">Play animasi kurva &amp; langkah hitung step-by-step, bisa Pause, Scrub timeline, &amp; Prev/Next!</div>
+        <div class="lab-entry-badge">🎬 ANIMASI ESAI MAKROEKONOMI</div>
+        <div class="lab-entry-title">Walkthrough Animasi 5 Soal Esai Makro UAS</div>
+        <div class="lab-entry-sub">Play animasi kurva &amp; langkah hitung step-by-step (Play/Pause &amp; Scrub timeline).</div>
       `;
       epBtn.addEventListener('click', () => {
         sound.playClick();
         showScreen('essayPlayer');
-        void openEssayPlayer();
+        void openEssayPlayer('makro');
       });
       listEl.appendChild(epBtn);
+    }
+
+    if (deck.id === 'mikro1-uas') {
+      const epMikBtn = document.createElement('button');
+      epMikBtn.type = 'button';
+      epMikBtn.className = 'lab-entry-card';
+      epMikBtn.innerHTML = `
+        <div class="lab-entry-badge">🎬 ANIMASI ESAI MIKROEKONOMI</div>
+        <div class="lab-entry-title">Walkthrough Animasi 15 Soal Esai Mikro UAS</div>
+        <div class="lab-entry-sub">Play animasi kurva Monopoli/Biaya &amp; langkah hitung step-by-step (Play/Pause &amp; Scrub).</div>
+      `;
+      epMikBtn.addEventListener('click', () => {
+        sound.playClick();
+        showScreen('essayPlayer');
+        void openEssayPlayer('mikro');
+      });
+      listEl.appendChild(epMikBtn);
     }
   });
 

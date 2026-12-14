@@ -2375,3 +2375,9 @@ html, body {
   background: var(--duo-green);
   color: #FFFFFF;
 }
+
+.ep-selector-bar {
+  padding: 10px 16px;
+  background: #FFFFFF;
+  border-bottom: 2px solid var(--border);
+}
