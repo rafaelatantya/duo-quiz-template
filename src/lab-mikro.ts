@@ -2,7 +2,7 @@ import { sound } from './audio';
 import { appendSessionRecord, loadStore, recordAttempt } from './storage';
 import type { Question, QuestionBank, SessionRecord } from './types';
 
-const MIKRO_COURSE_KEY = 'quiz_atantya_course_mikro_v1';
+const MIKRO_COURSE_KEY = 'quiz_atantya_course_mikro_v2';
 
 type MikroGraphKind = 'prod' | 'isoquant' | 'cost' | 'profit' | 'lrs' | 'tax' | 'monopoly' | 'none';
 
@@ -13,288 +13,585 @@ interface MikroMiniQuiz {
   explanation: string;
 }
 
-interface MikroCoursePage {
+interface MikroStep {
   id: string;
-  shortTitle: string;
-  badge: string;
+  label: string;
   title: string;
   graph: MikroGraphKind;
   summaryHtml: string;
   quiz: MikroMiniQuiz;
+  showRelatedQuestions?: boolean;
+}
+
+interface MikroChapterCourse {
+  id: string;
+  chapterId: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  steps: MikroStep[];
 }
 
 interface MikroCourseProgress {
-  currentPage: number;
-  completedPages: number[];
-  correctPages: number[];
+  completedSteps: string[];
+  correctSteps: string[];
+  lastChapterId: string | null;
   startedAt: number;
   relatedAnswers: Record<string, Record<string, boolean>>;
 }
 
-const MIKRO_PAGES: MikroCoursePage[] = [
+const MIKRO_CHAPTERS: MikroChapterCourse[] = [
   {
-    id: 'm1-prod',
-    shortTitle: '1. Produksi',
-    badge: 'KURVA INTI 1/7 • BAB 8',
-    title: 'Fungsi Produksi: TP, AP, & MP',
-    graph: 'prod',
-    summaryHtml: `
-      <p>Fungsi produksi jangka pendek $q = f(L)$ dengan modal $K$ tetap memiliki tiga ukuran utama:</p>
-      <ul>
-        <li><strong>Produk Total ($TP$):</strong> $q = f(L)$.</li>
-        <li><strong>Produk Rata-rata ($AP_L$):</strong> $AP_L = \\frac{q}{L}$ (kemiringan garis dari titik asal ke kurva $TP$).</li>
-        <li><strong>Produk Marginal ($MP_L$):</strong> $MP_L = \\frac{dq}{dL}$ (turunan pertama fungsi produksi).</li>
-        <li><strong>Hubungan Kunci:</strong> Kurva $MP_L$ selalu memotong $AP_L$ di titik <strong>maksimum $AP_L$</strong> ($MP_L = AP_L$). Saat $MP_L = 0$, $TP$ mencapai <strong>maksimum</strong>.</li>
-        <li><strong>Tahap II (Rasional):</strong> Dimulai dari $AP_L$ maksimum hingga $MP_L = 0$.</li>
-      </ul>
-    `,
-    quiz: {
-      prompt: 'Pada titik di mana Produk Rata-rata Tenaga Kerja ($AP_L$) mencapai nilai maksimumnya, maka:',
-      options: [
-        '$MP_L = 0$',
-        '$MP_L = AP_L$',
-        '$MP_L > AP_L$',
-        '$TP$ mencapai maksimum'
-      ],
-      answer: 1,
-      explanation: 'Saat $AP_L$ mencapai maksimum, turunannya nol sehingga $MP_L = AP_L$. ($MP_L = 0$ terjadi saat $TP$ maksimum).'
-    }
-  },
-  {
-    id: 'm2-isoquant',
-    shortTitle: '2. Isoquant',
-    badge: 'KURVA INTI 2/7 • BAB 8',
-    title: 'Isoquant, RTS & Returns to Scale',
-    graph: 'isoquant',
-    summaryHtml: `
-      <p>Dalam jangka panjang, kedua input ($K$ dan $L$) bersifat variabel:</p>
-      <ul>
-        <li><strong>Isoquant:</strong> Kombinasi $(L, K)$ yang menghasilkan output $q$ sama.</li>
-        <li><strong>Rate of Technical Substitution ($RTS$):</strong> $RTS_{L,K} = -\\frac{dK}{dL} = \\frac{MP_L}{MP_K}$.</li>
-        <li><strong>Minimisasi Biaya (Tangency):</strong> Terjadi saat lereng Isoquant = lereng Isocost, yaitu $\\frac{MP_L}{MP_K} = \\frac{w}{v}$ atau $\\frac{MP_L}{w} = \\frac{MP_K}{v}$.</li>
-        <li><strong>Returns to Scale ($f(tK, tL)$ vs $t \\cdot f(K, L)$):</strong>
+    id: 'ch-8',
+    chapterId: 'mik-bab-8',
+    badge: 'BAB 8 • 4 LANGKAH',
+    title: 'Bab 8: Fungsi Produksi',
+    subtitle: 'TP/AP/MP → 3 Tahap Produksi → Isoquant & RTS → Klinik Esai Bab 8',
+    steps: [
+      {
+        id: 'b8-s1',
+        label: 'A. TP, AP, MP',
+        title: 'Langkah A: Mengenal TP, AP, dan MP',
+        graph: 'none',
+        summaryHtml: `
+          <p>Sebelum masuk ke grafik, pahami dulu 3 ukuran dasar fungsi produksi jangka pendek $q = f(L)$ (dengan modal $K$ tetap):</p>
           <ul>
-            <li><strong>CRS</strong> (Constant): $f(tK, tL) = t \\cdot q$ (misal Cobb-Douglas $\\alpha + \\beta = 1$).</li>
-            <li><strong>IRS</strong> (Increasing): $f(tK, tL) > t \\cdot q$ ($\\alpha + \\beta > 1$).</li>
-            <li><strong>DRS</strong> (Decreasing): $f(tK, tL) < t \\cdot q$ ($\\alpha + \\beta < 1$).</li>
+            <li><strong>Produk Total ($TP$):</strong> Jumlah output total $q = f(L)$.</li>
+            <li><strong>Produk Rata-rata ($AP_L$):</strong> Output per pekerja, $AP_L = \\frac{q}{L}$.</li>
+            <li><strong>Produk Marginal ($MP_L$):</strong> Tambahan output dari 1 pekerja ekstra, yaitu turunan pertama: $$MP_L = \\frac{dq}{dL}$$</li>
           </ul>
-        </li>
-      </ul>
-    `,
-    quiz: {
-      prompt: 'Jika $MP_L = 50$ dan $RTS_{L,K} = 5$, berapakah Produk Marginal Modal ($MP_K$)?',
-      options: ['$250$', '$10$', '$45$', '$0{,}1$'],
-      answer: 1,
-      explanation: 'Karena $RTS_{L,K} = \\frac{MP_L}{MP_K} \\Rightarrow 5 = \\frac{50}{MP_K} \\Rightarrow MP_K = 10$.'
-    }
-  },
-  {
-    id: 'm3-cost',
-    shortTitle: '3. Biaya',
-    badge: 'KURVA INTI 3/7 • BAB 9',
-    title: 'Fungsi Biaya: MC, AC, AVC & Leontief',
-    graph: 'cost',
-    summaryHtml: `
-      <p>Dari fungsi biaya total $TC(Q) = FC + VC(Q)$, kita turunkan:</p>
-      <ul>
-        <li>$AC = \\frac{TC}{Q} = AFC + AVC$, dengan $AFC = \\frac{FC}{Q}$ dan $AVC = \\frac{VC}{Q}$.</li>
-        <li><strong>Biaya Marginal:</strong> $MC = \\frac{dTC}{dQ} = \\frac{dVC}{dQ}$ (tidak dipengaruhi $FC$!).</li>
-        <li><strong>Titik Minimum:</strong> $MC$ memotong $AC$ di titik $\\min AC$ ($MC = AC$) dan memotong $AVC$ di titik $\\min AVC$ ($MC = AVC$).</li>
-        <li><strong>Resep Esai Leontief $q = \\min(ak, bl)$:</strong> Input selalu dipakai tepat di sudut $ak = bl = q \\Rightarrow k = \\frac{q}{a},\\; l = \\frac{q}{b}$, sehingga $TC(q) = v k + w l = \\left(\\frac{v}{a} + \\frac{w}{b}\\right)q$ dan $AC = MC = \\frac{v}{a} + \\frac{w}{b}$.</li>
-      </ul>
-    `,
-    quiz: {
-      prompt: 'Untuk fungsi produksi Leontief $q = \\min(5k, 10l)$ dengan $v = 1$ dan $w = 3$, berapakah fungsi biaya total $TC(q)$?',
-      options: ['$TC = 0{,}5q$', '$TC = 4q$', '$TC = 15q$', '$TC = 0{,}2q + 3q$'],
-      answer: 0,
-      explanation: '$k = q/5$ dan $l = q/10$, maka $TC = 1(q/5) + 3(q/10) = 0{,}2q + 0{,}3q = 0{,}5q$.'
-    }
-  },
-  {
-    id: 'm4-profit',
-    shortTitle: '4. Profit',
-    badge: 'KURVA INTI 4/7 • BAB 10',
-    title: 'Maksimisasi Profit & Shutdown Point',
-    graph: 'profit',
-    summaryHtml: `
-      <p>Perusahaan di <strong>Pasar Persaingan Sempurna</strong> adalah <em>price taker</em> ($P = AR = MR$):</p>
-      <ul>
-        <li><strong>Syarat Profit Maksimum:</strong> $P = MC$ (dengan $MC$ sedang naik, $dMC/dQ > 0$).</li>
-        <li><strong>Laba / Rugi:</strong> $\\pi = TR - TC = (P - AC) \\cdot Q$.</li>
-        <li><strong>Breakeven Point:</strong> $P = \\min AC$ ($\\pi = 0$).</li>
-        <li><strong>Shutdown Point (Tutup Usaha Jangka Pendek):</strong> Jika $P < \\min AVC$, perusahaan memilih $Q = 0$ (rugi hanya sebesar $FC$).</li>
-        <li><strong>Kurva Penawaran Perusahaan ($q_s$):</strong> Bagian kurva $MC$ yang berada <strong>di atas $\\min AVC$</strong>.</li>
-      </ul>
-    `,
-    quiz: {
-      prompt: 'Perusahaan price taker dengan $P = 30$ dan $TC = 0{,}1Q^2 + 10Q + 50$ akan memproduksi output optimal $Q^*$ sebesar:',
-      options: ['$Q^* = 50$', '$Q^* = 100$', '$Q^* = 150$', '$Q^* = 200$'],
-      answer: 1,
-      explanation: '$MC = 0{,}2Q + 10$. Set $P = MC \\Rightarrow 30 = 0{,}2Q + 10 \\Rightarrow 0{,}2Q = 20 \\Rightarrow Q^* = 100$.'
-    }
-  },
-  {
-    id: 'm5-lrs',
-    shortTitle: '5. Industri & LRS',
-    badge: 'KURVA INTI 5/7 • BAB 11',
-    title: 'Keseimbangan Industri & Kurva LRS',
-    graph: 'lrs',
-    summaryHtml: `
-      <p>Keseimbangan jangka panjang pasar kompetitif ditandai <em>free entry &amp; exit</em> hingga <strong>$\\pi = 0$ ($P = \\min LAC$)</strong>:</p>
-      <ul>
-        <li><strong>Penawaran Industri:</strong> Jika ada $n$ perusahaan identik dengan $q_s(P)$, maka $Q_S(P) = n \\cdot q_s(P)$.</li>
-        <li><strong>Constant Cost Industry:</strong> Harga input tetap saat industri ekspansi → kurva $LRS$ <strong>horizontal</strong>.</li>
-        <li><strong>Increasing Cost Industry:</strong> Ekspansi industri menaikkan harga input → kurva $LAC$ naik → $P$ jangka panjang lebih tinggi → kurva $LRS$ <strong>miring ke atas (positif)</strong>.</li>
-        <li><strong>Decreasing Cost Industry:</strong> Ekspansi menurunkan harga input → kurva $LRS$ <strong>miring ke bawah (negatif)</strong>.</li>
-      </ul>
-    `,
-    quiz: {
-      prompt: 'Pada Increasing Cost Industry, ketika permintaan pasar meningkat, dalam jangka panjang harga keseimbangan baru akan:',
-      options: [
-        'Kembali persis ke harga awal',
-        'Lebih tinggi dari harga awal karena kenaikan biaya input',
-        'Lebih rendah dari harga awal',
-        'Turun di bawah $\\min AVC$'
-      ],
-      answer: 1,
-      explanation: 'Masuknya perusahaan baru meningkatkan permintaan input, mendorong harga input & kurva $LAC$ naik sehingga $LRS$ miring ke atas.'
-    }
-  },
-  {
-    id: 'm6-tax',
-    shortTitle: '6. Surplus & Pajak',
-    badge: 'KURVA INTI 6/7 • BAB 12',
-    title: 'Surplus, Pajak Spesifik & Deadweight Loss',
-    graph: 'tax',
-    summaryHtml: `
-      <p>Aplikasi pasar kompetitif mengukur kesejahteraan melalui <strong>Surplus Konsumen ($CS$)</strong> dan <strong>Surplus Produsen ($PS$)</strong>:</p>
-      <ul>
-        <li><strong>Keseimbangan Awal:</strong> $Q_d(P^*) = Q_s(P^*)$.</li>
-        <li><strong>Pajak Spesifik ($t$ per unit):</strong> Menciptakan selisih harga $P_b - P_s = t$. Output turun dari $Q^*$ ke $Q_t$.</li>
-        <li><strong>Penerimaan Pajak:</strong> $T = t \\cdot Q_t$.</li>
-        <li><strong>Deadweight Loss (DWL) Pajak:</strong> Luas segitiga efisiensi yang hilang: $$DWL = \\frac{1}{2} \\cdot t \\cdot (Q^* - Q_t)$$</li>
-        <li><strong>Beban Pajak (Tax Incidence):</strong> Pihak yang lebih <strong>inelastis</strong> menanggung porsi pajak lebih besar!</li>
-      </ul>
-    `,
-    quiz: {
-      prompt: 'Jika pajak spesifik $t = 10$ menurunkan kuantitas keseimbangan dari $100$ menjadi $80$ unit, berapakah Deadweight Loss (DWL)-nya?',
-      options: ['$50$', '$100$', '$200$', '$800$'],
-      answer: 1,
-      explanation: '$DWL = \\frac{1}{2} \\times t \\times \\Delta Q = \\frac{1}{2} \\times 10 \\times (100 - 80) = 100$.'
-    }
-  },
-  {
-    id: 'm7-monopoly',
-    shortTitle: '7. Monopoli',
-    badge: 'KURVA INTI 7/7 • BAB 13',
-    title: 'Monopoli: MR = MC, Profit & DWL',
-    graph: 'monopoly',
-    summaryHtml: `
-      <p>Monopolis adalah satu-satunya penjual (<em>price maker</em>) yang menghadapi kurva permintaan pasar $P = a - bQ$:</p>
-      <ul>
-        <li><strong>Trik Cepat $MR$:</strong> Jika $P = a - bQ$, maka $TR = aQ - bQ^2$, sehingga <strong>$MR = a - 2bQ$</strong> (intersep sama, kemiringan 2× lebih curam!).</li>
-        <li><strong>Syarat Optimal:</strong> Set <strong>$MR = MC$</strong> untuk dapat $Q_M$, lalu masukkan $Q_M$ ke kurva <strong>Permintaan $P(Q)$</strong> untuk dapat $P_M$!</li>
-        <li><strong>Profit Monopoli:</strong> $\\pi_M = P_M \\cdot Q_M - TC(Q_M)$.</li>
-        <li><strong>DWL Monopoli:</strong> Bandingkan dengan output kompetitif $Q_C$ (saat $P = MC$): $$DWL = \\frac{1}{2} (P_M - MC(Q_M))(Q_C - Q_M)$$</li>
-      </ul>
-    `,
-    quiz: {
-      prompt: 'Monopolis menghadapi $P = 50 - Q$ dengan $AC = MC = 10$. Berapakah output $Q_M$ dan harga $P_M$?',
-      options: [
-        '$Q_M = 40,\\; P_M = 10$',
-        '$Q_M = 20,\\; P_M = 30$',
-        '$Q_M = 25,\\; P_M = 25$',
-        '$Q_M = 30,\\; P_M = 20$'
-      ],
-      answer: 1,
-      explanation: '$MR = 50 - 2Q$. Set $MR = MC \\Rightarrow 50 - 2Q = 10 \\Rightarrow Q_M = 20$, lalu $P_M = 50 - 20 = 30$.'
-    }
-  },
-  {
-    id: 'm8-discrim',
-    shortTitle: '8. Diskriminasi',
-    badge: 'KONSEP INTI 8/10 • BAB 13',
-    title: 'Diskriminasi Harga (2 Pasar) & Indeks Lerner',
-    graph: 'none',
-    summaryHtml: `
-      <p>Dua rumus wajib UAS untuk Bab 13 (Monopoli lanjutan):</p>
-      <ul>
-        <li><strong>Indeks Lerner (Kekuatan Pasar):</strong> $$L = \\frac{P - MC}{P} = -\\frac{1}{e_Q}$$ Makin <strong>inelastis</strong> permintaan ($|e_Q|$ kecil), makin besar markup harga monopoli! (Monopolis selalu beroperasi di daerah elastis $|e_Q| > 1$).</li>
-        <li><strong>Diskriminasi Harga Derajat 3 (2 Segmen Pasar):</strong>
+          <p><strong>Contoh cepat:</strong> Jika $q = -L^3 + 5L^2 - 7L$, maka $MP_L = -3L^2 + 10L - 7$ dan $AP_L = -L^2 + 5L - 7$.</p>
+        `,
+        quiz: {
+          prompt: 'Jika fungsi produksi adalah $q = 10L^2 - L^3$, berapakah fungsi Produk Marginal ($MP_L$)?',
+          options: ['$10L - L^2$', '$20L - 3L^2$', '$20 - 6L$', '$10L^2 - 3L^2$'],
+          answer: 1,
+          explanation: '$MP_L = \\frac{dq}{dL} = \\frac{d}{dL}(10L^2 - L^3) = 20L - 3L^2$.'
+        }
+      },
+      {
+        id: 'b8-s2',
+        label: 'B. 3 Tahap & Kurva',
+        title: 'Langkah B: Hubungan MP–AP & 3 Tahap Produksi',
+        graph: 'prod',
+        summaryHtml: `
+          <p>Geser slider <strong>Tenaga Kerja ($L$)</strong> di atas dan perhatikan titik kritisnya:</p>
+          <ul>
+            <li><strong>Titik Maksimum $AP_L$:</strong> Terjadi tepat saat kurva $MP_L$ memotong $AP_L$ ($MP_L = AP_L$).</li>
+            <li><strong>Titik Maksimum $TP$:</strong> Terjadi tepat saat $MP_L = 0$.</li>
+            <li><strong>Tahap II (Daerah Rasional):</strong> Berada di antara $AP_L$ maksimum sampai $MP_L = 0$. Perusahaan rasional selalu berproduksi di Tahap II!</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Saat Produk Rata-rata ($AP_L$) mencapai titik maksimumnya, kondisi yang berlaku adalah:',
+          options: ['$MP_L = 0$', '$MP_L = AP_L$', '$MP_L > AP_L$', '$TP = 0$'],
+          answer: 1,
+          explanation: 'Kurva $MP_L$ selalu memotong $AP_L$ tepat di titik maksimum $AP_L$ ($MP_L = AP_L$).'
+        }
+      },
+      {
+        id: 'b8-s3',
+        label: 'C. Isoquant & RTS',
+        title: 'Langkah C: Isoquant, RTS & Returns to Scale',
+        graph: 'isoquant',
+        summaryHtml: `
+          <p>Di jangka panjang, $K$ dan $L$ sama-sama bisa diubah:</p>
+          <ul>
+            <li><strong>$RTS_{L,K}$ (Rate of Technical Substitution):</strong> $$RTS_{L,K} = -\\frac{dK}{dL} = \\frac{MP_L}{MP_K}$$</li>
+            <li><strong>Minimisasi Biaya (Tangency):</strong> Terjadi saat $RTS_{L,K} = \\frac{w}{v}$ atau $\\frac{MP_L}{w} = \\frac{MP_K}{v}$.</li>
+            <li><strong>Returns to Scale:</strong> Uji $f(tK, tL)$ dibanding $t \\cdot f(K, L)$: sama = <strong>CRS</strong>, lebih besar = <strong>IRS</strong>, lebih kecil = <strong>DRS</strong>.</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Jika $MP_L = 50$ dan $RTS_{L,K} = 5$, berapakah nilai $MP_K$?',
+          options: ['$250$', '$10$', '$45$', '$0{,}1$'],
+          answer: 1,
+          explanation: '$RTS = MP_L / MP_K \\Rightarrow 5 = 50 / MP_K \\Rightarrow MP_K = 10$.'
+        }
+      },
+      {
+        id: 'b8-s4',
+        label: 'D. Esai & Latihan',
+        title: 'Langkah D: Klinik Hitungan Esai & Soal Bab 8',
+        graph: 'none',
+        summaryHtml: `
+          <p><strong>Checklist Wajib Esai Bab 8:</strong></p>
           <ol>
-            <li>Ubah $Q_1(P_1)$ dan $Q_2(P_2)$ menjadi invers $P_1(Q_1)$ dan $P_2(Q_2)$.</li>
-            <li>Cari $MR_1$ dan $MR_2$ (kemiringan 2×).</li>
-            <li>Set <strong>$MR_1 = MC$</strong> → dapat $Q_1^*, P_1^*$; dan <strong>$MR_2 = MC$</strong> → dapat $Q_2^*, P_2^*$.</li>
-            <li>Pasar yang lebih inelastis selalu dikenakan harga lebih tinggi!</li>
+            <li>Jika $K$ konstan (misal $k = 10$), substitusikan dulu $k = 10$ ke $q = f(k, l)$ agar jadi fungsi 1 variabel $q(l)$.</li>
+            <li>Cari $MP_L = dq/dL$ dan $AP_L = q/L$.</li>
+            <li>Cari $L$ saat $MP_L$ maks ($dMP_L/dL = 0$) dan $L$ saat $AP_L$ maks ($dAP_L/dL = 0$ atau $MP_L = AP_L$).</li>
           </ol>
-        </li>
-      </ul>
-    `,
-    quiz: {
-      prompt: 'Pada diskriminasi harga derajat 3 dengan 2 pasar terpisah, syarat maksimisasi profit adalah:',
-      options: [
-        '$P_1 = P_2 = MC$',
-        '$MR_1 = MR_2 = MC$',
-        '$Q_1 = Q_2$',
-        '$AC_1 = AC_2$'
-      ],
-      answer: 1,
-      explanation: 'Monopolis menyamakan penerimaan marginal di tiap pasar dengan biaya marginal: $MR_1 = MR_2 = MC$.'
-    }
+          <p>Sekarang uji pemahamanmu dengan seluruh soal asli Bab 8 di bawah ini!</p>
+        `,
+        quiz: {
+          prompt: 'Untuk $q = -L^3 + 5L^2 - 7L$, pada $L$ berapakah $AP_L = -L^2 + 5L - 7$ mencapai maksimum?',
+          options: ['$L = 1{,}5$', '$L = 2{,}5$', '$L = 5$', '$L = 7$'],
+          answer: 1,
+          explanation: 'Set $\\frac{dAP_L}{dL} = -2L + 5 = 0 \\Rightarrow L = 2{,}5$.'
+        },
+        showRelatedQuestions: true
+      }
+    ]
   },
   {
-    id: 'm9-essay-a',
-    shortTitle: '9. Esai Bab 8–11',
-    badge: 'KLINIK HITUNGAN ESAI 1/2',
-    title: 'Resep Hitungan Esai: Produksi, Biaya & Kompetitif',
-    graph: 'none',
-    summaryHtml: `
-      <p>Template langkah cepat untuk menaklukkan semua soal <strong>Esai Hitungan Bab 8–11</strong> di UAS:</p>
-      <ul>
-        <li><strong>1. Fungsi Produksi Kubik ($q = -aL^3 + bL^2 - cL$):</strong>
-          <br/>$MP_L = dq/dL = -3aL^2 + 2bL - c$; $AP_L = q/L = -aL^2 + bL - c$.
-          <br/>Titik maks $MP_L$: $dMP_L/dL = 0$. Titik maks $AP_L$: $dAP_L/dL = 0$ (atau $MP_L = AP_L$).</li>
-        <li><strong>2. Biaya Minimum &amp; Supply Jangka Pendek ($TC = F + bQ + cQ^2$):</strong>
-          <br/>$MC = b + 2cQ$; $AC = F/Q + b + cQ$.
-          <br/>Minimum $AC$: set $MC = AC \\Rightarrow Q_{\\min} = \\sqrt{F/c}$.</li>
-        <li><strong>3. Agregasi $n$ Perusahaan Identik:</strong>
-          <br/>Dari $P = MC(q) \\Rightarrow$ nyatakan $q_s$ dalam $P$, lalu kalikan $n$: $Q_S = n \\cdot q_s(P)$.</li>
-        <li><strong>4. Mencari Fungsi Permintaan Linear dari 2 Titik:</strong>
-          <br/>Gunakan $\\text{slope } b = \\frac{\\Delta Q}{\\Delta P}$, lalu substitusi ke $Q = a + bP$.</li>
-      </ul>
-    `,
-    quiz: {
-      prompt: 'Jika $TC(Q) = 200 + 2Q^2$, pada output $Q$ berapakah Biaya Rata-rata ($AC$) mencapai minimum?',
-      options: ['$Q = 5$', '$Q = 10$', '$Q = 20$', '$Q = 100$'],
-      answer: 1,
-      explanation: 'Set $MC = AC \\Rightarrow 4Q = \\frac{200}{Q} + 2Q \\Rightarrow 2Q = \\frac{200}{Q} \\Rightarrow Q^2 = 100 \\Rightarrow Q = 10$.'
-    }
+    id: 'ch-9',
+    chapterId: 'mik-bab-9',
+    badge: 'BAB 9 • 4 LANGKAH',
+    title: 'Bab 9: Fungsi Biaya',
+    subtitle: 'TC/FC/VC → Kurva MC/AC/AVC → Biaya Leontief → Klinik Esai Bab 9',
+    steps: [
+      {
+        id: 'b9-s1',
+        label: 'A. Komponen Biaya',
+        title: 'Langkah A: Mengenal TC, FC, VC, AC, AVC, & MC',
+        graph: 'none',
+        summaryHtml: `
+          <p>Fungsi biaya total jangka pendek terdiri dari dua bagian:</p>
+          <ul>
+            <li><strong>$TC(Q) = FC + VC(Q)$</strong> ($FC$ = konstanta tanpa $Q$; $VC$ = suku yang mengandung $Q$).</li>
+            <li><strong>Biaya Rata-rata:</strong> $AC = \\frac{TC}{Q} = AFC + AVC$, dengan $AFC = \\frac{FC}{Q}$ dan $AVC = \\frac{VC}{Q}$.</li>
+            <li><strong>Biaya Marginal:</strong> $MC = \\frac{dTC}{dQ} = \\frac{dVC}{dQ}$. Perhatikan bahwa $FC$ hilang saat diturunkan!</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Jika $TC(Q) = 200 + 2Q^2$, berapakah $FC$, $AVC$, dan $MC$?',
+          options: [
+            '$FC = 200,\\; AVC = 2Q,\\; MC = 4Q$',
+            '$FC = 200,\\; AVC = 2Q^2,\\; MC = 2Q$',
+            '$FC = 0,\\; AVC = 200/Q,\\; MC = 4Q$',
+            '$FC = 200,\\; AVC = 4Q,\\; MC = 2Q$'
+          ],
+          answer: 0,
+          explanation: '$FC = 200$, $VC = 2Q^2 \\Rightarrow AVC = VC/Q = 2Q$, dan $MC = dTC/dQ = 4Q$.'
+        }
+      },
+      {
+        id: 'b9-s2',
+        label: 'B. Kurva MC & AC',
+        title: 'Langkah B: Hubungan Kurva MC, AC, & AVC',
+        graph: 'cost',
+        summaryHtml: `
+          <p>Geser slider <strong>Biaya Tetap ($FC$)</strong> di atas untuk melihat sifat kunci kurva biaya:</p>
+          <ul>
+            <li><strong>Aturan Emas:</strong> Kurva $MC$ selalu memotong $AC$ di titik <strong>minimum $AC$</strong> ($MC = AC$), dan memotong $AVC$ di titik <strong>minimum $AVC$</strong> ($MC = AVC$).</li>
+            <li><strong>Efek Perubahan $FC$:</strong> Kenaikan $FC$ menggeser $AC$ ke atas, tetapi <strong>tidak menggeser $MC$ maupun $AVC$</strong>.</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Jika $TC(Q) = 200 + 2Q^2$, pada output $Q$ berapakah $AC$ mencapai titik minimum?',
+          options: ['$Q = 5$', '$Q = 10$', '$Q = 20$', '$Q = 50$'],
+          answer: 1,
+          explanation: 'Set $MC = AC \\Rightarrow 4Q = \\frac{200}{Q} + 2Q \\Rightarrow 2Q = \\frac{200}{Q} \\Rightarrow Q^2 = 100 \\Rightarrow Q = 10$.'
+        }
+      },
+      {
+        id: 'b9-s3',
+        label: 'C. Biaya Leontief',
+        title: 'Langkah C: Menurunkan Fungsi Biaya Leontief',
+        graph: 'none',
+        summaryHtml: `
+          <p>Soal esai favorit Bab 9 adalah fungsi produksi proporsi tetap (<strong>Leontief</strong>): $q = \\min(ak, bl)$ dengan harga modal $v$ dan upah $w$.</p>
+          <ol>
+            <li>Agar tidak ada input mubazir, produksi selalu di sudut: $ak = q \\Rightarrow k = \\frac{q}{a}$ dan $bl = q \\Rightarrow l = \\frac{q}{b}$.</li>
+            <li>Masukkan ke $TC = v \\cdot k + w \\cdot l$: $$TC(q) = \\left(\\frac{v}{a} + \\frac{w}{b}\\right) q$$</li>
+            <li>Karena linear terhadap $q$, maka $AC = MC = \\frac{v}{a} + \\frac{w}{b}$ (konstan!).</li>
+          </ol>
+        `,
+        quiz: {
+          prompt: 'Diketahui $q = \\min(5k, 10l)$ dengan $v = 1$ dan $w = 3$. Berapakah $TC(q)$ dan $MC$?',
+          options: [
+            '$TC = 0{,}5q,\\; MC = 0{,}5$',
+            '$TC = 4q,\\; MC = 4$',
+            '$TC = 3{,}2q,\\; MC = 3{,}2$',
+            '$TC = 15q,\\; MC = 15$'
+          ],
+          answer: 0,
+          explanation: '$k = q/5$ dan $l = q/10 \\Rightarrow TC = 1(q/5) + 3(q/10) = 0{,}2q + 0{,}3q = 0{,}5q$, sehingga $MC = 0{,}5$.'
+        }
+      },
+      {
+        id: 'b9-s4',
+        label: 'D. Esai & Latihan',
+        title: 'Langkah D: Klinik Hitungan Esai & Soal Bab 9',
+        graph: 'none',
+        summaryHtml: `
+          <p>Kamu sudah menguasai seluruh inti Bab 9: komponen $TC/AC/AVC/MC$, syarat $\\min AC$ ($MC = AC$), dan penurunan biaya Leontief.</p>
+          <p>Sekarang uji pemahamanmu pada seluruh soal asli Bab 9 (PG, B/S, dan Esai) di bawah ini!</p>
+        `,
+        quiz: {
+          prompt: 'Ketika $MC < AC$, maka kurva $AC$ sedang berada pada kondisi:',
+          options: ['Menurun', 'Menaik', 'Minimum', 'Konstan'],
+          answer: 0,
+          explanation: 'Selama biaya tambahan ($MC$) lebih kecil dari rata-rata ($AC$), rata-rata akan tertarik turun.'
+        },
+        showRelatedQuestions: true
+      }
+    ]
   },
   {
-    id: 'm10-essay-b',
-    shortTitle: '10. Esai Bab 12–13',
-    badge: 'KLINIK HITUNGAN ESAI 2/2',
-    title: 'Resep Hitungan Esai: Pajak, Monopoli & DWL',
-    graph: 'none',
-    summaryHtml: `
-      <p>Template langkah cepat untuk menaklukkan semua soal <strong>Esai Hitungan Bab 12–13</strong> di UAS:</p>
-      <ul>
-        <li><strong>1. Keseimbangan &amp; Pajak ($Q_d = a - bP,\\; Q_s = c + dP$):</strong>
-          <br/>Awal: $Q_d = Q_s \\Rightarrow P^*, Q^*$.
-          <br/>Setelah pajak $t$: substitusi $P_s = P_b - t$ ke $Q_s$, set $Q_d(P_b) = Q_s(P_b - t)$ → dapat $P_b, P_s, Q_t$, lalu $DWL = \\frac{1}{2} t (Q^* - Q_t)$.</li>
-        <li><strong>2. Monopoli $TC$ Kuadratik ($P = a - bQ,\\; TC = F + cQ + dQ^2$):</strong>
-          <br/>$MR = a - 2bQ$, $MC = c + 2dQ$.
-          <br/>Set $MR = MC \\Rightarrow Q_M = \\frac{a - c}{2(b + d)}$, lalu $P_M = a - bQ_M$, dan $\\pi = P_M Q_M - TC(Q_M)$.</li>
-        <li><strong>3. Bandingkan dengan Kompetitif ($P = MC$):</strong>
-          <br/>Set $a - bQ_C = c + 2dQ_C \\Rightarrow Q_C$, lalu hitung $DWL = \\frac{1}{2}(P_M - MC(Q_M))(Q_C - Q_M)$.</li>
-      </ul>
-    `,
-    quiz: {
-      prompt: 'Monopolis menghadapi $P = 190 - 5Q$ dan $TC = 60 + 70Q + 5Q^2$. Output optimal $Q_M$ adalah:',
-      options: ['$Q_M = 4$', '$Q_M = 6$', '$Q_M = 8$', '$Q_M = 12$'],
-      answer: 1,
-      explanation: '$MR = 190 - 10Q$ dan $MC = 70 + 10Q$. Set $MR = MC \\Rightarrow 190 - 10Q = 70 + 10Q \\Rightarrow 20Q = 120 \\Rightarrow Q_M = 6$.'
-    }
+    id: 'ch-10',
+    chapterId: 'mik-bab-10',
+    badge: 'BAB 10 • 4 LANGKAH',
+    title: 'Bab 10: Maksimisasi Keuntungan',
+    subtitle: 'Price Taker → Syarat P = MC → Shutdown Point → Klinik Esai Bab 10',
+    steps: [
+      {
+        id: 'b10-s1',
+        label: 'A. Price Taker',
+        title: 'Langkah A: Perusahaan Price Taker (P = AR = MR)',
+        graph: 'none',
+        summaryHtml: `
+          <p>Di pasar persaingan sempurna, perusahaan tidak bisa mengubah harga pasar $P$:</p>
+          <ul>
+            <li><strong>Total Revenue:</strong> $TR = P \\cdot Q$.</li>
+            <li><strong>Marginal Revenue:</strong> $MR = \\frac{dTR}{dQ} = P$ (konstan!).</li>
+            <li><strong>Profit:</strong> $\\pi = TR - TC = P \\cdot Q - TC(Q)$.</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Bagi perusahaan price taker di pasar persaingan sempurna, kurva permintaan yang dihadapinya berbentuk:',
+          options: ['Vertikal (inelastis sempurna)', 'Horizontal (elastis sempurna, $P = MR$)', 'Miring ke bawah', 'Miring ke atas'],
+          answer: 1,
+          explanation: 'Karena perusahaan menerima harga pasar tetap, kurva permintaannya horizontal di $P = AR = MR$.'
+        }
+      },
+      {
+        id: 'b10-s2',
+        label: 'B. Syarat P = MC',
+        title: 'Langkah B: Menentukan Output Optimal (P = MC)',
+        graph: 'none',
+        summaryHtml: `
+          <p>Untuk memaksimalkan profit $\\pi = P \\cdot Q - TC(Q)$, turunkan terhadap $Q$ dan samakan dengan nol:</p>
+          <ul>
+            <li><strong>Syarat Orde 1 (FOC):</strong> $MR = MC \\Rightarrow P = MC(Q)$.</li>
+            <li><strong>Syarat Orde 2 (SOC):</strong> $MC$ harus sedang naik ($dMC/dQ > 0$).</li>
+            <li>Setelah dapat $Q^*$, hitung profit: $\\pi^* = P \\cdot Q^* - TC(Q^*)$.</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Diketahui $P = 30$ dan $TC = 0{,}1Q^2 + 10Q + 50$. Berapakah output optimal $Q^*$?',
+          options: ['$Q^* = 50$', '$Q^* = 100$', '$Q^* = 150$', '$Q^* = 200$'],
+          answer: 1,
+          explanation: '$MC = 0{,}2Q + 10$. Set $P = MC \\Rightarrow 30 = 0{,}2Q + 10 \\Rightarrow Q^* = 100$.'
+        }
+      },
+      {
+        id: 'b10-s3',
+        label: 'C. Shutdown Point',
+        title: 'Langkah C: Breakeven vs Shutdown Point',
+        graph: 'profit',
+        summaryHtml: `
+          <p>Geser slider <strong>Harga Pasar ($P$)</strong> di atas dan amati 3 zona keputusan perusahaan:</p>
+          <ul>
+            <li><strong>$P > \\min AC$:</strong> Laba ekonomi positif ($\\pi > 0$).</li>
+            <li><strong>$\\min AVC \\le P < \\min AC$:</strong> Rugi, tetapi <strong>tetap berproduksi</strong> karena penerimaan masih menutup $VC$ dan sebagian $FC$.</li>
+            <li><strong>$P < \\min AVC$ (Shutdown Point):</strong> Perusahaan memilih <strong>tutup sementara ($Q = 0$)</strong> agar rugi maksimal hanya sebesar $FC$.</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Kapan perusahaan kompetitif memilih menutup usaha sementara ($Q = 0$) dalam jangka pendek?',
+          options: ['$P < \\min AC$', '$P < \\min AVC$', '$P = MC$', '$\\pi = 0$'],
+          answer: 1,
+          explanation: 'Jika $P < \\min AVC$, setiap unit yang diproduksi justru menambah kerugian di atas $FC$, sehingga lebih baik shutdown ($Q = 0$).'
+        }
+      },
+      {
+        id: 'b10-s4',
+        label: 'D. Esai & Latihan',
+        title: 'Langkah D: Klinik Hitungan Esai & Soal Bab 10',
+        graph: 'none',
+        summaryHtml: `
+          <p><strong>Checklist Wajib Esai Bab 10:</strong></p>
+          <ol>
+            <li>Cari $MC = dTC/dQ$, set $P = MC$ untuk dapat $Q^*$.</li>
+            <li>Cek syarat shutdown: apakah $P \\ge AVC(Q^*)$? Jika ya, lanjut hitung $\\pi = P Q^* - TC(Q^*)$.</li>
+            <li>Kurva penawaran jangka pendek perusahaan adalah $q_s(P)$ dari $P = MC$ untuk $P \\ge \\min AVC$.</li>
+          </ol>
+        `,
+        quiz: {
+          prompt: 'Jika $P = 30$, $Q^* = 100$, dan $TC(100) = 2050$, berapakah profit perusahaan?',
+          options: ['$550$', '$950$', '$1000$', '$2050$'],
+          answer: 1,
+          explanation: '$TR = 30 \\times 100 = 3000$, maka $\\pi = 3000 - 2050 = 950$.'
+        },
+        showRelatedQuestions: true
+      }
+    ]
+  },
+  {
+    id: 'ch-11',
+    chapterId: 'mik-bab-11',
+    badge: 'BAB 11 • 4 LANGKAH',
+    title: 'Bab 11: Keseimbangan Parsial Kompetitif',
+    subtitle: 'Agregasi Penawaran → Jangka Panjang (π = 0) → Kurva LRS → Klinik Esai Bab 11',
+    steps: [
+      {
+        id: 'b11-s1',
+        label: 'A. Agregasi Supply',
+        title: 'Langkah A: Menurunkan Kurva Penawaran Industri',
+        graph: 'none',
+        summaryHtml: `
+          <p>Jika sebuah industri kompetitif terdiri dari $n$ perusahaan identik:</p>
+          <ol>
+            <li>Dari $TC(q)$, cari $MC(q)$, lalu set $P = MC(q)$ dan nyatakan $q_s$ dalam $P$.</li>
+            <li>Kalikan dengan jumlah perusahaan $n$: $$Q_S(P) = n \\cdot q_s(P)$$</li>
+          </ol>
+          <p><strong>Contoh:</strong> $TC = 500 + 20q + q^2 \\Rightarrow MC = 20 + 2q = P \\Rightarrow q_s = 0{,}5P - 10$. Dengan $n = 50$, maka $Q_S = 25P - 500$.</p>
+        `,
+        quiz: {
+          prompt: 'Jika penawaran 1 perusahaan adalah $q_s = 0{,}5P - 10$ dan ada $50$ perusahaan identik, berapakah penawaran industri $Q_S$ saat $P = 60$?',
+          options: ['$20$', '$500$', '$1000$', '$1500$'],
+          answer: 2,
+          explanation: '$q_s(60) = 0{,}5(60) - 10 = 20$, maka $Q_S = 50 \\times 20 = 1000$.'
+        }
+      },
+      {
+        id: 'b11-s2',
+        label: 'B. Jangka Panjang',
+        title: 'Langkah B: Keseimbangan Jangka Panjang (Free Entry)',
+        graph: 'none',
+        summaryHtml: `
+          <p>Dalam jangka panjang, perusahaan bebas masuk dan keluar industri (<em>free entry &amp; exit</em>):</p>
+          <ul>
+            <li>Jika $\\pi > 0$ → perusahaan baru masuk → $Q_S$ geser kanan → $P$ turun hingga $\\pi = 0$.</li>
+            <li>Jika $\\pi < 0$ → perusahaan keluar → $Q_S$ geser kiri → $P$ naik hingga $\\pi = 0$.</li>
+            <li><strong>Keseimbangan Jangka Panjang:</strong> $P = LMC = \\min LAC$ dan $\\pi = 0$.</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Dalam keseimbangan jangka panjang pasar persaingan sempurna, setiap perusahaan memperoleh:',
+          options: ['Laba ekonomi positif', 'Laba ekonomi nol ($P = \\min LAC$)', 'Kerugian sebesar $FC$', 'Harga di atas $MC$'],
+          answer: 1,
+          explanation: 'Free entry & exit mendorong harga ke titik minimum $LAC$ sehingga laba ekonomi = 0.'
+        }
+      },
+      {
+        id: 'b11-s3',
+        label: 'C. Kurva LRS',
+        title: 'Langkah C: Penurunan Kurva LRS (Increasing Cost)',
+        graph: 'lrs',
+        summaryHtml: `
+          <p>Geser slider <strong>Permintaan Industri ($D$)</strong> di atas. Bentuk kurva Penawaran Jangka Panjang ($LRS$) bergantung pada harga input:</p>
+          <ul>
+            <li><strong>Constant Cost Industry:</strong> Harga input tetap → $LRS$ <strong>horizontal</strong>.</li>
+            <li><strong>Increasing Cost Industry:</strong> Ekspansi industri menaikkan harga input → $LAC$ bergeser naik → $P$ jangka panjang lebih tinggi → $LRS$ <strong>miring ke atas (positif)</strong>.</li>
+            <li><strong>Decreasing Cost Industry:</strong> Ekspansi menurunkan harga input → $LRS$ <strong>miring ke bawah (negatif)</strong>.</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Mengapa kurva $LRS$ pada Increasing Cost Industry miring ke atas?',
+          options: [
+            'Karena pajak pemerintah naik',
+            'Karena ekspansi industri menaikkan harga input sehingga $\\min LAC$ meningkat',
+            'Karena perusahaan menjadi monopoli',
+            'Karena permintaan turun'
+          ],
+          answer: 1,
+          explanation: 'Masuknya perusahaan baru meningkatkan permintaan faktor produksi, menaikkan harga input & kurva $LAC$.'
+        }
+      },
+      {
+        id: 'b11-s4',
+        label: 'D. Esai & Latihan',
+        title: 'Langkah D: Klinik Hitungan Esai & Soal Bab 11',
+        graph: 'none',
+        summaryHtml: `
+          <p><strong>Checklist Wajib Esai Bab 11:</strong></p>
+          <ol>
+            <li>Agregasi $n$ perusahaan: cari $q_s$ dari $P = MC$, lalu kalikan $n$.</li>
+            <li>Fungsi permintaan linear dari 2 titik: cari slope $b = \\Delta Q / \\Delta P$, lalu substitusi ke $Q = a + bP$.</li>
+            <li>Penjelasan $LRS$ Increasing Cost: mulai dari keseimbangan awal → $D$ naik → $\\pi > 0$ → entry → harga input & $LAC$ naik → keseimbangan baru di $P$ lebih tinggi → hubungkan titik awal & akhir = $LRS$.</li>
+          </ol>
+        `,
+        quiz: {
+          prompt: 'Saat harga Rp15.000 permintaan $4.000$ unit; setiap kenaikan harga Rp1.000 permintaan turun $500$ unit. Slope $\\Delta Q / \\Delta P$ adalah:',
+          options: ['$-0{,}5$', '$-2$', '$-500$', '$+0{,}5$'],
+          answer: 0,
+          explanation: '$\\Delta Q / \\Delta P = -500 / 1000 = -0{,}5$, sehingga $Q_d = 11.500 - 0{,}5P$.'
+        },
+        showRelatedQuestions: true
+      }
+    ]
+  },
+  {
+    id: 'ch-12',
+    chapterId: 'mik-bab-12',
+    badge: 'BAB 12 • 4 LANGKAH',
+    title: 'Bab 12: Aplikasi Pasar Kompetitif',
+    subtitle: 'Surplus CS & PS → Pajak Spesifik → Deadweight Loss → Klinik Esai Bab 12',
+    steps: [
+      {
+        id: 'b12-s1',
+        label: 'A. Surplus CS & PS',
+        title: 'Langkah A: Surplus Konsumen (CS) & Produsen (PS)',
+        graph: 'none',
+        summaryHtml: `
+          <p>Kesejahteraan total pasar diukur dari penjumlahan dua segitiga di grafik $D$–$S$:</p>
+          <ul>
+            <li><strong>Surplus Konsumen ($CS$):</strong> Area di bawah kurva $D$ dan di atas harga $P^*$: $$CS = \\frac{1}{2} (P_{\\max} - P^*) \\cdot Q^*$$</li>
+            <li><strong>Surplus Produsen ($PS$):</strong> Area di atas kurva $S$ dan di bawah harga $P^*$: $$PS = \\frac{1}{2} (P^* - P_{\\min}) \\cdot Q^*$$</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Diketahui $Q_d = 1000 - 5P$ dan $Q_s = 4P - 80$. Berapakah harga keseimbangan $P^*$ dan $Q^*$?',
+          options: ['$P^* = 100,\\; Q^* = 500$', '$P^* = 120,\\; Q^* = 400$', '$P^* = 80,\\; Q^* = 600$', '$P^* = 150,\\; Q^* = 250$'],
+          answer: 1,
+          explanation: '$1000 - 5P = 4P - 80 \\Rightarrow 9P = 1080 \\Rightarrow P^* = 120$, lalu $Q^* = 1000 - 5(120) = 400$.'
+        }
+      },
+      {
+        id: 'b12-s2',
+        label: 'B. Pajak Spesifik',
+        title: 'Langkah B: Pajak Spesifik ($t$) & Tax Incidence',
+        graph: 'none',
+        summaryHtml: `
+          <p>Pajak spesifik sebesar $t$ per unit menciptakan jarak antara harga pembeli ($P_b$) dan harga penjual ($P_s$):</p>
+          <ul>
+            <li><strong>Hubungan Harga:</strong> $P_b - P_s = t \\Rightarrow P_s = P_b - t$.</li>
+            <li><strong>Cara Hitung:</strong> Substitusi $P_s = P_b - t$ ke fungsi $Q_s$, lalu set $Q_d(P_b) = Q_s(P_b - t)$ untuk mendapat $P_b, P_s, Q_t$.</li>
+            <li><strong>Beban Pajak (Tax Incidence):</strong> Pihak yang lebih <strong>inelastis</strong> menanggung beban pajak lebih besar!</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Jika permintaan jauh lebih inelastis dibanding penawaran, maka sebagian besar beban pajak spesifik ditanggung oleh:',
+          options: ['Produsen', 'Konsumen', 'Pemerintah', 'Sama rata 50:50'],
+          answer: 1,
+          explanation: 'Pihak yang kurang responsif terhadap harga (lebih inelastis) menanggung porsi beban pajak lebih besar.'
+        }
+      },
+      {
+        id: 'b12-s3',
+        label: 'C. Deadweight Loss',
+        title: 'Langkah C: Deadweight Loss (DWL) Pajak',
+        graph: 'tax',
+        summaryHtml: `
+          <p>Geser slider <strong>Pajak Spesifik ($t$)</strong> di atas dan amati segitiga merah <strong>DWL</strong>:</p>
+          <ul>
+            <li><strong>Penerimaan Pajak:</strong> $T = t \\cdot Q_t$.</li>
+            <li><strong>Deadweight Loss (DWL):</strong> Surplus yang hilang karena transaksi berkurang dari $Q^*$ ke $Q_t$: $$DWL = \\frac{1}{2} \\cdot t \\cdot (Q^* - Q_t)$$</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Jika pajak $t = 9$ menurunkan kuantitas dari $Q^* = 400$ menjadi $Q_t = 380$, berapakah $DWL$-nya?',
+          options: ['$45$', '$90$', '$180$', '$360$'],
+          answer: 1,
+          explanation: '$DWL = \\frac{1}{2} \\times 9 \\times (400 - 380) = \\frac{1}{2} \\times 9 \\times 20 = 90$.'
+        }
+      },
+      {
+        id: 'b12-s4',
+        label: 'D. Esai & Latihan',
+        title: 'Langkah D: Klinik Hitungan Esai & Soal Bab 12',
+        graph: 'none',
+        summaryHtml: `
+          <p>Kamu sudah menguasai seluruh inti Bab 12: $CS$, $PS$, pajak spesifik ($P_b - P_s = t$), tax incidence, dan $DWL$.</p>
+          <p>Uji pemahamanmu pada seluruh soal asli Bab 12 di bawah ini!</p>
+        `,
+        quiz: {
+          prompt: 'Kebijakan harga maksimum (price ceiling) yang efektif (di bawah $P^*$) akan menyebabkan:',
+          options: ['Excess supply (surplus)', 'Excess demand (shortage)', 'Keseimbangan tetap', 'Pajak naik'],
+          answer: 1,
+          explanation: 'Harga dipaksa lebih rendah dari $P^*$ sehingga $Q_d > Q_s$ (terjadi kelangkaan / shortage).'
+        },
+        showRelatedQuestions: true
+      }
+    ]
+  },
+  {
+    id: 'ch-13',
+    chapterId: 'mik-bab-13',
+    badge: 'BAB 13 • 4 LANGKAH',
+    title: 'Bab 13: Monopoli',
+    subtitle: 'Trik MR → MR = MC & DWL → Diskriminasi 2 Pasar → Klinik Esai Bab 13',
+    steps: [
+      {
+        id: 'b13-s1',
+        label: 'A. Trik MR & MC',
+        title: 'Langkah A: Kurva MR (2× Lebih Curam) & Syarat MR = MC',
+        graph: 'none',
+        summaryHtml: `
+          <p>Monopolis menghadapi kurva permintaan pasar $P = a - bQ$:</p>
+          <ul>
+            <li><strong>Trik Cepat $MR$:</strong> Karena $TR = aQ - bQ^2$, maka <strong>$MR = a - 2bQ$</strong> (intersep sama, slope 2× lipat!).</li>
+            <li><strong>Langkah Optimal:</strong>
+              <ol>
+                <li>Set <strong>$MR = MC$</strong> → dapat $Q_M$.</li>
+                <li>Masukkan $Q_M$ ke kurva <strong>Permintaan $P(Q)$</strong> → dapat $P_M$.</li>
+                <li>Hitung profit: $\\pi_M = P_M Q_M - TC(Q_M)$.</li>
+              </ol>
+            </li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Monopolis menghadapi $P = 50 - Q$ dengan $MC = 10$. Berapakah $Q_M$ dan $P_M$?',
+          options: ['$Q_M = 40,\\; P_M = 10$', '$Q_M = 20,\\; P_M = 30$', '$Q_M = 25,\\; P_M = 25$', '$Q_M = 30,\\; P_M = 20$'],
+          answer: 1,
+          explanation: '$MR = 50 - 2Q = 10 \\Rightarrow Q_M = 20$, lalu $P_M = 50 - 20 = 30$.'
+        }
+      },
+      {
+        id: 'b13-s2',
+        label: 'B. Grafik & DWL',
+        title: 'Langkah B: Profit Monopoli & Deadweight Loss',
+        graph: 'monopoly',
+        summaryHtml: `
+          <p>Geser slider <strong>Biaya Marginal ($MC$)</strong> di atas:</p>
+          <ul>
+            <li>Monopolis memproduksi lebih sedikit ($Q_M < Q_C$) dan menjual lebih mahal ($P_M > MC$) dibanding pasar kompetitif.</li>
+            <li><strong>DWL Monopoli (Segitiga Merah):</strong> $$DWL = \\frac{1}{2} (P_M - MC(Q_M))(Q_C - Q_M)$$ dengan $Q_C$ dicari dari $P = MC$.</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Dari soal sebelumnya ($P = 50 - Q$, $MC = 10$, $Q_M = 20$, $P_M = 30$, $Q_C = 40$), berapakah DWL Monopoli?',
+          options: ['$100$', '$200$', '$400$', '$800$'],
+          answer: 1,
+          explanation: '$DWL = \\frac{1}{2} (30 - 10)(40 - 20) = \\frac{1}{2} \\times 20 \\times 20 = 200$.'
+        }
+      },
+      {
+        id: 'b13-s3',
+        label: 'C. Diskriminasi & Lerner',
+        title: 'Langkah C: Indeks Lerner & Diskriminasi Harga 2 Pasar',
+        graph: 'none',
+        summaryHtml: `
+          <p>Dua rumus esai wajib Bab 13:</p>
+          <ul>
+            <li><strong>Indeks Lerner:</strong> $L = \\frac{P - MC}{P} = -\\frac{1}{e_Q}$. Monopolis selalu beroperasi di daerah <strong>elastis ($|e_Q| > 1$)</strong>.</li>
+            <li><strong>Diskriminasi Harga Derajat 3 (2 Pasar):</strong>
+              <br/>Ubah $Q_1(P_1)$ &amp; $Q_2(P_2)$ ke invers $P_1(Q_1)$ &amp; $P_2(Q_2)$, cari $MR_1$ &amp; $MR_2$, lalu set:
+              $$MR_1 = MC \\quad \\text{dan} \\quad MR_2 = MC$$
+              Pasar yang lebih inelastis selalu dikenakan harga lebih tinggi!</li>
+          </ul>
+        `,
+        quiz: {
+          prompt: 'Pada diskriminasi harga derajat 3 dengan 2 pasar terpisah, syarat maksimisasi profit adalah:',
+          options: ['$P_1 = P_2 = MC$', '$MR_1 = MR_2 = MC$', '$Q_1 = Q_2$', '$P_1 = MR_2$'],
+          answer: 1,
+          explanation: 'Monopolis menyamakan penerimaan marginal tiap segmen dengan biaya marginal: $MR_1 = MR_2 = MC$.'
+        }
+      },
+      {
+        id: 'b13-s4',
+        label: 'D. Esai & Latihan',
+        title: 'Langkah D: Klinik Hitungan Esai & Soal Bab 13',
+        graph: 'none',
+        summaryHtml: `
+          <p><strong>Checklist Wajib Esai Bab 13:</strong></p>
+          <ol>
+            <li>Jika fungsi permintaan ditulis $Q = c - dP$, balikkan dulu ke $P = \\frac{c}{d} - \\frac{1}{d}Q$ sebelum mencari $MR$.</li>
+            <li>Jika $TC$ kuadratik (misal $TC = 60 + 70Q + 5Q^2$), turunkan dulu $MC = 70 + 10Q$, lalu set $MR = MC$.</li>
+            <li>Untuk 2 pasar, kerjakan terpisah $MR_1 = MC$ dan $MR_2 = MC$, lalu jumlahkan profit totalnya.</li>
+          </ol>
+        `,
+        quiz: {
+          prompt: 'Monopolis menghadapi $P = 190 - 5Q$ dan $TC = 60 + 70Q + 5Q^2$. Output optimal $Q_M$ adalah:',
+          options: ['$Q_M = 4$', '$Q_M = 6$', '$Q_M = 8$', '$Q_M = 12$'],
+          answer: 1,
+          explanation: '$MR = 190 - 10Q$ dan $MC = 70 + 10Q$. Set $MR = MC \\Rightarrow 20Q = 120 \\Rightarrow Q_M = 6$.'
+        },
+        showRelatedQuestions: true
+      }
+    ]
   }
 ];
 
@@ -325,9 +622,9 @@ function loadMikroProgress(): MikroCourseProgress {
     if (raw) {
       const p = JSON.parse(raw) as Partial<MikroCourseProgress>;
       return {
-        currentPage: typeof p.currentPage === 'number' ? Math.min(MIKRO_PAGES.length - 1, Math.max(0, p.currentPage)) : 0,
-        completedPages: Array.isArray(p.completedPages) ? p.completedPages : [],
-        correctPages: Array.isArray(p.correctPages) ? p.correctPages : [],
+        completedSteps: Array.isArray(p.completedSteps) ? p.completedSteps : [],
+        correctSteps: Array.isArray(p.correctSteps) ? p.correctSteps : [],
+        lastChapterId: typeof p.lastChapterId === 'string' ? p.lastChapterId : null,
         startedAt: typeof p.startedAt === 'number' ? p.startedAt : Date.now(),
         relatedAnswers: p.relatedAnswers && typeof p.relatedAnswers === 'object' ? p.relatedAnswers : {}
       };
@@ -335,7 +632,7 @@ function loadMikroProgress(): MikroCourseProgress {
   } catch {
     // ignore
   }
-  return { currentPage: 0, completedPages: [], correctPages: [], startedAt: Date.now(), relatedAnswers: {} };
+  return { completedSteps: [], correctSteps: [], lastChapterId: null, startedAt: Date.now(), relatedAnswers: {} };
 }
 
 function saveMikroProgress(p: MikroCourseProgress): void {
@@ -350,15 +647,18 @@ export function updateMikroCourseLandingBadge(): void {
   const badge = document.getElementById('lab-mikro-landing-progress');
   if (!badge) return;
   const p = loadMikroProgress();
-  const done = p.completedPages.length;
-  if (done > 0 || p.currentPage > 0) {
-    badge.textContent = `⏳ Lanjutkan Hal. ${p.currentPage + 1}/${MIKRO_PAGES.length} (${done}/${MIKRO_PAGES.length} mini-tes selesai)`;
+  const totalSteps = MIKRO_CHAPTERS.reduce((s, c) => s + c.steps.length, 0);
+  const done = p.completedSteps.length;
+  if (done > 0) {
+    badge.textContent = `⏳ ${done}/${totalSteps} langkah selesai • Pilih Bab & lanjutkan belajar`;
   } else {
-    badge.textContent = `10 Halaman Interaktif • Grafik Live & Klinik Esai (104 Soal Terkait)`;
+    badge.textContent = `6 Bab Step-by-Step (24 Langkah) • Grafik Live & 104 Soal Terkait`;
   }
 }
 
 let progress: MikroCourseProgress = loadMikroProgress();
+let activeChapterIdx: number | null = null;
+let activeStepIdx = 0;
 let s1 = 0;
 let cachedMikroQuestions: Question[] | null = null;
 const relatedIndexMap: Record<string, number> = {};
@@ -376,40 +676,9 @@ async function ensureMikroUasBank(): Promise<Question[]> {
   }
 }
 
-function getRelatedQuestionsForMikroPage(pageId: string, allQs: Question[]): Question[] {
-  const byChap = (ch: string): Question[] => allQs.filter((q) => q.chapterId === ch);
-  const nonEssay = (qs: Question[]): Question[] => qs.filter((q) => q.type !== 'essay');
-  const onlyEssay = (qs: Question[]): Question[] => qs.filter((q) => q.type === 'essay');
-
-  switch (pageId) {
-    case 'm1-prod':
-      return nonEssay(byChap('mik-bab-8')).slice(0, 10);
-    case 'm2-isoquant':
-      return nonEssay(byChap('mik-bab-8')).slice(10);
-    case 'm3-cost':
-      return nonEssay(byChap('mik-bab-9'));
-    case 'm4-profit':
-      return nonEssay(byChap('mik-bab-10'));
-    case 'm5-lrs':
-      return nonEssay(byChap('mik-bab-11'));
-    case 'm6-tax':
-      return nonEssay(byChap('mik-bab-12'));
-    case 'm7-monopoly':
-      return nonEssay(byChap('mik-bab-13')).slice(0, 7);
-    case 'm8-discrim':
-      return nonEssay(byChap('mik-bab-13')).slice(7);
-    case 'm9-essay-a':
-      return onlyEssay(allQs.filter((q) => ['mik-bab-8', 'mik-bab-9', 'mik-bab-10', 'mik-bab-11'].includes(q.chapterId)));
-    case 'm10-essay-b':
-      return onlyEssay(allQs.filter((q) => ['mik-bab-12', 'mik-bab-13'].includes(q.chapterId)));
-    default:
-      return [];
-  }
-}
-
-async function renderRelatedQuestions(pageId: string): Promise<void> {
+async function renderRelatedQuestions(chapterId: string): Promise<void> {
   const allQs = await ensureMikroUasBank();
-  const relQs = getRelatedQuestionsForMikroPage(pageId, allQs);
+  const relQs = allQs.filter((q) => q.chapterId === chapterId);
   const card = getEl('lab-related-card');
   if (!relQs.length) {
     card.classList.add('hidden');
@@ -417,10 +686,10 @@ async function renderRelatedQuestions(pageId: string): Promise<void> {
   }
   card.classList.remove('hidden');
 
-  if (!progress.relatedAnswers[pageId]) {
-    progress.relatedAnswers[pageId] = {};
+  if (!progress.relatedAnswers[chapterId]) {
+    progress.relatedAnswers[chapterId] = {};
   }
-  const pageAns = progress.relatedAnswers[pageId];
+  const pageAns = progress.relatedAnswers[chapterId];
 
   const updateRelatedStats = (): void => {
     const total = relQs.length;
@@ -446,11 +715,11 @@ async function renderRelatedQuestions(pageId: string): Promise<void> {
 
   const listEl = getEl('lab-related-list');
   const letters = ['A', 'B', 'C', 'D', 'E'];
-  let curIdx = relatedIndexMap[pageId] ?? 0;
+  let curIdx = relatedIndexMap[chapterId] ?? 0;
   if (curIdx < 0 || curIdx >= relQs.length) curIdx = 0;
 
   const renderSingleRelated = (): void => {
-    relatedIndexMap[pageId] = curIdx;
+    relatedIndexMap[chapterId] = curIdx;
     const q = relQs[curIdx];
     listEl.innerHTML = '';
 
@@ -569,7 +838,7 @@ async function renderRelatedQuestions(pageId: string): Promise<void> {
       revealBtn.className = 'btn-3d btn-outline btn-sm';
       revealBtn.textContent = '📖 Lihat Pembahasan & Kunci Hitungan';
       const selfWrap = document.createElement('div');
-      selfWrap.className = 'row-inline hidden';
+      selfWrap.className = 'hidden';
       selfWrap.style.display = 'flex';
       selfWrap.style.gap = '8px';
       selfWrap.style.marginTop = '8px';
@@ -643,7 +912,7 @@ async function renderRelatedQuestions(pageId: string): Promise<void> {
   updateRelatedStats();
 }
 
-// ==================== INTERACTIVE SVG GRAPH ENGINE (MIKRO) ====================
+// ==================== INTERACTIVE SVG GRAPH ENGINE ====================
 function renderMikroGraph(kind: MikroGraphKind): void {
   const wrap = getEl('lab-graph-wrap');
   const svg = getEl<SVGSVGElement>('lab-svg-canvas');
@@ -671,7 +940,7 @@ function renderMikroGraph(kind: MikroGraphKind): void {
         <input id="inp-s1" type="range" min="-4" max="5" step="1" value="${s1}" />
       </div>
     `;
-    const L = 5 + s1; // 1 to 10
+    const L = 5 + s1;
     const px = 48 + L * 27;
     const ap = -0.5 * L * L + 5 * L + 2;
     const mp = -1.5 * L * L + 10 * L + 2;
@@ -689,10 +958,7 @@ function renderMikroGraph(kind: MikroGraphKind): void {
       <text x="295" y="165" fill="#2F9E44" font-size="11" font-weight="900">AP</text>
       <text x="235" y="185" fill="#58CC02" font-size="11" font-weight="900">MP</text>
     `;
-    badges.innerHTML = `
-      <span class="lab-badge">L = ${L}</span>
-      <span class="lab-badge">${stage}</span>
-    `;
+    badges.innerHTML = `<span class="lab-badge">L = ${L}</span><span class="lab-badge">${stage}</span>`;
     insight.textContent =
       L === 5
         ? 'Titik Kritis! Di L = 5, MP memotong AP tepat di puncak AP (MP = AP).'
@@ -717,15 +983,12 @@ function renderMikroGraph(kind: MikroGraphKind): void {
       <text x="290" y="175" fill="#58CC02" font-size="11" font-weight="900">Isoquant</text>
       <text x="260" y="203" fill="#2F9E44" font-size="11" font-weight="900">Isocost</text>
     `;
-    badges.innerHTML = `
-      <span class="lab-badge">RTS ≈ ${rts}</span>
-      <span class="lab-badge">${s1 === 0 ? 'Biaya Minimum (RTS = w/v)' : 'Belum Optimal'}</span>
-    `;
+    badges.innerHTML = `<span class="lab-badge">RTS ≈ ${rts}</span><span class="lab-badge">${s1 === 0 ? 'Biaya Minimum (RTS = w/v)' : 'Belum Optimal'}</span>`;
     insight.textContent =
       s1 === 0
         ? 'Titik singgung (tangency): RTS = MP_L/MP_K = w/v → kombinasi input berbiaya paling murah!'
         : s1 > 0
-          ? 'Terlalu banyak L → RTS menurun (Diminishing RTS), lebih murah substitusi ke K.'
+          ? 'Terlalu banyak L → RTS menurun, lebih murah substitusi ke K.'
           : 'Terlalu banyak K → RTS tinggi, lebih murah substitusi ke L.';
   } else if (kind === 'cost') {
     controls.innerHTML = `
@@ -744,10 +1007,7 @@ function renderMikroGraph(kind: MikroGraphKind): void {
       <text x="305" y="${80 + dy}" fill="#2F9E44" font-size="11" font-weight="900">AC</text>
       <text x="305" y="116" fill="#64748B" font-size="11" font-weight="900">AVC</text>
     `;
-    badges.innerHTML = `
-      <span class="lab-badge">MC: Tetap!</span>
-      <span class="lab-badge">AC: ${s1 === 0 ? 'Normal' : s1 > 0 ? 'Naik ↑' : 'Turun ↓'}</span>
-    `;
+    badges.innerHTML = `<span class="lab-badge">MC: Tetap!</span><span class="lab-badge">AC: ${s1 === 0 ? 'Normal' : s1 > 0 ? 'Naik ↑' : 'Turun ↓'}</span>`;
     insight.textContent =
       s1 === 0
         ? 'Perhatikan: MC selalu memotong AC dan AVC tepat di titik minimumnya!'
@@ -806,13 +1066,10 @@ function renderMikroGraph(kind: MikroGraphKind): void {
       <text x="${258 + dx}" y="192" fill="#2F9E44" font-size="11" font-weight="900">D</text>
       <text x="260" y="46" fill="#94A3B8" font-size="10" font-weight="800">SRS</text>
     `;
-    badges.innerHTML = `
-      <span class="lab-badge">Increasing Cost Industry</span>
-      <span class="lab-badge">LRS Miring Positif ↗</span>
-    `;
+    badges.innerHTML = `<span class="lab-badge">Increasing Cost Industry</span><span class="lab-badge">LRS Miring Positif ↗</span>`;
     insight.textContent =
       s1 > 0
-        ? 'Permintaan naik → profit jangka pendek menarik perusahaan baru → harga input naik → keseimbangan jangka panjang di P lebih tinggi sepanjang LRS!'
+        ? 'Permintaan naik → profit jangka pendek menarik perusahaan baru → harga input naik → keseimbangan baru di P lebih tinggi sepanjang LRS!'
         : 'Pada Increasing Cost Industry, kurva LRS menghubungkan titik-titik keseimbangan jangka panjang dan miring ke atas.';
   } else if (kind === 'tax') {
     controls.innerHTML = `
@@ -821,7 +1078,7 @@ function renderMikroGraph(kind: MikroGraphKind): void {
         <input id="inp-s1" type="range" min="-2" max="2" step="1" value="${s1}" />
       </div>
     `;
-    const t = (s1 + 2) * 5; // 0, 5, 10, 15, 20
+    const t = (s1 + 2) * 5;
     const shift = t * 2.2;
     const qtX = 195 - shift * 0.5;
     const pbY = 115 - shift * 0.5;
@@ -840,10 +1097,7 @@ function renderMikroGraph(kind: MikroGraphKind): void {
       <text x="295" y="42" fill="#94A3B8" font-size="11" font-weight="900">S</text>
       ${t > 0 ? `<text x="${qtX + 8}" y="118" fill="#B81D1D" font-size="10" font-weight="900">DWL</text>` : ''}
     `;
-    badges.innerHTML = `
-      <span class="lab-badge">Pajak t = ${t}</span>
-      <span class="lab-badge">DWL ≈ ${dwl}</span>
-    `;
+    badges.innerHTML = `<span class="lab-badge">Pajak t = ${t}</span><span class="lab-badge">DWL ≈ ${dwl}</span>`;
     insight.textContent =
       t === 0
         ? 'Tanpa pajak (t = 0): keseimbangan pasar efisien dan Deadweight Loss = 0.'
@@ -874,10 +1128,7 @@ function renderMikroGraph(kind: MikroGraphKind): void {
       <text x="315" y="${mcY - 5}" fill="#1E293B" font-size="11" font-weight="900">MC</text>
       <text x="${qmX + 6}" y="${mcY - 6}" fill="#B81D1D" font-size="10" font-weight="900">DWL</text>
     `;
-    badges.innerHTML = `
-      <span class="lab-badge">MR = MC → Q_M</span>
-      <span class="lab-badge">P_M > MC (Ada DWL)</span>
-    `;
+    badges.innerHTML = `<span class="lab-badge">MR = MC → Q_M</span><span class="lab-badge">P_M > MC (Ada DWL)</span>`;
     insight.textContent =
       'Monopolis menetapkan Q_M di MR = MC, lalu menarik ke kurva D untuk harga P_M. Area hijau = Profit, segitiga merah = DWL Monopoli!';
   }
@@ -893,42 +1144,132 @@ function renderMikroGraph(kind: MikroGraphKind): void {
   renderMathSafe(insight);
 }
 
-function renderMikroPage(): void {
-  const idx = progress.currentPage;
-  const page = MIKRO_PAGES[idx];
+// ==================== CHAPTER PICKER VIEW ====================
+function renderChapterPicker(): void {
+  activeChapterIdx = null;
+  const totalSteps = MIKRO_CHAPTERS.reduce((s, c) => s + c.steps.length, 0);
+  const doneSteps = progress.completedSteps.length;
+  const pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+
+  getEl('lab-progress-fill').style.width = `${pct}%`;
+  getEl('lab-page-counter').textContent = `${doneSteps}/${totalSteps} step`;
+  getEl('lab-page-pills').innerHTML = '';
+  getEl('lab-page-badge').textContent = '🎛️ KURSUS INTERAKTIF MIKROEKONOMI';
+  getEl('lab-page-title').textContent = 'Pilih Bab untuk Mulai Walkthrough';
+
+  getEl('lab-graph-wrap').classList.add('hidden');
+  getEl('lab-drill-card').classList.add('hidden');
+  getEl('lab-related-card').classList.add('hidden');
+
+  const summaryEl = getEl('lab-page-summary');
+  summaryEl.innerHTML = `
+    <p style="margin-top:0;">Setiap bab dibagi menjadi <strong>4 langkah bertahap (A → B → C → D)</strong>: pahami konsep dasar dulu, cek dengan mini-tes singkat, lanjut ke tahap berikutnya, lalu tuntaskan soal asli bab tersebut!</p>
+    <div id="mikro-ch-picker-list" style="display:flex;flex-direction:column;gap:10px;margin-top:12px;"></div>
+  `;
+
+  const list = document.getElementById('mikro-ch-picker-list')!;
+  MIKRO_CHAPTERS.forEach((ch, cIdx) => {
+    const chDone = ch.steps.filter((st) => progress.completedSteps.includes(st.id)).length;
+    const chPct = Math.round((chDone / ch.steps.length) * 100);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'deck-card accent-green';
+    btn.style.textAlign = 'left';
+    btn.innerHTML = `
+      <div class="deck-card-top">
+        <span class="deck-course-code">${ch.badge}</span>
+        <span class="deck-exam-badge">${chDone === ch.steps.length ? '✓ SELESAI' : `${chDone}/${ch.steps.length}`}</span>
+      </div>
+      <h3 class="deck-title" style="font-size:16px;">${ch.title}</h3>
+      <p class="deck-sub" style="margin-bottom:8px;">${ch.subtitle}</p>
+      <div class="deck-footer-row">
+        <div class="deck-bar"><div class="deck-bar-fill" style="width:${chPct}%"></div></div>
+        <span class="deck-stats-text">${chPct}%</span>
+      </div>
+    `;
+    btn.addEventListener('click', () => {
+      sound.playClick();
+      activeChapterIdx = cIdx;
+      // Jump to first incomplete step, or 0 if all done
+      const firstTodo = ch.steps.findIndex((st) => !progress.completedSteps.includes(st.id));
+      activeStepIdx = firstTodo >= 0 ? firstTodo : 0;
+      progress.lastChapterId = ch.id;
+      saveMikroProgress(progress);
+      renderMikroStep();
+    });
+    list.appendChild(btn);
+  });
+
+  const prevBtn = getEl<HTMLButtonElement>('btn-lab-prev');
+  const nextBtn = getEl<HTMLButtonElement>('btn-lab-next');
+  prevBtn.disabled = true;
+  nextBtn.disabled = false;
+  nextBtn.textContent = '🚀 MULAI BAB 8 →';
+  nextBtn.onclick = () => {
+    sound.playClick();
+    activeChapterIdx = 0;
+    activeStepIdx = 0;
+    renderMikroStep();
+  };
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ==================== STEP-BY-STEP WALKTHROUGH VIEW ====================
+function renderMikroStep(): void {
+  if (activeChapterIdx === null) {
+    renderChapterPicker();
+    return;
+  }
+  const ch = MIKRO_CHAPTERS[activeChapterIdx];
+  const step = ch.steps[activeStepIdx];
   s1 = 0;
   saveMikroProgress(progress);
   updateMikroCourseLandingBadge();
 
-  const pct = Math.round(((idx + 1) / MIKRO_PAGES.length) * 100);
+  const pct = Math.round(((activeStepIdx + 1) / ch.steps.length) * 100);
   getEl('lab-progress-fill').style.width = `${pct}%`;
-  getEl('lab-page-counter').textContent = `Hal. ${idx + 1} / ${MIKRO_PAGES.length}`;
-  getEl('lab-page-badge').textContent = page.badge;
-  getEl('lab-page-title').textContent = page.title;
+  getEl('lab-page-counter').textContent = `Step ${activeStepIdx + 1} / ${ch.steps.length}`;
+  getEl('lab-page-badge').textContent = `${ch.title.toUpperCase()} • ${step.label.toUpperCase()}`;
+  getEl('lab-page-title').textContent = step.title;
 
+  // Step pills + "← Pilih Bab" pill
   const pillsEl = getEl('lab-page-pills');
   pillsEl.innerHTML = '';
-  MIKRO_PAGES.forEach((p, i) => {
+
+  const backChPill = document.createElement('button');
+  backChPill.type = 'button';
+  backChPill.className = 'browse-ch-chip';
+  backChPill.textContent = '📚 Pilih Bab';
+  backChPill.addEventListener('click', () => {
+    sound.playClick();
+    renderChapterPicker();
+  });
+  pillsEl.appendChild(backChPill);
+
+  ch.steps.forEach((st, i) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    const isDone = progress.completedPages.includes(i);
-    btn.className = `browse-ch-chip${i === idx ? ' active' : ''}`;
-    btn.textContent = `${isDone ? '✓ ' : ''}${p.shortTitle}`;
+    const isDone = progress.completedSteps.includes(st.id);
+    btn.className = `browse-ch-chip${i === activeStepIdx ? ' active' : ''}`;
+    btn.textContent = `${isDone ? '✓ ' : ''}${st.label}`;
     btn.addEventListener('click', () => {
       sound.playClick();
-      progress.currentPage = i;
-      renderMikroPage();
+      activeStepIdx = i;
+      renderMikroStep();
     });
     pillsEl.appendChild(btn);
   });
 
-  renderMikroGraph(page.graph);
+  renderMikroGraph(step.graph);
 
   const summaryEl = getEl('lab-page-summary');
-  summaryEl.innerHTML = page.summaryHtml;
+  summaryEl.innerHTML = step.summaryHtml;
   renderMathSafe(summaryEl);
 
-  getEl('lab-drill-prompt').textContent = page.quiz.prompt;
+  const drillCard = getEl('lab-drill-card');
+  drillCard.classList.remove('hidden');
+  getEl('lab-drill-prompt').textContent = step.quiz.prompt;
   const fb = getEl('lab-drill-feedback');
   fb.className = 'lab-drill-feedback hidden';
   fb.textContent = '';
@@ -937,7 +1278,7 @@ function renderMikroPage(): void {
   optsEl.innerHTML = '';
   let answered = false;
 
-  page.quiz.options.forEach((opt, oIdx) => {
+  step.quiz.options.forEach((opt, oIdx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'choice-btn';
@@ -945,48 +1286,84 @@ function renderMikroPage(): void {
     btn.addEventListener('click', () => {
       if (answered) return;
       answered = true;
-      const isRight = oIdx === page.quiz.answer;
+      const isRight = oIdx === step.quiz.answer;
       optsEl.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b, bIdx) => {
         b.disabled = true;
-        if (bIdx === page.quiz.answer) b.classList.add('correct');
+        if (bIdx === step.quiz.answer) b.classList.add('correct');
         else if (bIdx === oIdx && !isRight) b.classList.add('wrong');
       });
 
       if (isRight) sound.playCorrect();
       else sound.playWrong();
 
-      recordAttempt(loadStore(), 'lab-mikro', `lab-${page.id}`, isRight);
+      recordAttempt(loadStore(), 'lab-mikro', `lab-${step.id}`, isRight);
 
-      if (!progress.completedPages.includes(idx)) progress.completedPages.push(idx);
-      if (isRight && !progress.correctPages.includes(idx)) progress.correctPages.push(idx);
+      if (!progress.completedSteps.includes(step.id)) progress.completedSteps.push(step.id);
+      if (isRight && !progress.correctSteps.includes(step.id)) progress.correctSteps.push(step.id);
       saveMikroProgress(progress);
       updateMikroCourseLandingBadge();
 
-      fb.textContent = `${isRight ? '✅ Benar! ' : '❌ Kurang tepat. '}${page.quiz.explanation}`;
+      fb.textContent = `${isRight ? '✅ Benar! ' : '❌ Kurang tepat. '}${step.quiz.explanation}`;
       fb.className = `lab-drill-feedback ${isRight ? 'ok' : 'err'}`;
       renderMathSafe(fb);
     });
     optsEl.appendChild(btn);
   });
 
-  renderMathSafe(getEl('lab-drill-card'));
-  void renderRelatedQuestions(page.id);
+  renderMathSafe(drillCard);
+
+  if (step.showRelatedQuestions) {
+    void renderRelatedQuestions(ch.chapterId);
+  } else {
+    getEl('lab-related-card').classList.add('hidden');
+  }
 
   const prevBtn = getEl<HTMLButtonElement>('btn-lab-prev');
   const nextBtn = getEl<HTMLButtonElement>('btn-lab-next');
-  prevBtn.disabled = idx === 0;
-  nextBtn.textContent = idx === MIKRO_PAGES.length - 1 ? '🎉 SELESAI & SIMPAN' : 'SELANJUTNYA →';
+  prevBtn.disabled = false;
+  prevBtn.textContent = activeStepIdx === 0 ? '← PILIH BAB' : '← SEBELUMNYA';
+  nextBtn.textContent =
+    activeStepIdx < ch.steps.length - 1
+      ? 'LANJUT LANGKAH →'
+      : activeChapterIdx < MIKRO_CHAPTERS.length - 1
+        ? '🎉 BAB BERIKUTNYA →'
+        : '🎉 SELESAI & SIMPAN';
+
+  prevBtn.onclick = () => {
+    sound.playClick();
+    if (activeStepIdx > 0) {
+      activeStepIdx--;
+      renderMikroStep();
+    } else {
+      renderChapterPicker();
+    }
+  };
+
+  nextBtn.onclick = () => {
+    sound.playClick();
+    if (activeStepIdx < ch.steps.length - 1) {
+      activeStepIdx++;
+      renderMikroStep();
+    } else if (activeChapterIdx !== null && activeChapterIdx < MIKRO_CHAPTERS.length - 1) {
+      activeChapterIdx++;
+      activeStepIdx = 0;
+      renderMikroStep();
+    } else {
+      finishMikroCourseAndRecord();
+    }
+  };
+
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function finishMikroCourseAndRecord(): void {
   const wallSec = Math.max(5, Number(((Date.now() - progress.startedAt) / 1000).toFixed(1)));
-  const doneCount = Math.max(1, progress.completedPages.length);
-  const correctCount = progress.correctPages.length;
+  const doneCount = Math.max(1, progress.completedSteps.length);
+  const correctCount = progress.correctSteps.length;
   const rec: SessionRecord = {
     id: `lab-mikro-${Date.now().toString(36)}`,
     deckId: 'mikro1-uas',
-    deckTitle: '🎛️ Kursus Interaktif Mikroekonomi (10 Hal.)',
+    deckTitle: '🎛️ Kursus Interaktif Mikroekonomi (6 Bab)',
     finishedAt: new Date().toISOString(),
     totalQuestions: doneCount,
     correctCount,
@@ -1005,46 +1382,31 @@ function finishMikroCourseAndRecord(): void {
   progress.startedAt = Date.now();
   saveMikroProgress(progress);
   updateMikroCourseLandingBadge();
+  renderChapterPicker();
 }
 
 function bindMikroLabControls(): void {
   getEl('btn-lab-reset-graph').onclick = () => {
+    if (activeChapterIdx === null) return;
     sound.playClick();
     s1 = 0;
-    renderMikroGraph(MIKRO_PAGES[progress.currentPage].graph);
+    renderMikroGraph(MIKRO_CHAPTERS[activeChapterIdx].steps[activeStepIdx].graph);
   };
 
   getEl('btn-lab-reset-related').onclick = () => {
-    const page = MIKRO_PAGES[progress.currentPage];
-    if (!confirm(`Reset progress latihan soal terkait di halaman "${page.shortTitle}"?`)) return;
+    if (activeChapterIdx === null) return;
+    const ch = MIKRO_CHAPTERS[activeChapterIdx];
+    if (!confirm(`Reset progress latihan soal terkait untuk ${ch.title}?`)) return;
     sound.playClick();
-    progress.relatedAnswers[page.id] = {};
-    relatedIndexMap[page.id] = 0;
+    progress.relatedAnswers[ch.chapterId] = {};
+    relatedIndexMap[ch.chapterId] = 0;
     saveMikroProgress(progress);
-    void renderRelatedQuestions(page.id);
-  };
-
-  getEl('btn-lab-prev').onclick = () => {
-    if (progress.currentPage > 0) {
-      sound.playClick();
-      progress.currentPage--;
-      renderMikroPage();
-    }
-  };
-
-  getEl('btn-lab-next').onclick = () => {
-    sound.playClick();
-    if (progress.currentPage < MIKRO_PAGES.length - 1) {
-      progress.currentPage++;
-      renderMikroPage();
-    } else {
-      finishMikroCourseAndRecord();
-    }
+    void renderRelatedQuestions(ch.chapterId);
   };
 }
 
 export function openMikroLabCourse(): void {
   progress = loadMikroProgress();
   bindMikroLabControls();
-  renderMikroPage();
+  renderChapterPicker();
 }

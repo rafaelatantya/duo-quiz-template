@@ -427,9 +427,9 @@ async function renderCoursesScreen(): Promise<void> {
       labMikBtn.className = 'lab-entry-card';
       labMikBtn.innerHTML = `
         <div class="lab-entry-badge">🎛️ KURSUS INTERAKTIF MIKROEKONOMI</div>
-        <div class="lab-entry-title">Belajar 10 Halaman: Produksi, Biaya, Profit, Pajak, Monopoli &amp; Klinik Esai</div>
-        <div class="lab-entry-sub">Grafik interaktif (+ tombol Reset), resep hitungan esai step-by-step, &amp; latihan 104 soal terkait!</div>
-        <div id="lab-mikro-landing-progress" class="lab-entry-progress">10 Halaman Interaktif • Grafik Live &amp; Klinik Esai (104 Soal Terkait)</div>
+        <div class="lab-entry-title">Pilih Bab (Bab 8–13): Walkthrough Step-by-Step A → B → C → D</div>
+        <div class="lab-entry-sub">Belajar bertahap per bab + mini-tes singkat di tiap langkah + grafik interaktif &amp; latihan 104 soal!</div>
+        <div id="lab-mikro-landing-progress" class="lab-entry-progress">6 Bab Step-by-Step (24 Langkah) • Grafik Live &amp; 104 Soal Terkait</div>
       `;
       labMikBtn.addEventListener('click', () => {
         sound.playClick();

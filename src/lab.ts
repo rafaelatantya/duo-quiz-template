@@ -921,6 +921,7 @@ function bindMakroLabControls(): void {
 
 export function openLabCourse(): void {
   progress = loadCourseProgress();
+  getEl('lab-drill-card').classList.remove('hidden');
   bindMakroLabControls();
   renderPage();
 }
