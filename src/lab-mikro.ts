@@ -732,9 +732,9 @@ async function renderRelatedQuestions(chapterId: string): Promise<void> {
     const navBar = document.createElement('div');
     navBar.className = 'lab-rel-nav';
     navBar.innerHTML = `
-      <button type="button" class="btn-collapse-fb" id="btn-rel-prev" ${curIdx === 0 ? 'disabled' : ''}>← Prev</button>
+      <button type="button" class="btn-collapse-fb" id="btn-rel-prev" ${curIdx === 0 ? 'disabled' : ''}>Prev</button>
       <span class="lab-rel-counter">Soal ${curIdx + 1} / ${relQs.length}</span>
-      <button type="button" class="btn-collapse-fb" id="btn-rel-next" ${curIdx >= relQs.length - 1 ? 'disabled' : ''}>Next →</button>
+      <button type="button" class="btn-collapse-fb" id="btn-rel-next" ${curIdx >= relQs.length - 1 ? 'disabled' : ''}>Next</button>
     `;
     listEl.appendChild(navBar);
 
@@ -1281,7 +1281,7 @@ function renderChapterPicker(): void {
   const nextBtn = getEl<HTMLButtonElement>('btn-lab-next');
   prevBtn.disabled = true;
   nextBtn.disabled = false;
-  nextBtn.textContent = '🚀 MULAI BAB 8 →';
+  nextBtn.textContent = 'MULAI BAB 8';
   nextBtn.onclick = () => {
     sound.playClick();
     activeChapterIdx = 0;
@@ -1344,23 +1344,24 @@ function renderActiveStepQuizQuestion(ch: MikroChapterCourse, step: MikroStep): 
   nextBtn.disabled = true;
   nextBtn.textContent =
     stepQuizIdx < stepQuizPool.length - 1
-      ? 'SOAL BERIKUTNYA →'
+      ? 'SOAL BERIKUTNYA'
       : activeStepIdx < ch.steps.length - 1
-        ? 'LANJUT LANGKAH →'
+        ? 'LANJUT LANGKAH'
         : activeChapterIdx !== null && activeChapterIdx < MIKRO_CHAPTERS.length - 1
-          ? '🎉 BAB BERIKUTNYA →'
-          : '🎉 SELESAI & SIMPAN';
+          ? 'BAB BERIKUTNYA'
+          : 'SELESAI & SIMPAN';
 
   prevBtn.disabled = false;
-  prevBtn.textContent = stepQuizIdx === 0 ? '← BACA MATERI' : '← SOAL SEBELUMNYA';
+  prevBtn.textContent = activeStepIdx === 0 ? 'PILIH BAB' : 'SEBELUMNYA';
   prevBtn.onclick = () => {
     sound.playClick();
-    if (stepQuizIdx > 0) {
-      stepQuizIdx--;
-      renderActiveStepQuizQuestion(ch, step);
-    } else {
+    if (activeStepIdx > 0) {
+      activeStepIdx--;
       stepPhase = 'learn';
+      stepQuizIdx = 0;
       renderMikroStep();
+    } else {
+      renderChapterPicker();
     }
   };
 
@@ -1453,7 +1454,7 @@ function renderActiveStepQuizQuestion(ch: MikroChapterCourse, step: MikroStep): 
   };
 
   renderMathSafe(drillCard);
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  drillCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ==================== STEP-BY-STEP WALKTHROUGH VIEW ====================
@@ -1509,21 +1510,21 @@ function renderMikroStep(): void {
   const prevBtn = getEl<HTMLButtonElement>('btn-lab-prev');
   const nextBtn = getEl<HTMLButtonElement>('btn-lab-next');
 
-  if (stepPhase === 'learn') {
-    // PHASE 1: Baca Materi & Grafik dulu
-    renderMikroGraph(step.graph);
-    if (summaryCard) summaryCard.classList.remove('hidden');
-    const summaryEl = getEl('lab-page-summary');
-    summaryEl.innerHTML = step.summaryHtml;
-    renderMathSafe(summaryEl);
+  // Always keep material & graph visible in the same page; only reveal Tes Pemahaman below when clicking LANJUT KE TES
+  renderMikroGraph(step.graph);
+  if (summaryCard) summaryCard.classList.remove('hidden');
+  const summaryEl = getEl('lab-page-summary');
+  summaryEl.innerHTML = step.summaryHtml;
+  renderMathSafe(summaryEl);
 
+  if (stepPhase === 'learn') {
     drillCard.classList.add('hidden');
     getEl('lab-related-card').classList.add('hidden');
 
     prevBtn.disabled = false;
-    prevBtn.textContent = activeStepIdx === 0 ? '← PILIH BAB' : '← SEBELUMNYA';
+    prevBtn.textContent = activeStepIdx === 0 ? 'PILIH BAB' : 'SEBELUMNYA';
     nextBtn.disabled = false;
-    nextBtn.textContent = 'LANJUT KE TES (2–3 SOAL) →';
+    nextBtn.textContent = 'LANJUT KE TES';
 
     prevBtn.onclick = () => {
       sound.playClick();
@@ -1542,12 +1543,13 @@ function renderMikroStep(): void {
       stepQuizPool = await loadStepQuizQuestions(ch.chapterId, activeStepIdx);
       stepQuizIdx = 0;
       stepPhase = 'quiz';
-      renderMikroStep();
+      renderActiveStepQuizQuestion(ch, step);
+      if (step.showRelatedQuestions) {
+        void renderRelatedQuestions(ch.chapterId);
+      }
     };
+    window.scrollTo({ top: 0, behavior: 'instant' });
   } else {
-    // PHASE 2: Kerjakan 2-3 Pertanyaan (Materi disembunyikan biar uji pemahaman)
-    getEl('lab-graph-wrap').classList.add('hidden');
-    if (summaryCard) summaryCard.classList.add('hidden');
     renderActiveStepQuizQuestion(ch, step);
     if (step.showRelatedQuestions) {
       void renderRelatedQuestions(ch.chapterId);
@@ -1555,8 +1557,6 @@ function renderMikroStep(): void {
       getEl('lab-related-card').classList.add('hidden');
     }
   }
-
-  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function finishMikroCourseAndRecord(): void {
