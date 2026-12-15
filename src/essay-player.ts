@@ -103,6 +103,33 @@ function togglePlayback(): void {
 // Mount SVG ONCE per page so CSS transform transitions glide smoothly!
 function mountStageOnce(entry: EssayEntry): void {
   const stage = getEl('ep-anim-stage');
+  const controlsCard = stage.parentElement;
+  const scrubberRow = controlsCard?.querySelector('.ep-scrubber-row') as HTMLElement | null;
+  const controlsRow = controlsCard?.querySelector('.ep-controls-row') as HTMLElement | null;
+  const trailCard = getEl('ep-step-trail').closest('.lab-card') as HTMLElement | null;
+
+  // For Mikro UAS essays, use the real pre-rendered 3b1b Manim MP4 video!
+  if (activeSubject === 'mikro') {
+    const videoUrl = `./assets/videos/${entry.question.id}.mp4`;
+    stage.innerHTML = `
+      <video
+        class="manim-video"
+        src="${videoUrl}"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+    `;
+    if (scrubberRow) scrubberRow.classList.add('hidden');
+    if (controlsRow) controlsRow.classList.add('hidden');
+    if (trailCard) trailCard.classList.add('hidden');
+    return;
+  }
+
+  if (scrubberRow) scrubberRow.classList.remove('hidden');
+  if (controlsRow) controlsRow.classList.remove('hidden');
+  if (trailCard) trailCard.classList.remove('hidden');
+
   if (entry.animKind === 'adas_tight') {
     // Baseline AD: (96, 30) -> (276, 180)  [slope +5/6 in SVG]
     // Baseline SRAS: (96, 180) -> (276, 30) [slope -5/6 in SVG]
