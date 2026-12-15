@@ -661,6 +661,9 @@ export function updateMikroCourseLandingBadge(): void {
 let progress: MikroCourseProgress = loadMikroProgress();
 let activeChapterIdx: number | null = null;
 let activeStepIdx = 0;
+let stepPhase: 'learn' | 'quiz' = 'learn';
+let stepQuizIdx = 0;
+let stepQuizPool: Question[] = [];
 let stepStartedAt = Date.now();
 let s1 = 0;
 let cachedMikroQuestions: Question[] | null = null;
@@ -1230,6 +1233,8 @@ function renderChapterPicker(): void {
   getEl('lab-graph-wrap').classList.add('hidden');
   getEl('lab-drill-card').classList.add('hidden');
   getEl('lab-related-card').classList.add('hidden');
+  const summaryCard = getEl('lab-page-summary').closest('.lab-card') as HTMLElement | null;
+  if (summaryCard) summaryCard.classList.remove('hidden');
 
   const summaryEl = getEl('lab-page-summary');
   summaryEl.innerHTML = `
@@ -1263,6 +1268,8 @@ function renderChapterPicker(): void {
       // Jump to first incomplete step, or 0 if all done
       const firstTodo = ch.steps.findIndex((st) => !progress.completedSteps.includes(st.id));
       activeStepIdx = firstTodo >= 0 ? firstTodo : 0;
+      stepPhase = 'learn';
+      stepQuizIdx = 0;
       progress.lastChapterId = ch.id;
       saveMikroProgress(progress);
       renderMikroStep();
@@ -1279,37 +1286,84 @@ function renderChapterPicker(): void {
     sound.playClick();
     activeChapterIdx = 0;
     activeStepIdx = 0;
+    stepPhase = 'learn';
+    stepQuizIdx = 0;
     renderMikroStep();
   };
 
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-async function renderRealStepMiniQuiz(chapterId: string, stepId: string, stepIdx: number): Promise<void> {
-  const drillCard = getEl('lab-drill-card');
-  const promptEl = getEl('lab-drill-prompt');
-  const optsEl = getEl('lab-drill-options');
-  const fb = getEl('lab-drill-feedback');
-  fb.className = 'lab-drill-feedback hidden';
-  fb.textContent = '';
-  optsEl.innerHTML = '';
-
+async function loadStepQuizQuestions(chapterId: string, stepIdx: number): Promise<Question[]> {
   const allQs = await ensureMikroUasBank();
   const pool = allQs.filter(
     (q) => q.chapterId === chapterId && (q.type === 'single_choice' || q.type === 'true_false')
   );
-  if (!pool.length) {
+  if (!pool.length) return [];
+  // Distribute 2-3 distinct questions per step from different viewpoints across the chapter
+  const perStep = pool.length >= 12 ? 3 : 2;
+  const start = (stepIdx * perStep) % pool.length;
+  const picked: Question[] = [];
+  for (let i = 0; i < Math.min(perStep, pool.length); i++) {
+    picked.push(pool[(start + i) % pool.length]);
+  }
+  return picked;
+}
+
+function renderActiveStepQuizQuestion(ch: MikroChapterCourse, step: MikroStep): void {
+  const drillCard = getEl('lab-drill-card');
+  const promptEl = getEl('lab-drill-prompt');
+  const optsEl = getEl('lab-drill-options');
+  const fb = getEl('lab-drill-feedback');
+  const prevBtn = getEl<HTMLButtonElement>('btn-lab-prev');
+  const nextBtn = getEl<HTMLButtonElement>('btn-lab-next');
+
+  fb.className = 'lab-drill-feedback hidden';
+  fb.textContent = '';
+  optsEl.innerHTML = '';
+
+  const realQ = stepQuizPool[stepQuizIdx];
+  if (!realQ) {
     drillCard.classList.add('hidden');
     return;
   }
 
-  const realQ = pool[stepIdx % pool.length];
-  promptEl.innerHTML = `<span class="pill pill-code" style="margin-right:6px;">#${realQ.id.toUpperCase()}</span>${
-    realQ.context ? `<div class="q-context-box" style="margin:6px 0;">${realQ.context}</div>` : ''
-  }<span>${realQ.prompt}</span>`;
+  drillCard.classList.remove('hidden');
+  getEl('lab-page-counter').textContent = `Tes ${stepQuizIdx + 1} / ${stepQuizPool.length}`;
+  promptEl.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
+      <span class="pill pill-code">#${realQ.id.toUpperCase()}</span>
+      <span class="session-chip">Soal ${stepQuizIdx + 1} dari ${stepQuizPool.length}</span>
+    </div>
+    ${realQ.context ? `<div class="q-context-box" style="margin:6px 0;">${realQ.context}</div>` : ''}
+    <div>${realQ.prompt}</div>
+  `;
 
   let answered = false;
   stepStartedAt = Date.now();
+  nextBtn.disabled = true;
+  nextBtn.textContent =
+    stepQuizIdx < stepQuizPool.length - 1
+      ? 'SOAL BERIKUTNYA →'
+      : activeStepIdx < ch.steps.length - 1
+        ? 'LANJUT LANGKAH →'
+        : activeChapterIdx !== null && activeChapterIdx < MIKRO_CHAPTERS.length - 1
+          ? '🎉 BAB BERIKUTNYA →'
+          : '🎉 SELESAI & SIMPAN';
+
+  prevBtn.disabled = false;
+  prevBtn.textContent = stepQuizIdx === 0 ? '← BACA MATERI' : '← SOAL SEBELUMNYA';
+  prevBtn.onclick = () => {
+    sound.playClick();
+    if (stepQuizIdx > 0) {
+      stepQuizIdx--;
+      renderActiveStepQuizQuestion(ch, step);
+    } else {
+      stepPhase = 'learn';
+      renderMikroStep();
+    }
+  };
+
   const recordStepResult = (isRight: boolean): void => {
     const stepElapsed = Math.min(120, Math.max(0.5, (Date.now() - stepStartedAt) / 1000));
     progress.activeSec = Number(((progress.activeSec || 0) + stepElapsed).toFixed(1));
@@ -1319,14 +1373,17 @@ async function renderRealStepMiniQuiz(chapterId: string, stepId: string, stepIdx
     // Sync directly to global mikro1-uas progress (correctCount, wrongCount, evaluated, XP)
     recordAttempt(loadStore(), 'mikro1-uas', realQ.id, isRight);
 
-    if (!progress.completedSteps.includes(stepId)) progress.completedSteps.push(stepId);
-    if (isRight && !progress.correctSteps.includes(stepId)) progress.correctSteps.push(stepId);
+    if (stepQuizIdx === stepQuizPool.length - 1) {
+      if (!progress.completedSteps.includes(step.id)) progress.completedSteps.push(step.id);
+      if (isRight && !progress.correctSteps.includes(step.id)) progress.correctSteps.push(step.id);
+    }
     saveMikroProgress(progress);
     updateMikroCourseLandingBadge();
 
     fb.textContent = `${isRight ? '✅ Benar! ' : '❌ Kurang tepat. '}${realQ.explanation || ''}`;
     fb.className = `lab-drill-feedback ${isRight ? 'ok' : 'err'}`;
     renderMathSafe(fb);
+    nextBtn.disabled = false;
   };
 
   if (realQ.type === 'single_choice') {
@@ -1374,7 +1431,29 @@ async function renderRealStepMiniQuiz(chapterId: string, stepId: string, stepIdx
     });
   }
 
+  nextBtn.onclick = () => {
+    sound.playClick();
+    if (stepQuizIdx < stepQuizPool.length - 1) {
+      stepQuizIdx++;
+      renderActiveStepQuizQuestion(ch, step);
+    } else if (activeStepIdx < ch.steps.length - 1) {
+      activeStepIdx++;
+      stepPhase = 'learn';
+      stepQuizIdx = 0;
+      renderMikroStep();
+    } else if (activeChapterIdx !== null && activeChapterIdx < MIKRO_CHAPTERS.length - 1) {
+      activeChapterIdx++;
+      activeStepIdx = 0;
+      stepPhase = 'learn';
+      stepQuizIdx = 0;
+      renderMikroStep();
+    } else {
+      finishMikroCourseAndRecord();
+    }
+  };
+
   renderMathSafe(drillCard);
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 // ==================== STEP-BY-STEP WALKTHROUGH VIEW ====================
@@ -1418,61 +1497,64 @@ function renderMikroStep(): void {
     btn.addEventListener('click', () => {
       sound.playClick();
       activeStepIdx = i;
+      stepPhase = 'learn';
+      stepQuizIdx = 0;
       renderMikroStep();
     });
     pillsEl.appendChild(btn);
   });
 
-  renderMikroGraph(step.graph);
-
-  const summaryEl = getEl('lab-page-summary');
-  summaryEl.innerHTML = step.summaryHtml;
-  renderMathSafe(summaryEl);
-
+  const summaryCard = getEl('lab-page-summary').closest('.lab-card') as HTMLElement | null;
   const drillCard = getEl('lab-drill-card');
-  drillCard.classList.remove('hidden');
-  void renderRealStepMiniQuiz(ch.chapterId, step.id, activeStepIdx);
-
-  if (step.showRelatedQuestions) {
-    void renderRelatedQuestions(ch.chapterId);
-  } else {
-    getEl('lab-related-card').classList.add('hidden');
-  }
-
   const prevBtn = getEl<HTMLButtonElement>('btn-lab-prev');
   const nextBtn = getEl<HTMLButtonElement>('btn-lab-next');
-  prevBtn.disabled = false;
-  prevBtn.textContent = activeStepIdx === 0 ? '← PILIH BAB' : '← SEBELUMNYA';
-  nextBtn.textContent =
-    activeStepIdx < ch.steps.length - 1
-      ? 'LANJUT LANGKAH →'
-      : activeChapterIdx < MIKRO_CHAPTERS.length - 1
-        ? '🎉 BAB BERIKUTNYA →'
-        : '🎉 SELESAI & SIMPAN';
 
-  prevBtn.onclick = () => {
-    sound.playClick();
-    if (activeStepIdx > 0) {
-      activeStepIdx--;
-      renderMikroStep();
-    } else {
-      renderChapterPicker();
-    }
-  };
+  if (stepPhase === 'learn') {
+    // PHASE 1: Baca Materi & Grafik dulu
+    renderMikroGraph(step.graph);
+    if (summaryCard) summaryCard.classList.remove('hidden');
+    const summaryEl = getEl('lab-page-summary');
+    summaryEl.innerHTML = step.summaryHtml;
+    renderMathSafe(summaryEl);
 
-  nextBtn.onclick = () => {
-    sound.playClick();
-    if (activeStepIdx < ch.steps.length - 1) {
-      activeStepIdx++;
+    drillCard.classList.add('hidden');
+    getEl('lab-related-card').classList.add('hidden');
+
+    prevBtn.disabled = false;
+    prevBtn.textContent = activeStepIdx === 0 ? '← PILIH BAB' : '← SEBELUMNYA';
+    nextBtn.disabled = false;
+    nextBtn.textContent = 'LANJUT KE TES (2–3 SOAL) →';
+
+    prevBtn.onclick = () => {
+      sound.playClick();
+      if (activeStepIdx > 0) {
+        activeStepIdx--;
+        stepPhase = 'learn';
+        stepQuizIdx = 0;
+        renderMikroStep();
+      } else {
+        renderChapterPicker();
+      }
+    };
+
+    nextBtn.onclick = async () => {
+      sound.playClick();
+      stepQuizPool = await loadStepQuizQuestions(ch.chapterId, activeStepIdx);
+      stepQuizIdx = 0;
+      stepPhase = 'quiz';
       renderMikroStep();
-    } else if (activeChapterIdx !== null && activeChapterIdx < MIKRO_CHAPTERS.length - 1) {
-      activeChapterIdx++;
-      activeStepIdx = 0;
-      renderMikroStep();
+    };
+  } else {
+    // PHASE 2: Kerjakan 2-3 Pertanyaan (Materi disembunyikan biar uji pemahaman)
+    getEl('lab-graph-wrap').classList.add('hidden');
+    if (summaryCard) summaryCard.classList.add('hidden');
+    renderActiveStepQuizQuestion(ch, step);
+    if (step.showRelatedQuestions) {
+      void renderRelatedQuestions(ch.chapterId);
     } else {
-      finishMikroCourseAndRecord();
+      getEl('lab-related-card').classList.add('hidden');
     }
-  };
+  }
 
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
