@@ -169,10 +169,17 @@ function mountStageOnce(entry: EssayEntry): void {
       </svg>
     `;
   } else {
+    // Manim-style dark chalkboard live math stage
     stage.innerHTML = `
-      <div class="ep-formula-stage">
-        <div id="ep-formula-badge" class="ep-stage-badge">Step 1</div>
-        <div id="ep-formula-text" class="ep-stage-text"></div>
+      <div class="manim-stage">
+        <div class="manim-top-row">
+          <span id="ep-formula-badge" class="manim-step-pill">STEP 1 / ${entry.steps.length}</span>
+          <span class="manim-live-tag">● LIVE MATH</span>
+        </div>
+        <div id="ep-manim-board" class="manim-board"></div>
+        <div class="manim-progress-track">
+          <div id="ep-manim-bar" class="manim-progress-fill" style="width: 0%"></div>
+        </div>
       </div>
     `;
   }
@@ -214,11 +221,23 @@ function updateStepAnimation(): void {
     (document.getElementById('ep-dwl') as HTMLElement | null)!.style.opacity = currentStep >= 2 ? '0.32' : '0';
   } else {
     const badge = document.getElementById('ep-formula-badge');
-    const txt = document.getElementById('ep-formula-text');
-    if (badge && txt) {
-      badge.textContent = `Step ${currentStep + 1} dari ${entry.steps.length}`;
-      txt.textContent = entry.steps[currentStep];
-      renderMathSafe(txt);
+    const board = document.getElementById('ep-manim-board');
+    const bar = document.getElementById('ep-manim-bar');
+    if (badge && board) {
+      badge.textContent = `STEP ${currentStep + 1} / ${entry.steps.length}`;
+      if (bar) {
+        bar.style.width = `${Math.round(((currentStep + 1) / entry.steps.length) * 100)}%`;
+      }
+      board.innerHTML = '';
+      // Show previous step (dimmed context) + current step (Manim animated highlight)
+      const startIdx = Math.max(0, currentStep - 1);
+      for (let i = startIdx; i <= currentStep; i++) {
+        const line = document.createElement('div');
+        line.className = i === currentStep ? 'manim-line active' : 'manim-line prev';
+        line.textContent = entry.steps[i];
+        board.appendChild(line);
+      }
+      renderMathSafe(board);
     }
   }
 
@@ -245,6 +264,10 @@ function renderEssayPage(): void {
   getEl('ep-page-counter').textContent = `Esai ${currentPage + 1} / ${list.length}`;
   getEl('ep-progress-fill').style.width = `${Math.round(((currentPage + 1) / list.length) * 100)}%`;
   getEl('ep-course-badge').textContent = `${entry.courseBadge} • #${entry.question.id.toUpperCase()}`;
+
+  const qPromptEl = getEl('ep-question-prompt');
+  qPromptEl.textContent = entry.question.prompt;
+  renderMathSafe(qPromptEl);
 
   // Clean compact dropdown selector instead of 20-chip clutter!
   const sel = getEl<HTMLSelectElement>('ep-page-select');

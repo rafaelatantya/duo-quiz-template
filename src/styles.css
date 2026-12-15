@@ -2663,3 +2663,108 @@ html, body {
     white-space: nowrap;
   }
 }
+
+/* ==================== ESSAY QUESTION CARD & MANIM-STYLE LIVE STAGE ==================== */
+.ep-question-card {
+  border-left: 5px solid var(--duo-green);
+}
+
+.ep-question-prompt {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+@keyframes manimReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.manim-stage {
+  background-color: #0F172A;
+  background-image:
+    linear-gradient(rgba(88, 204, 2, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88, 204, 2, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-radius: 14px;
+  padding: 14px;
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  color: #F8FAFC;
+  border: 2px solid #1E293B;
+}
+
+.manim-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.manim-step-pill {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: #0F172A;
+  background: #FFC800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.manim-live-tag {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #58CC02;
+  letter-spacing: 0.6px;
+}
+
+.manim-board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.manim-line {
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.manim-line.prev {
+  color: #94A3B8;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12.5px;
+}
+
+.manim-line.active {
+  color: #FFFFFF;
+  background: rgba(88, 204, 2, 0.14);
+  border-left: 3px solid #58CC02;
+  animation: manimReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.manim-progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.manim-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #58CC02, #FFC800);
+  transition: width 0.35s ease;
+}
