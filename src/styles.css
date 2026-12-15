@@ -1966,16 +1966,20 @@ html, body {
 
 /* ==================== INTERACTIVE IS-LM LAB ==================== */
 @keyframes labEdgeShimmer {
-  0%, 72% {
-    transform: translateX(-120%);
-    opacity: 0;
-  }
-  82% {
-    opacity: 0.7;
+  0% {
+    transform: translateX(-110%);
   }
   100% {
-    transform: translateX(220%);
-    opacity: 0;
+    transform: translateX(260%);
+  }
+}
+
+@keyframes labAccentPulse {
+  0%, 100% {
+    border-left-color: var(--duo-green);
+  }
+  50% {
+    border-left-color: #2F9E44;
   }
 }
 
@@ -1995,6 +1999,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  animation: labAccentPulse 2.4s ease-in-out infinite;
   transition: border-color 0.15s ease, transform 0.08s ease;
 }
 .lab-entry-card::after {
@@ -2004,8 +2009,8 @@ html, body {
   left: 0;
   width: 45%;
   height: 3px;
-  background: linear-gradient(90deg, transparent, var(--duo-green), transparent);
-  animation: labEdgeShimmer 4.8s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, var(--duo-green), #2F9E44, transparent);
+  animation: labEdgeShimmer 2.4s linear infinite;
   pointer-events: none;
 }
 .lab-entry-card:hover {
