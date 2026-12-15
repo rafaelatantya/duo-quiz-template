@@ -50,7 +50,7 @@ function splitSteps(q: EssayQuestion): string[] {
     .split('\n')
     .map((l) => l.trim())
     .filter(Boolean);
-  const steps = [`🎯 Pahami Soal: ${q.prompt}`];
+  const steps: string[] = [];
   lines.forEach((l) => steps.push(l));
   if (q.sampleAnswer) {
     steps.push(`✅ Jawaban Akhir: ${q.sampleAnswer}`);
@@ -108,18 +108,72 @@ function mountStageOnce(entry: EssayEntry): void {
   const controlsRow = controlsCard?.querySelector('.ep-controls-row') as HTMLElement | null;
   const trailCard = getEl('ep-step-trail').closest('.lab-card') as HTMLElement | null;
 
-  // For Mikro UAS essays, use the real pre-rendered 3b1b Manim MP4 video!
+  // For Mikro UAS essays, use the real pre-rendered 3b1b Manim MP4 video with 480p (default) / 720p HD switcher!
   if (activeSubject === 'mikro') {
-    const videoUrl = `./assets/videos/${entry.question.id}.mp4`;
+    const sdUrl = `./assets/videos/${entry.question.id}.mp4`;
+    const hdUrl = `./assets/videos/hd/${entry.question.id}.mp4`;
     stage.innerHTML = `
       <video
+        id="ep-manim-video"
         class="manim-video"
-        src="${videoUrl}"
+        src="${sdUrl}"
         controls
         playsinline
         preload="metadata"
       ></video>
+      <div class="ep-quality-row">
+        <span class="ep-quality-lbl">Resolusi Video:</span>
+        <div class="ep-quality-pills">
+          <button type="button" class="browse-ch-chip active" data-q="sd">480p (Default)</button>
+          <button type="button" class="browse-ch-chip" data-q="hd">720p HD</button>
+        </div>
+      </div>
+      <details class="extra-filter-details" style="margin-top: 10px;">
+        <summary class="extra-filter-summary">
+          <span>📖 Langkah Pembahasan Teks (${entry.steps.length} langkah)</span>
+          <span class="hint-tag">Lihat</span>
+        </summary>
+        <div id="ep-collapsed-steps" class="ep-step-trail" style="margin-top: 10px;"></div>
+      </details>
     `;
+
+    const videoEl = stage.querySelector<HTMLVideoElement>('#ep-manim-video');
+    stage.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!videoEl) return;
+        const targetQ = btn.dataset.q;
+        const nextSrc = targetQ === 'hd' ? hdUrl : sdUrl;
+        if (videoEl.getAttribute('src') === nextSrc) return;
+        sound.playClick();
+        const curTime = videoEl.currentTime || 0;
+        const wasPlaying = !videoEl.paused;
+        stage.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        videoEl.setAttribute('src', nextSrc);
+        videoEl.load();
+        videoEl.addEventListener(
+          'loadedmetadata',
+          () => {
+            videoEl.currentTime = Math.min(curTime, videoEl.duration || curTime);
+            if (wasPlaying) void videoEl.play();
+          },
+          { once: true }
+        );
+      });
+    });
+
+    const colSteps = stage.querySelector<HTMLElement>('#ep-collapsed-steps');
+    if (colSteps) {
+      entry.steps.forEach((txt, idx) => {
+        const row = document.createElement('div');
+        row.className = 'ep-step-row done';
+        row.innerHTML = `<span class="ep-step-dot">${idx + 1}</span><span>${txt}</span>`;
+        colSteps.appendChild(row);
+      });
+      renderMathSafe(colSteps);
+    }
+
     if (scrubberRow) scrubberRow.classList.add('hidden');
     if (controlsRow) controlsRow.classList.add('hidden');
     if (trailCard) trailCard.classList.add('hidden');

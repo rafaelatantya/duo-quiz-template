@@ -2777,3 +2777,23 @@ html, body {
   aspect-ratio: 16 / 9;
   border: 2px solid #1E293B;
 }
+
+.ep-quality-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.ep-quality-lbl {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.ep-quality-pills {
+  display: flex;
+  gap: 6px;
+}
