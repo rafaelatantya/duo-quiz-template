@@ -1365,10 +1365,12 @@ function appendQuestionCard(
   fb.className = 'lab-drill-feedback hidden';
   card.appendChild(fb);
 
-  let answered = false;
+  let finished = false;
+  let wrongTries = 0;
   stepStartedAt = Date.now();
 
-  const onAnswered = (isRight: boolean): void => {
+  const finishCard = (isRight: boolean): void => {
+    finished = true;
     const stepElapsed = Math.min(120, Math.max(0.5, (Date.now() - stepStartedAt) / 1000));
     progress.activeSec = Number(((progress.activeSec || 0) + stepElapsed).toFixed(1));
     if (isRight) sound.playCorrect();
@@ -1383,7 +1385,7 @@ function appendQuestionCard(
     saveMikroProgress(progress);
     updateMikroCourseLandingBadge();
 
-    fb.textContent = `${isRight ? '✅ Benar! ' : '❌ Kurang tepat. '}${realQ.explanation || ''}`;
+    fb.textContent = `${isRight ? '✅ Benar! ' : '❌ Belum tepat (3× salah). '}${realQ.explanation || ''}`;
     fb.className = `lab-drill-feedback ${isRight ? 'ok' : 'err'}`;
     renderMathSafe(fb);
 
@@ -1416,6 +1418,29 @@ function appendQuestionCard(
     }
   };
 
+  const handleWrongAttempt = (clickedBtn: HTMLButtonElement, revealCorrectFn: () => void): void => {
+    wrongTries++;
+    clickedBtn.disabled = true;
+    clickedBtn.classList.add('wrong');
+    sound.playWrong();
+
+    if (wrongTries === 1) {
+      fb.textContent = '❌ Belum tepat, coba lagi! Pilih jawaban yang lain.';
+      fb.className = 'lab-drill-feedback err';
+    } else if (wrongTries === 2) {
+      const hintText = realQ.hint || 'Perhatikan kembali rumus dan konsep di Inti Materi di atas.';
+      fb.textContent = `💡 Hint (kesempatan terakhir): ${hintText}`;
+      fb.className = 'lab-drill-feedback err';
+      renderMathSafe(fb);
+    } else {
+      optsEl.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b) => {
+        b.disabled = true;
+      });
+      revealCorrectFn();
+      finishCard(false);
+    }
+  };
+
   if (realQ.type === 'single_choice') {
     const letters = ['A', 'B', 'C', 'D', 'E'];
     realQ.options.forEach((opt, oIdx) => {
@@ -1424,15 +1449,21 @@ function appendQuestionCard(
       btn.className = 'choice-btn';
       btn.innerHTML = `<span class="choice-key">${letters[oIdx] || oIdx + 1}</span><span>${opt}</span>`;
       btn.addEventListener('click', () => {
-        if (answered) return;
-        answered = true;
+        if (finished || btn.disabled) return;
         const isRight = oIdx === realQ.answer;
-        optsEl.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b, bIdx) => {
-          b.disabled = true;
-          if (bIdx === realQ.answer) b.classList.add('correct');
-          else if (bIdx === oIdx && !isRight) b.classList.add('wrong');
-        });
-        onAnswered(isRight);
+        if (isRight) {
+          optsEl.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === realQ.answer) b.classList.add('correct');
+          });
+          finishCard(true);
+        } else {
+          handleWrongAttempt(btn, () => {
+            optsEl.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b, bIdx) => {
+              if (bIdx === realQ.answer) b.classList.add('correct');
+            });
+          });
+        }
       });
       optsEl.appendChild(btn);
     });
@@ -1446,16 +1477,22 @@ function appendQuestionCard(
       btn.className = 'choice-btn';
       btn.innerHTML = `<span class="choice-key">${opt.val ? '✓' : '✕'}</span><span>${opt.label}</span>`;
       btn.addEventListener('click', () => {
-        if (answered) return;
-        answered = true;
+        if (finished || btn.disabled) return;
         const isRight = opt.val === realQ.answer;
-        optsEl.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b) => {
-          b.disabled = true;
-          const bIsTrue = b.textContent?.includes('BENAR');
-          if (bIsTrue === realQ.answer) b.classList.add('correct');
-          else if (b === btn && !isRight) b.classList.add('wrong');
-        });
-        onAnswered(isRight);
+        if (isRight) {
+          optsEl.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b) => {
+            b.disabled = true;
+            if (b === btn) b.classList.add('correct');
+          });
+          finishCard(true);
+        } else {
+          handleWrongAttempt(btn, () => {
+            optsEl.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b) => {
+              const bIsTrue = b.textContent?.includes('BENAR');
+              if (bIsTrue === realQ.answer) b.classList.add('correct');
+            });
+          });
+        }
       });
       optsEl.appendChild(btn);
     });
