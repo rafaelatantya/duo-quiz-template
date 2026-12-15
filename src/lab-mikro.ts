@@ -37,6 +37,7 @@ interface MikroCourseProgress {
   correctSteps: string[];
   lastChapterId: string | null;
   startedAt: number;
+  activeSec: number;
   relatedAnswers: Record<string, Record<string, boolean>>;
 }
 
@@ -626,13 +627,14 @@ function loadMikroProgress(): MikroCourseProgress {
         correctSteps: Array.isArray(p.correctSteps) ? p.correctSteps : [],
         lastChapterId: typeof p.lastChapterId === 'string' ? p.lastChapterId : null,
         startedAt: typeof p.startedAt === 'number' ? p.startedAt : Date.now(),
+        activeSec: typeof p.activeSec === 'number' ? p.activeSec : 0,
         relatedAnswers: p.relatedAnswers && typeof p.relatedAnswers === 'object' ? p.relatedAnswers : {}
       };
     }
   } catch {
     // ignore
   }
-  return { completedSteps: [], correctSteps: [], lastChapterId: null, startedAt: Date.now(), relatedAnswers: {} };
+  return { completedSteps: [], correctSteps: [], lastChapterId: null, startedAt: Date.now(), activeSec: 0, relatedAnswers: {} };
 }
 
 function saveMikroProgress(p: MikroCourseProgress): void {
@@ -659,6 +661,7 @@ export function updateMikroCourseLandingBadge(): void {
 let progress: MikroCourseProgress = loadMikroProgress();
 let activeChapterIdx: number | null = null;
 let activeStepIdx = 0;
+let stepStartedAt = Date.now();
 let s1 = 0;
 let cachedMikroQuestions: Question[] | null = null;
 const relatedIndexMap: Record<string, number> = {};
@@ -1306,7 +1309,10 @@ async function renderRealStepMiniQuiz(chapterId: string, stepId: string, stepIdx
   }<span>${realQ.prompt}</span>`;
 
   let answered = false;
+  stepStartedAt = Date.now();
   const recordStepResult = (isRight: boolean): void => {
+    const stepElapsed = Math.min(120, Math.max(0.5, (Date.now() - stepStartedAt) / 1000));
+    progress.activeSec = Number(((progress.activeSec || 0) + stepElapsed).toFixed(1));
     if (isRight) sound.playCorrect();
     else sound.playWrong();
 
@@ -1473,6 +1479,8 @@ function renderMikroStep(): void {
 
 function finishMikroCourseAndRecord(): void {
   const wallSec = Math.max(5, Number(((Date.now() - progress.startedAt) / 1000).toFixed(1)));
+  const activeSec = Math.min(wallSec, Math.max(1, Number((progress.activeSec || 0).toFixed(1))));
+  const idleSec = Number(Math.max(0, wallSec - activeSec).toFixed(1));
   const doneCount = Math.max(1, progress.completedSteps.length);
   const correctCount = progress.correctSteps.length;
   const rec: SessionRecord = {
@@ -1483,10 +1491,10 @@ function finishMikroCourseAndRecord(): void {
     totalQuestions: doneCount,
     correctCount,
     accuracy: Math.round((correctCount / doneCount) * 100),
-    totalDurationSec: wallSec,
+    totalDurationSec: activeSec,
     sessionWallSec: wallSec,
-    idleDurationSec: 0,
-    avgSecPerQuestion: Number((wallSec / doneCount).toFixed(1)),
+    idleDurationSec: idleSec,
+    avgSecPerQuestion: Number((activeSec / doneCount).toFixed(1)),
     byType: {},
     items: []
   };
@@ -1495,6 +1503,7 @@ function finishMikroCourseAndRecord(): void {
   sound.playComplete();
   alert(`🎉 Keren! Kursus Interaktif Mikroekonomi selesai (${correctCount}/${doneCount} mini-tes benar) dan sudah tercatat di Profil & Analisis!`);
   progress.startedAt = Date.now();
+  progress.activeSec = 0;
   saveMikroProgress(progress);
   updateMikroCourseLandingBadge();
   renderChapterPicker();
