@@ -1,21 +1,29 @@
 {
-  "version": "2.5.0",
+  "version": "2.6.0",
   "date": "15 Des 2026",
-  "title": "Update v2.5.0 — Analisis Soal Salah & Filter Baru 🔥",
+  "title": "Update v2.6.0 — Kursus Interaktif Mikroekonomi! 🎛️",
   "items": [
-    "🔥 Halaman Khusus Analisis Soal Paling Sering Salah di Profil — grafik distribusi kesalahan per Bab & per Soal (Top 10), filter mata kuliah, serta tombol 🎯 Latih langsung.",
-    "📊 Tracking Counter Benar & Salah per Soal — setiap soal kini mencatat total berapa kali benar & salah (100% kompatibel dengan progress lama).",
-    "🔄 Sinkronisasi Soal Opsional Materi Interaktif — hasil pengerjaan soal terkait di Kursus Interaktif langsung masuk ke progress global & daftar soal salah/benar.",
-    "⚙️ Filter Tambahan Hitungan / Teori / Keduanya (opsional & terlipat rapi secara default).",
-    "🏷️ Badge versi yang bisa diklik di homepage & tab riwayat versi di dalam pop-up changelog."
+    "🎛️ Kursus Interaktif Mikroekonomi (Pilih Bab 8–13) — walkthrough bertahap A → B → C → D dengan 7 grafik interaktif matematis (Produksi, Isoquant, Biaya, Profit/Shutdown, LRS, Pajak/DWL, & Monopoli).",
+    "📝 Mini-Tes di tiap langkah & Latihan Soal Bab langsung mengambil dari 104 soal asli Mikro UAS (PG, B/S, & Esai) dan otomatis sinkron dengan progress global.",
+    "⬆️ Urutan homepage kini memprioritaskan Teori Mikroekonomi I (UAS & UTS) di bagian atas, diikuti Teori Makroekonomi I di bawah."
   ],
   "releases": [
+    {
+      "version": "2.6.0",
+      "date": "15 Des 2026",
+      "title": "Update v2.6.0 — Kursus Interaktif Mikroekonomi! 🎛️",
+      "items": [
+        "🎛️ Kursus Interaktif Mikroekonomi (Pilih Bab 8–13) — walkthrough bertahap A → B → C → D dengan 7 grafik interaktif matematis (Produksi, Isoquant, Biaya, Profit/Shutdown, LRS, Pajak/DWL, & Monopoli).",
+        "📝 Mini-Tes di tiap langkah & Latihan Soal Bab langsung mengambil dari 104 soal asli Mikro UAS (PG, B/S, & Esai) dan otomatis sinkron dengan progress global.",
+        "⬆️ Urutan homepage kini memprioritaskan Teori Mikroekonomi I (UAS & UTS) di bagian atas, diikuti Teori Makroekonomi I di bawah."
+      ]
+    },
     {
       "version": "2.5.0",
       "date": "15 Des 2026",
       "title": "Update v2.5.0 — Analisis Soal Salah & Filter Baru 🔥",
       "items": [
-        "🔥 Halaman Khusus Analisis Soal Paling Sering Salah di Profil — grafik distribusi kesalahan per Bab & per Soal (Top 10), filter mata kuliah, serta tombol 🎯 Latih langsung.",
+        "🔥 Halaman Khusus Analisis Soal Paling Sering Salah di Profil — grafik distribusi kesalahan per Bab & per Soal (Top 10), mode evaluasi Top 10, serta tombol 🎯 Latih langsung.",
         "📊 Tracking Counter Benar & Salah per Soal (100% backward compatible dengan progress lama).",
         "🔄 Sinkronisasi Soal Opsional Materi Interaktif ke progress global & daftar soal salah/benar.",
         "⚙️ Filter Tambahan Hitungan / Teori / Keduanya (opsional & terlipat rapi secara default).",
