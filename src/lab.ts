@@ -921,6 +921,9 @@ function bindMakroLabControls(): void {
 
 export function openLabCourse(): void {
   progress = loadCourseProgress();
+  document.getElementById('mikro-inline-stack')?.remove();
+  document.querySelector('#screen-lab .bottom-cta-bar')?.classList.remove('hidden');
+  getEl('btn-back-from-lab').onclick = null;
   getEl('lab-drill-card').classList.remove('hidden');
   const summaryCard = getEl('lab-page-summary').closest('.lab-card') as HTMLElement | null;
   if (summaryCard) summaryCard.classList.remove('hidden');

@@ -1,7 +1,7 @@
 import './styles.css';
 import { sound } from './audio';
 import { initLab, openLabCourse, updateCourseLandingBadge } from './lab';
-import { openMikroLabCourse, updateMikroCourseLandingBadge } from './lab-mikro';
+import { handleMikroLabBack, openMikroLabCourse, updateMikroCourseLandingBadge } from './lab-mikro';
 import { initEssayPlayer, openEssayPlayer } from './essay-player';
 import {
   loadStore,
@@ -1727,6 +1727,7 @@ function bindEvents(): void {
 
   getEl('btn-back-from-lab').addEventListener('click', () => {
     sound.playClick();
+    if (handleMikroLabBack()) return;
     void renderCoursesScreen();
   });
 

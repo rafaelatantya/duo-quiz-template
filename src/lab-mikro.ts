@@ -661,8 +661,6 @@ export function updateMikroCourseLandingBadge(): void {
 let progress: MikroCourseProgress = loadMikroProgress();
 let activeChapterIdx: number | null = null;
 let activeStepIdx = 0;
-let stepPhase: 'learn' | 'quiz' = 'learn';
-let stepQuizIdx = 0;
 let stepQuizPool: Question[] = [];
 let stepStartedAt = Date.now();
 let s1 = 0;
@@ -1268,8 +1266,6 @@ function renderChapterPicker(): void {
       // Jump to first incomplete step, or 0 if all done
       const firstTodo = ch.steps.findIndex((st) => !progress.completedSteps.includes(st.id));
       activeStepIdx = firstTodo >= 0 ? firstTodo : 0;
-      stepPhase = 'learn';
-      stepQuizIdx = 0;
       progress.lastChapterId = ch.id;
       saveMikroProgress(progress);
       renderMikroStep();
@@ -1277,19 +1273,13 @@ function renderChapterPicker(): void {
     list.appendChild(btn);
   });
 
-  const prevBtn = getEl<HTMLButtonElement>('btn-lab-prev');
-  const nextBtn = getEl<HTMLButtonElement>('btn-lab-next');
-  prevBtn.disabled = true;
-  nextBtn.disabled = false;
-  nextBtn.textContent = 'MULAI BAB 8';
-  nextBtn.onclick = () => {
-    sound.playClick();
-    activeChapterIdx = 0;
-    activeStepIdx = 0;
-    stepPhase = 'learn';
-    stepQuizIdx = 0;
-    renderMikroStep();
-  };
+  const footer = getLabFooter();
+  if (footer) footer.classList.add('hidden');
+  document.getElementById('mikro-inline-stack')?.remove();
+
+  // Top-left back button goes back to Homepage when on Chapter Picker
+  const backBtn = getEl('btn-back-from-lab');
+  backBtn.onclick = null;
 
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -1310,71 +1300,83 @@ async function loadStepQuizQuestions(chapterId: string, stepIdx: number): Promis
   return picked;
 }
 
-function renderActiveStepQuizQuestion(ch: MikroChapterCourse, step: MikroStep): void {
-  const drillCard = getEl('lab-drill-card');
-  const promptEl = getEl('lab-drill-prompt');
-  const optsEl = getEl('lab-drill-options');
-  const fb = getEl('lab-drill-feedback');
-  const prevBtn = getEl<HTMLButtonElement>('btn-lab-prev');
-  const nextBtn = getEl<HTMLButtonElement>('btn-lab-next');
+function getLabFooter(): HTMLElement | null {
+  return document.querySelector('#screen-lab .bottom-cta-bar');
+}
 
-  fb.className = 'lab-drill-feedback hidden';
-  fb.textContent = '';
-  optsEl.innerHTML = '';
+function appendInlineContinueBtn(container: HTMLElement, label: string, onClick: () => void): HTMLButtonElement {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn-3d btn-green btn-block';
+  btn.style.marginTop = '12px';
+  btn.textContent = label;
+  btn.addEventListener('click', () => {
+    sound.playClick();
+    btn.remove();
+    onClick();
+  });
+  container.appendChild(btn);
+  return btn;
+}
 
-  const realQ = stepQuizPool[stepQuizIdx];
-  if (!realQ) {
-    drillCard.classList.add('hidden');
-    return;
+function appendQuestionCard(
+  container: HTMLElement,
+  ch: MikroChapterCourse,
+  step: MikroStep,
+  qIdx: number
+): void {
+  const realQ = stepQuizPool[qIdx];
+  if (!realQ) return;
+
+  const card = document.createElement('div');
+  card.className = 'lab-card';
+  card.style.marginTop = '12px';
+
+  const head = document.createElement('div');
+  head.style.display = 'flex';
+  head.style.alignItems = 'center';
+  head.style.justifyContent = 'space-between';
+  head.style.gap = '6px';
+  head.style.marginBottom = '8px';
+  head.innerHTML = `
+    <span class="pill pill-code">#${realQ.id.toUpperCase()}</span>
+    <span class="session-chip">Tes ${qIdx + 1} / ${stepQuizPool.length}</span>
+  `;
+  card.appendChild(head);
+
+  if (realQ.context) {
+    const ctx = document.createElement('div');
+    ctx.className = 'q-context-box';
+    ctx.style.marginBottom = '8px';
+    ctx.textContent = realQ.context;
+    card.appendChild(ctx);
   }
 
-  drillCard.classList.remove('hidden');
-  getEl('lab-page-counter').textContent = `Tes ${stepQuizIdx + 1} / ${stepQuizPool.length}`;
-  promptEl.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
-      <span class="pill pill-code">#${realQ.id.toUpperCase()}</span>
-      <span class="session-chip">Soal ${stepQuizIdx + 1} dari ${stepQuizPool.length}</span>
-    </div>
-    ${realQ.context ? `<div class="q-context-box" style="margin:6px 0;">${realQ.context}</div>` : ''}
-    <div>${realQ.prompt}</div>
-  `;
+  const promptEl = document.createElement('p');
+  promptEl.className = 'lab-drill-prompt';
+  promptEl.textContent = realQ.prompt;
+  card.appendChild(promptEl);
+
+  const optsEl = document.createElement('div');
+  optsEl.className = 'answer-area';
+  card.appendChild(optsEl);
+
+  const fb = document.createElement('div');
+  fb.className = 'lab-drill-feedback hidden';
+  card.appendChild(fb);
 
   let answered = false;
   stepStartedAt = Date.now();
-  nextBtn.disabled = true;
-  nextBtn.textContent =
-    stepQuizIdx < stepQuizPool.length - 1
-      ? 'SOAL BERIKUTNYA'
-      : activeStepIdx < ch.steps.length - 1
-        ? 'LANJUT LANGKAH'
-        : activeChapterIdx !== null && activeChapterIdx < MIKRO_CHAPTERS.length - 1
-          ? 'BAB BERIKUTNYA'
-          : 'SELESAI & SIMPAN';
 
-  prevBtn.disabled = false;
-  prevBtn.textContent = activeStepIdx === 0 ? 'PILIH BAB' : 'SEBELUMNYA';
-  prevBtn.onclick = () => {
-    sound.playClick();
-    if (activeStepIdx > 0) {
-      activeStepIdx--;
-      stepPhase = 'learn';
-      stepQuizIdx = 0;
-      renderMikroStep();
-    } else {
-      renderChapterPicker();
-    }
-  };
-
-  const recordStepResult = (isRight: boolean): void => {
+  const onAnswered = (isRight: boolean): void => {
     const stepElapsed = Math.min(120, Math.max(0.5, (Date.now() - stepStartedAt) / 1000));
     progress.activeSec = Number(((progress.activeSec || 0) + stepElapsed).toFixed(1));
     if (isRight) sound.playCorrect();
     else sound.playWrong();
 
-    // Sync directly to global mikro1-uas progress (correctCount, wrongCount, evaluated, XP)
     recordAttempt(loadStore(), 'mikro1-uas', realQ.id, isRight);
 
-    if (stepQuizIdx === stepQuizPool.length - 1) {
+    if (qIdx === stepQuizPool.length - 1) {
       if (!progress.completedSteps.includes(step.id)) progress.completedSteps.push(step.id);
       if (isRight && !progress.correctSteps.includes(step.id)) progress.correctSteps.push(step.id);
     }
@@ -1384,7 +1386,34 @@ function renderActiveStepQuizQuestion(ch: MikroChapterCourse, step: MikroStep): 
     fb.textContent = `${isRight ? '✅ Benar! ' : '❌ Kurang tepat. '}${realQ.explanation || ''}`;
     fb.className = `lab-drill-feedback ${isRight ? 'ok' : 'err'}`;
     renderMathSafe(fb);
-    nextBtn.disabled = false;
+
+    if (qIdx < stepQuizPool.length - 1) {
+      appendInlineContinueBtn(card, 'LANJUTKAN', () => {
+        appendQuestionCard(container, ch, step, qIdx + 1);
+      });
+    } else {
+      if (step.showRelatedQuestions) {
+        void renderRelatedQuestions(ch.chapterId);
+      }
+      const nextLabel =
+        activeStepIdx < ch.steps.length - 1
+          ? 'LANJUTKAN KE LANGKAH BERIKUTNYA'
+          : activeChapterIdx !== null && activeChapterIdx < MIKRO_CHAPTERS.length - 1
+            ? 'LANJUTKAN KE BAB BERIKUTNYA'
+            : 'SELESAI & SIMPAN';
+      appendInlineContinueBtn(card, nextLabel, () => {
+        if (activeStepIdx < ch.steps.length - 1) {
+          activeStepIdx++;
+          renderMikroStep();
+        } else if (activeChapterIdx !== null && activeChapterIdx < MIKRO_CHAPTERS.length - 1) {
+          activeChapterIdx++;
+          activeStepIdx = 0;
+          renderMikroStep();
+        } else {
+          finishMikroCourseAndRecord();
+        }
+      });
+    }
   };
 
   if (realQ.type === 'single_choice') {
@@ -1403,7 +1432,7 @@ function renderActiveStepQuizQuestion(ch: MikroChapterCourse, step: MikroStep): 
           if (bIdx === realQ.answer) b.classList.add('correct');
           else if (bIdx === oIdx && !isRight) b.classList.add('wrong');
         });
-        recordStepResult(isRight);
+        onAnswered(isRight);
       });
       optsEl.appendChild(btn);
     });
@@ -1426,35 +1455,15 @@ function renderActiveStepQuizQuestion(ch: MikroChapterCourse, step: MikroStep): 
           if (bIsTrue === realQ.answer) b.classList.add('correct');
           else if (b === btn && !isRight) b.classList.add('wrong');
         });
-        recordStepResult(isRight);
+        onAnswered(isRight);
       });
       optsEl.appendChild(btn);
     });
   }
 
-  nextBtn.onclick = () => {
-    sound.playClick();
-    if (stepQuizIdx < stepQuizPool.length - 1) {
-      stepQuizIdx++;
-      renderActiveStepQuizQuestion(ch, step);
-    } else if (activeStepIdx < ch.steps.length - 1) {
-      activeStepIdx++;
-      stepPhase = 'learn';
-      stepQuizIdx = 0;
-      renderMikroStep();
-    } else if (activeChapterIdx !== null && activeChapterIdx < MIKRO_CHAPTERS.length - 1) {
-      activeChapterIdx++;
-      activeStepIdx = 0;
-      stepPhase = 'learn';
-      stepQuizIdx = 0;
-      renderMikroStep();
-    } else {
-      finishMikroCourseAndRecord();
-    }
-  };
-
-  renderMathSafe(drillCard);
-  drillCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  container.appendChild(card);
+  renderMathSafe(card);
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ==================== STEP-BY-STEP WALKTHROUGH VIEW ====================
@@ -1475,19 +1484,11 @@ function renderMikroStep(): void {
   getEl('lab-page-badge').textContent = `${ch.title.toUpperCase()} • ${step.label.toUpperCase()}`;
   getEl('lab-page-title').textContent = step.title;
 
-  // Step pills + "← Pilih Bab" pill
+  // Step pills (use top-left ← back button to return to Pilih Bab)
   const pillsEl = getEl('lab-page-pills');
   pillsEl.innerHTML = '';
 
-  const backChPill = document.createElement('button');
-  backChPill.type = 'button';
-  backChPill.className = 'browse-ch-chip';
-  backChPill.textContent = '📚 Pilih Bab';
-  backChPill.addEventListener('click', () => {
-    sound.playClick();
-    renderChapterPicker();
-  });
-  pillsEl.appendChild(backChPill);
+  // Top-left ← back button is handled cleanly via handleMikroLabBack() in main.ts
 
   ch.steps.forEach((st, i) => {
     const btn = document.createElement('button');
@@ -1498,65 +1499,39 @@ function renderMikroStep(): void {
     btn.addEventListener('click', () => {
       sound.playClick();
       activeStepIdx = i;
-      stepPhase = 'learn';
-      stepQuizIdx = 0;
       renderMikroStep();
     });
     pillsEl.appendChild(btn);
   });
 
+  const footer = getLabFooter();
+  if (footer) footer.classList.add('hidden');
+
   const summaryCard = getEl('lab-page-summary').closest('.lab-card') as HTMLElement | null;
   const drillCard = getEl('lab-drill-card');
-  const prevBtn = getEl<HTMLButtonElement>('btn-lab-prev');
-  const nextBtn = getEl<HTMLButtonElement>('btn-lab-next');
+  drillCard.classList.add('hidden');
+  getEl('lab-related-card').classList.add('hidden');
 
-  // Always keep material & graph visible in the same page; only reveal Tes Pemahaman below when clicking LANJUT KE TES
   renderMikroGraph(step.graph);
   if (summaryCard) summaryCard.classList.remove('hidden');
   const summaryEl = getEl('lab-page-summary');
   summaryEl.innerHTML = step.summaryHtml;
   renderMathSafe(summaryEl);
 
-  if (stepPhase === 'learn') {
-    drillCard.classList.add('hidden');
-    getEl('lab-related-card').classList.add('hidden');
-
-    prevBtn.disabled = false;
-    prevBtn.textContent = activeStepIdx === 0 ? 'PILIH BAB' : 'SEBELUMNYA';
-    nextBtn.disabled = false;
-    nextBtn.textContent = 'LANJUT KE TES';
-
-    prevBtn.onclick = () => {
-      sound.playClick();
-      if (activeStepIdx > 0) {
-        activeStepIdx--;
-        stepPhase = 'learn';
-        stepQuizIdx = 0;
-        renderMikroStep();
-      } else {
-        renderChapterPicker();
-      }
-    };
-
-    nextBtn.onclick = async () => {
-      sound.playClick();
-      stepQuizPool = await loadStepQuizQuestions(ch.chapterId, activeStepIdx);
-      stepQuizIdx = 0;
-      stepPhase = 'quiz';
-      renderActiveStepQuizQuestion(ch, step);
-      if (step.showRelatedQuestions) {
-        void renderRelatedQuestions(ch.chapterId);
-      }
-    };
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  } else {
-    renderActiveStepQuizQuestion(ch, step);
-    if (step.showRelatedQuestions) {
-      void renderRelatedQuestions(ch.chapterId);
-    } else {
-      getEl('lab-related-card').classList.add('hidden');
-    }
+  // Create fresh vertical stack container right below Inti Materi
+  document.getElementById('mikro-inline-stack')?.remove();
+  const stack = document.createElement('div');
+  stack.id = 'mikro-inline-stack';
+  if (summaryCard && summaryCard.parentElement) {
+    summaryCard.insertAdjacentElement('afterend', stack);
   }
+
+  appendInlineContinueBtn(stack, 'LANJUTKAN', async () => {
+    stepQuizPool = await loadStepQuizQuestions(ch.chapterId, activeStepIdx);
+    appendQuestionCard(stack, ch, step, 0);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function finishMikroCourseAndRecord(): void {
@@ -1609,6 +1584,14 @@ function bindMikroLabControls(): void {
     saveMikroProgress(progress);
     void renderRelatedQuestions(ch.chapterId);
   };
+}
+
+export function handleMikroLabBack(): boolean {
+  if (activeChapterIdx !== null) {
+    renderChapterPicker();
+    return true;
+  }
+  return false;
 }
 
 export function openMikroLabCourse(): void {
