@@ -442,7 +442,7 @@ const MIKRO_CHAPTERS: MikroChapterCourse[] = [
       {
         id: 'b12-s2',
         label: 'B. Pajak Spesifik',
-        title: 'Langkah B: Pajak Spesifik ($t$) & Tax Incidence',
+        title: 'Langkah B: Pajak Spesifik (t) & Tax Incidence',
         graph: 'none',
         summaryHtml: `
           <p>Pajak spesifik sebesar $t$ per unit menciptakan jarak antara harga pembeli ($P_b$) dan harga penjual ($P_s$):</p>
@@ -912,7 +912,7 @@ async function renderRelatedQuestions(chapterId: string): Promise<void> {
   updateRelatedStats();
 }
 
-// ==================== INTERACTIVE SVG GRAPH ENGINE ====================
+// ==================== INTERACTIVE SVG GRAPH ENGINE (EXACT MATH) ====================
 function renderMikroGraph(kind: MikroGraphKind): void {
   const wrap = getEl('lab-graph-wrap');
   const svg = getEl<SVGSVGElement>('lab-svg-canvas');
@@ -926,211 +926,278 @@ function renderMikroGraph(kind: MikroGraphKind): void {
   }
   wrap.classList.remove('hidden');
 
+  const X0 = 48;
+  const X1 = 336;
+  const Y0 = 208;
+  const Y1 = 22;
+
+  const makeScaler = (xMax: number, yMax: number) => ({
+    tx: (x: number) => X0 + (x / xMax) * (X1 - X0),
+    ty: (y: number) => Y0 - (y / yMax) * (Y0 - Y1)
+  });
+
+  const samplePath = (
+    fn: (x: number) => number,
+    xStart: number,
+    xEnd: number,
+    steps: number,
+    tx: (x: number) => number,
+    ty: (y: number) => number,
+    yMin = 0,
+    yMax = 9999
+  ): string => {
+    const pts: string[] = [];
+    for (let i = 0; i <= steps; i++) {
+      const x = xStart + ((xEnd - xStart) * i) / steps;
+      const y = fn(x);
+      if (!Number.isFinite(y) || y < yMin || y > yMax) continue;
+      pts.push(`${pts.length === 0 ? 'M' : 'L'} ${tx(x).toFixed(1)} ${ty(y).toFixed(1)}`);
+    }
+    return pts.join(' ');
+  };
+
   const baseAxes = (yLabel: string, xLabel: string): string => `
-    <line x1="48" y1="18" x2="48" y2="210" stroke="#777" stroke-width="2" />
-    <line x1="48" y1="210" x2="340" y2="210" stroke="#777" stroke-width="2" />
-    <text x="16" y="118" fill="#555" font-size="11" font-weight="800" transform="rotate(-90 16 118)" text-anchor="middle">${yLabel}</text>
-    <text x="195" y="234" fill="#555" font-size="11" font-weight="800" text-anchor="middle">${xLabel}</text>
+    <line x1="${X0}" y1="${Y1 - 4}" x2="${X0}" y2="${Y0}" stroke="#777" stroke-width="2" />
+    <line x1="${X0}" y1="${Y0}" x2="${X1 + 4}" y2="${Y0}" stroke="#777" stroke-width="2" />
+    <text x="16" y="116" fill="#555" font-size="11" font-weight="800" transform="rotate(-90 16 116)" text-anchor="middle">${yLabel}</text>
+    <text x="192" y="232" fill="#555" font-size="11" font-weight="800" text-anchor="middle">${xLabel}</text>
   `;
 
   if (kind === 'prod') {
+    // q(L) = 15L^2 - L^3 => AP = 15L - L^2 (max 56.25 at L=7.5), MP = 30L - 3L^2 (max 75 at L=5, 0 at L=10)
     controls.innerHTML = `
       <div class="lab-slider-row">
-        <label>Tenaga Kerja ($L$): <strong id="lbl-s1">${(5 + s1).toFixed(0)}</strong></label>
-        <input id="inp-s1" type="range" min="-4" max="5" step="1" value="${s1}" />
+        <label>Tenaga Kerja ($L$): <strong id="lbl-s1">${(7.5 + s1 * 1.25).toFixed(2).replace(/\.00$/, '')}</strong></label>
+        <input id="inp-s1" type="range" min="-4" max="2" step="1" value="${s1}" />
       </div>
     `;
-    const L = 5 + s1;
-    const px = 48 + L * 27;
-    const ap = -0.5 * L * L + 5 * L + 2;
-    const mp = -1.5 * L * L + 10 * L + 2;
-    const yAP = Math.max(24, Math.min(206, 200 - ap * 7.5));
-    const yMP = Math.max(24, Math.min(206, 200 - mp * 7.5));
-    const stage = L < 5 ? 'Tahap I (AP naik)' : mp >= 0 ? 'Tahap II (Rasional!)' : 'Tahap III (MP negatif)';
+    const L = 7.5 + s1 * 1.25; // 2.5 .. 10.0, with 7.5 at s1=0 (exact MP = AP!)
+    const { tx, ty } = makeScaler(11, 82);
+    const apFn = (l: number) => 15 * l - l * l;
+    const mpFn = (l: number) => 30 * l - 3 * l * l;
+    const apVal = apFn(L);
+    const mpVal = mpFn(L);
+    const stage = L < 7.5 ? 'Tahap I (AP naik)' : L <= 10 ? 'Tahap II (Rasional!)' : 'Tahap III (MP < 0)';
 
     svg.innerHTML = `
       ${baseAxes('AP / MP', 'Tenaga Kerja (L)')}
-      <path d="M 75 152 Q 183 60 318 195" fill="none" stroke="#2F9E44" stroke-width="3" />
-      <path d="M 75 128 Q 140 28 240 205" fill="none" stroke="#58CC02" stroke-width="3" />
-      <line x1="${px}" y1="20" x2="${px}" y2="210" stroke="#CBD5E1" stroke-dasharray="4 4" stroke-width="1.5" />
-      <circle cx="${px}" cy="${yAP}" r="5.5" fill="#2F9E44" stroke="#FFF" stroke-width="2" />
-      <circle cx="${px}" cy="${yMP}" r="5.5" fill="#58CC02" stroke="#FFF" stroke-width="2" />
-      <text x="295" y="165" fill="#2F9E44" font-size="11" font-weight="900">AP</text>
-      <text x="235" y="185" fill="#58CC02" font-size="11" font-weight="900">MP</text>
+      <path d="${samplePath(apFn, 0.5, 10.5, 40, tx, ty, 0, 82)}" fill="none" stroke="#2F9E44" stroke-width="3" />
+      <path d="${samplePath(mpFn, 0.5, 10, 40, tx, ty, 0, 82)}" fill="none" stroke="#58CC02" stroke-width="3" />
+      <line x1="${tx(L).toFixed(1)}" y1="${Y1}" x2="${tx(L).toFixed(1)}" y2="${Y0}" stroke="#CBD5E1" stroke-dasharray="4 4" stroke-width="1.5" />
+      <circle cx="${tx(L).toFixed(1)}" cy="${ty(apVal).toFixed(1)}" r="5.5" fill="#2F9E44" stroke="#FFF" stroke-width="2" />
+      <circle cx="${tx(L).toFixed(1)}" cy="${ty(Math.max(0, mpVal)).toFixed(1)}" r="5.5" fill="#58CC02" stroke="#FFF" stroke-width="2" />
+      <text x="${(tx(10.2) + 4).toFixed(1)}" y="${(ty(apFn(10.2)) - 6).toFixed(1)}" fill="#2F9E44" font-size="11" font-weight="900">AP</text>
+      <text x="${(tx(9.2) - 18).toFixed(1)}" y="${(ty(mpFn(9.2)) + 14).toFixed(1)}" fill="#58CC02" font-size="11" font-weight="900">MP</text>
     `;
-    badges.innerHTML = `<span class="lab-badge">L = ${L}</span><span class="lab-badge">${stage}</span>`;
+    badges.innerHTML = `<span class="session-chip">L = ${L}</span><span class="session-chip">${stage}</span>`;
     insight.textContent =
-      L === 5
-        ? 'Titik Kritis! Di L = 5, MP memotong AP tepat di puncak AP (MP = AP).'
-        : mp < 0
-          ? 'Tahap III: MP negatif! Menambah tenaga kerja justru menurunkan total output.'
-          : 'Geser slider L ke L = 5 untuk melihat titik potong MP = AP (awal Tahap II).';
+      Math.abs(L - 7.5) < 0.01
+        ? 'Titik Kritis! Di L = 7.5, kurva MP memotong AP tepat di puncak AP (MP = AP = 56.25).'
+        : Math.abs(L - 10) < 0.01
+          ? 'Di L = 10, MP = 0 (batas akhir Tahap II; TP mencapai maksimum).'
+          : 'Geser slider L ke 7.5 untuk melihat titik potong tepat MP = AP!';
   } else if (kind === 'isoquant') {
+    // Isoquant: K = 36 / L; Isocost tangent at (6, 6): K = 12 - L
     controls.innerHTML = `
       <div class="lab-slider-row">
-        <label>Geser Rasio Input ($L$): <strong id="lbl-s1">${s1 >= 0 ? `+${s1}` : s1}</strong></label>
+        <label>Tenaga Kerja ($L$): <strong id="lbl-s1">${6 + s1 * 1.5}</strong></label>
         <input id="inp-s1" type="range" min="-2" max="2" step="1" value="${s1}" />
       </div>
     `;
-    const Lx = 180 + s1 * 32;
-    const Ky = 115 - s1 * 24 + s1 * s1 * 6;
-    const rts = (1.5 - s1 * 0.45).toFixed(2);
+    const L = 6 + s1 * 1.5; // 3, 4.5, 6, 7.5, 9
+    const K = 36 / L;
+    const rts = (36 / (L * L)).toFixed(2);
+    const { tx, ty } = makeScaler(14, 15);
+    const isoFn = (l: number) => 36 / l;
+    const costFn = (l: number) => 12 - l;
+
     svg.innerHTML = `
       ${baseAxes('Modal (K)', 'Tenaga Kerja (L)')}
-      <path d="M 85 38 Q 145 155 310 185" fill="none" stroke="#58CC02" stroke-width="3" />
-      <line x1="75" y1="55" x2="295" y2="195" stroke="#2F9E44" stroke-width="2.5" stroke-dasharray="6 4" />
-      <circle cx="${Lx}" cy="${Ky}" r="6" fill="#1E293B" stroke="#FFF" stroke-width="2" />
-      <text x="290" y="175" fill="#58CC02" font-size="11" font-weight="900">Isoquant</text>
-      <text x="260" y="203" fill="#2F9E44" font-size="11" font-weight="900">Isocost</text>
+      <path d="${samplePath(isoFn, 2.5, 13, 45, tx, ty, 0, 14.5)}" fill="none" stroke="#58CC02" stroke-width="3" />
+      <path d="${samplePath(costFn, 0.5, 11.5, 20, tx, ty, 0, 14.5)}" fill="none" stroke="#2F9E44" stroke-width="2.5" stroke-dasharray="6 4" />
+      <circle cx="${tx(L).toFixed(1)}" cy="${ty(K).toFixed(1)}" r="6" fill="#1E293B" stroke="#FFF" stroke-width="2" />
+      <text x="${tx(11.4).toFixed(1)}" y="${(ty(isoFn(11.4)) - 8).toFixed(1)}" fill="#58CC02" font-size="11" font-weight="900">Isoquant</text>
+      <text x="${(tx(10.6) - 6).toFixed(1)}" y="${(ty(costFn(10.6)) + 14).toFixed(1)}" fill="#2F9E44" font-size="11" font-weight="900">Isocost</text>
     `;
-    badges.innerHTML = `<span class="lab-badge">RTS ≈ ${rts}</span><span class="lab-badge">${s1 === 0 ? 'Biaya Minimum (RTS = w/v)' : 'Belum Optimal'}</span>`;
+    badges.innerHTML = `<span class="session-chip">RTS = ${rts}</span><span class="session-chip">${s1 === 0 ? 'Biaya Minimum (RTS = 1)' : 'Belum Optimal'}</span>`;
     insight.textContent =
       s1 === 0
-        ? 'Titik singgung (tangency): RTS = MP_L/MP_K = w/v → kombinasi input berbiaya paling murah!'
+        ? 'Titik singgung tepat di (L=6, K=6): RTS = MP_L/MP_K = w/v = 1 → biaya minimum!'
         : s1 > 0
           ? 'Terlalu banyak L → RTS menurun, lebih murah substitusi ke K.'
           : 'Terlalu banyak K → RTS tinggi, lebih murah substitusi ke L.';
   } else if (kind === 'cost') {
+    // TC = FC + 4Q + 0.5Q^2 => MC = 4 + Q, AVC = 4 + 0.5Q, AC = FC/Q + 4 + 0.5Q
+    // Min AC at Q* = sqrt(2*FC), where MC(Q*) = AC(Q*)!
     controls.innerHTML = `
       <div class="lab-slider-row">
-        <label>Biaya Tetap ($FC$): <strong id="lbl-s1">${s1 === 0 ? 'Normal' : s1 > 0 ? 'Naik' : 'Turun'}</strong></label>
+        <label>Biaya Tetap ($FC$): <strong id="lbl-s1">${32 + s1 * 10}</strong></label>
         <input id="inp-s1" type="range" min="-2" max="2" step="1" value="${s1}" />
       </div>
     `;
-    const dy = -s1 * 12;
+    const FC = 32 + s1 * 10; // 12, 22, 32, 42, 52
+    const qMin = Math.sqrt(2 * FC);
+    const mcFn = (q: number) => 4 + q;
+    const avcFn = (q: number) => 4 + 0.5 * q;
+    const acFn = (q: number) => FC / q + 4 + 0.5 * q;
+    const { tx, ty } = makeScaler(16, 22);
+
     svg.innerHTML = `
       ${baseAxes('Biaya / Unit', 'Output (Q)')}
-      <path d="M 80 185 Q 150 175 280 42" fill="none" stroke="#58CC02" stroke-width="3" />
-      <path d="M 75 ${105 + dy} Q 185 ${155 + dy} 310 ${85 + dy}" fill="none" stroke="#2F9E44" stroke-width="3" />
-      <path d="M 80 155 Q 165 182 310 120" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="5 4" />
-      <text x="275" y="36" fill="#58CC02" font-size="11" font-weight="900">MC</text>
-      <text x="305" y="${80 + dy}" fill="#2F9E44" font-size="11" font-weight="900">AC</text>
-      <text x="305" y="116" fill="#64748B" font-size="11" font-weight="900">AVC</text>
+      <path d="${samplePath(mcFn, 0, 15.5, 30, tx, ty, 0, 21.5)}" fill="none" stroke="#58CC02" stroke-width="3" />
+      <path d="${samplePath(acFn, 1.5, 15.5, 45, tx, ty, 0, 21.5)}" fill="none" stroke="#2F9E44" stroke-width="3" />
+      <path d="${samplePath(avcFn, 0, 15.5, 30, tx, ty, 0, 21.5)}" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="5 4" />
+      <circle cx="${tx(qMin).toFixed(1)}" cy="${ty(mcFn(qMin)).toFixed(1)}" r="5.5" fill="#1E293B" stroke="#FFF" stroke-width="2" />
+      <text x="${(tx(14.5) - 18).toFixed(1)}" y="${(ty(mcFn(14.5)) - 6).toFixed(1)}" fill="#58CC02" font-size="11" font-weight="900">MC</text>
+      <text x="${(tx(15.2) - 14).toFixed(1)}" y="${(ty(acFn(15.2)) - 8).toFixed(1)}" fill="#2F9E44" font-size="11" font-weight="900">AC</text>
+      <text x="${(tx(15.2) - 22).toFixed(1)}" y="${(ty(avcFn(15.2)) + 14).toFixed(1)}" fill="#64748B" font-size="11" font-weight="900">AVC</text>
     `;
-    badges.innerHTML = `<span class="lab-badge">MC: Tetap!</span><span class="lab-badge">AC: ${s1 === 0 ? 'Normal' : s1 > 0 ? 'Naik ↑' : 'Turun ↓'}</span>`;
+    badges.innerHTML = `<span class="session-chip">MC: Tetap!</span><span class="session-chip">min AC di Q = ${qMin.toFixed(1)}</span>`;
     insight.textContent =
-      s1 === 0
-        ? 'Perhatikan: MC selalu memotong AC dan AVC tepat di titik minimumnya!'
-        : 'Perubahan Biaya Tetap (FC) menggeser kurva AC, tetapi TIDAK PERNAH menggeser MC maupun AVC!';
+      'Perhatikan titik hitam: berapapun nilai FC, kurva MC SELALU memotong AC tepat di titik minimumnya (MC = AC), dan MC/AVC tidak pernah bergeser!';
   } else if (kind === 'profit') {
+    // TC = 32 + 4Q + 0.5Q^2 => MC = 4 + Q, min AC = 12 (Q=8), min AVC = 4
+    const prices = [2, 8, 12, 16, 20];
+    const P = prices[s1 + 2];
     controls.innerHTML = `
       <div class="lab-slider-row">
-        <label>Harga Pasar ($P$): <strong id="lbl-s1">${30 + s1 * 10}</strong></label>
+        <label>Harga Pasar ($P$): <strong id="lbl-s1">${P}</strong></label>
         <input id="inp-s1" type="range" min="-2" max="2" step="1" value="${s1}" />
       </div>
     `;
-    const P = 30 + s1 * 10;
-    const yP = 115 - s1 * 28;
-    const xQ = 195 + s1 * 32;
-    const status = P > 30 ? 'Laba Supernormal (π > 0)' : P === 30 ? 'Breakeven (π = 0)' : P >= 20 ? 'Rugi tapi Tetap Produksi' : 'SHUTDOWN (P < min AVC)!';
-    const pColor = P >= 30 ? '#58CC02' : P >= 20 ? '#D97706' : '#FF4B4B';
+    const mcFn = (q: number) => 4 + q;
+    const acFn = (q: number) => 32 / q + 4 + 0.5 * q;
+    const avcFn = (q: number) => 4 + 0.5 * q;
+    const { tx, ty } = makeScaler(18, 23);
+    const isShutdown = P < 4;
+    const qOpt = isShutdown ? 0 : P - 4;
+    const status = P > 12 ? 'Laba (π > 0)' : P === 12 ? 'Breakeven (π = 0)' : P >= 4 ? 'Rugi, Tetap Produksi' : 'SHUTDOWN (Q = 0)!';
+    const pColor = P >= 12 ? '#58CC02' : P >= 4 ? '#D97706' : '#FF4B4B';
 
     svg.innerHTML = `
       ${baseAxes('Harga / Biaya', 'Output (Q)')}
-      <path d="M 85 185 Q 155 170 295 36" fill="none" stroke="#2F9E44" stroke-width="3" />
-      <path d="M 80 75 Q 195 145 315 80" fill="none" stroke="#64748B" stroke-width="2.5" />
-      <path d="M 85 135 Q 165 168 315 122" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" />
-      <line x1="48" y1="${yP}" x2="335" y2="${yP}" stroke="${pColor}" stroke-width="2.8" />
-      <circle cx="${xQ}" cy="${yP}" r="6" fill="${pColor}" stroke="#FFF" stroke-width="2" />
-      <text x="295" y="34" fill="#2F9E44" font-size="11" font-weight="900">MC</text>
-      <text x="315" y="76" fill="#64748B" font-size="11" font-weight="800">AC</text>
-      <text x="315" y="118" fill="#94A3B8" font-size="11" font-weight="800">AVC</text>
-      <text x="60" y="${yP - 6}" fill="${pColor}" font-size="11" font-weight="900">P = ${P}</text>
+      <path d="${samplePath(mcFn, 0, 17, 30, tx, ty, 0, 22.5)}" fill="none" stroke="#2F9E44" stroke-width="3" />
+      <path d="${samplePath(acFn, 2, 17, 45, tx, ty, 0, 22.5)}" fill="none" stroke="#64748B" stroke-width="2.5" />
+      <path d="${samplePath(avcFn, 0, 17, 30, tx, ty, 0, 22.5)}" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" />
+      <line x1="${X0}" y1="${ty(P).toFixed(1)}" x2="${X1}" y2="${ty(P).toFixed(1)}" stroke="${pColor}" stroke-width="2.6" />
+      <circle cx="${tx(qOpt).toFixed(1)}" cy="${ty(P).toFixed(1)}" r="6" fill="${pColor}" stroke="#FFF" stroke-width="2" />
+      <text x="${(tx(16.2) - 18).toFixed(1)}" y="${(ty(mcFn(16.2)) - 6).toFixed(1)}" fill="#2F9E44" font-size="11" font-weight="900">MC</text>
+      <text x="${(tx(16.8) - 14).toFixed(1)}" y="${(ty(acFn(16.8)) - 8).toFixed(1)}" fill="#64748B" font-size="11" font-weight="800">AC</text>
+      <text x="${(tx(16.8) - 22).toFixed(1)}" y="${(ty(avcFn(16.8)) + 14).toFixed(1)}" fill="#94A3B8" font-size="11" font-weight="800">AVC</text>
+      <text x="${X0 + 8}" y="${(ty(P) - 6).toFixed(1)}" fill="${pColor}" font-size="11" font-weight="900">P = ${P}</text>
     `;
-    badges.innerHTML = `<span class="lab-badge">${status}</span>`;
+    badges.innerHTML = `<span class="session-chip">${status}</span><span class="session-chip">Q* = ${qOpt}</span>`;
     insight.textContent =
-      P < 20
-        ? 'Harga di bawah min AVC → perusahaan tutup usaha jangka pendek (Q = 0) agar rugi tidak melebihi FC.'
-        : P === 30
-          ? 'Titik Breakeven (P = min AC): laba ekonomi nol (normal profit).'
-          : P > 30
-            ? 'P > AC di titik P = MC → perusahaan meraih laba ekonomi positif (π > 0)!'
-            : 'P di antara min AVC dan min AC: rugi, tapi tetap produksi karena masih menutup sebagian FC.';
+      isShutdown
+        ? 'Harga P = 2 di bawah min AVC (4) → Shutdown (Q* = 0) agar rugi tidak melebihi FC.'
+        : P === 12
+          ? 'Titik Breakeven (P = min AC = 12 di Q* = 8): laba ekonomi nol.'
+          : P > 12
+            ? `P = ${P} > AC di titik P = MC (Q* = ${qOpt}) → perusahaan meraih laba positif!`
+            : `P = ${P} di antara min AVC (4) dan min AC (12): rugi, tapi tetap produksi di Q* = ${qOpt}.`;
   } else if (kind === 'lrs') {
+    // LRS: P = 6 + 0.4Q; D: P = (20 + s1*2.4) - 0.8Q; exact eq Q* = (14 + s1*2.4)/1.2
     controls.innerHTML = `
       <div class="lab-slider-row">
         <label>Permintaan Industri ($D$): <strong id="lbl-s1">${s1 >= 0 ? `+${s1}` : s1}</strong></label>
         <input id="inp-s1" type="range" min="-2" max="2" step="1" value="${s1}" />
       </div>
     `;
-    const dx = s1 * 26;
-    const eqX = 195 + dx * 0.7;
-    const eqY = 120 - dx * 0.25;
+    const dInt = 20 + s1 * 2.4;
+    const qEq = (dInt - 6) / 1.2;
+    const pEq = 6 + 0.4 * qEq;
+    const lrsFn = (q: number) => 6 + 0.4 * q;
+    const dFn = (q: number) => dInt - 0.8 * q;
+    const srsFn = (q: number) => pEq + 1.2 * (q - qEq);
+    const { tx, ty } = makeScaler(24, 24);
+
     svg.innerHTML = `
       ${baseAxes('Harga (P)', 'Output Industri (Q)')}
-      <line x1="75" y1="150" x2="315" y2="90" stroke="#58CC02" stroke-width="3" />
-      <line x1="${105 + dx}" y1="45" x2="${265 + dx}" y2="195" stroke="#2F9E44" stroke-width="3" />
-      <line x1="125" y1="190" x2="265" y2="50" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" />
-      <circle cx="${eqX}" cy="${eqY}" r="6" fill="#1E293B" stroke="#FFF" stroke-width="2" />
-      <text x="305" y="84" fill="#58CC02" font-size="11" font-weight="900">LRS</text>
-      <text x="${258 + dx}" y="192" fill="#2F9E44" font-size="11" font-weight="900">D</text>
-      <text x="260" y="46" fill="#94A3B8" font-size="10" font-weight="800">SRS</text>
+      <path d="${samplePath(lrsFn, 1, 22, 20, tx, ty, 0, 23)}" fill="none" stroke="#58CC02" stroke-width="3" />
+      <path d="${samplePath(dFn, 1, 23, 25, tx, ty, 0.5, 23)}" fill="none" stroke="#2F9E44" stroke-width="3" />
+      <path d="${samplePath(srsFn, Math.max(0.5, qEq - 6), Math.min(23, qEq + 6), 20, tx, ty, 0.5, 23)}" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" />
+      <circle cx="${tx(qEq).toFixed(1)}" cy="${ty(pEq).toFixed(1)}" r="6" fill="#1E293B" stroke="#FFF" stroke-width="2" />
+      <text x="${(tx(21.5) - 18).toFixed(1)}" y="${(ty(lrsFn(21.5)) - 8).toFixed(1)}" fill="#58CC02" font-size="11" font-weight="900">LRS</text>
+      <text x="${tx(Math.min(22, (dInt - 2) / 0.8)).toFixed(1)}" y="${(ty(2) - 8).toFixed(1)}" fill="#2F9E44" font-size="11" font-weight="900">D</text>
+      <text x="${(tx(Math.min(22, qEq + 4.5)) + 4).toFixed(1)}" y="${(ty(Math.min(22, srsFn(qEq + 4.5))) + 4).toFixed(1)}" fill="#64748B" font-size="10" font-weight="800">SRS</text>
     `;
-    badges.innerHTML = `<span class="lab-badge">Increasing Cost Industry</span><span class="lab-badge">LRS Miring Positif ↗</span>`;
+    badges.innerHTML = `<span class="session-chip">Increasing Cost</span><span class="session-chip">Q* = ${qEq.toFixed(1)}, P* = ${pEq.toFixed(1)}</span>`;
     insight.textContent =
       s1 > 0
-        ? 'Permintaan naik → profit jangka pendek menarik perusahaan baru → harga input naik → keseimbangan baru di P lebih tinggi sepanjang LRS!'
-        : 'Pada Increasing Cost Industry, kurva LRS menghubungkan titik-titik keseimbangan jangka panjang dan miring ke atas.';
+        ? 'Permintaan naik → SRS bergeser kanan saat perusahaan baru masuk → keseimbangan baru tetap di kurva LRS pada P lebih tinggi!'
+        : 'Pada Increasing Cost Industry, kurva LRS menghubungkan seluruh titik keseimbangan jangka panjang dan miring ke atas.';
   } else if (kind === 'tax') {
+    // D: P = 24 - Q; S: P = 4 + Q => Q*=10, P*=14; S+t: P = 4 + t + Q => Qt = 10 - t/2, Pb = 14 + t/2, Ps = 14 - t/2
+    const t = (s1 + 2) * 2; // 0, 2, 4, 6, 8
     controls.innerHTML = `
       <div class="lab-slider-row">
-        <label>Pajak Spesifik ($t$): <strong id="lbl-s1">${(s1 + 2) * 5}</strong></label>
+        <label>Pajak Spesifik ($t$): <strong id="lbl-s1">${t}</strong></label>
         <input id="inp-s1" type="range" min="-2" max="2" step="1" value="${s1}" />
       </div>
     `;
-    const t = (s1 + 2) * 5;
-    const shift = t * 2.2;
-    const qtX = 195 - shift * 0.5;
-    const pbY = 115 - shift * 0.5;
-    const psY = 115 + shift * 0.5;
-    const dwl = Math.round(0.5 * t * (t * 0.8));
+    const q0 = 10;
+    const p0 = 14;
+    const qt = 10 - t / 2;
+    const pb = 14 + t / 2;
+    const ps = 14 - t / 2;
+    const dwl = (0.5 * t * (q0 - qt)).toFixed(1);
+    const dFn = (q: number) => 24 - q;
+    const sFn = (q: number) => 4 + q;
+    const stFn = (q: number) => 4 + t + q;
+    const { tx, ty } = makeScaler(22, 26);
 
     svg.innerHTML = `
       ${baseAxes('Harga (P)', 'Kuantitas (Q)')}
-      <line x1="85" y1="45" x2="305" y2="185" stroke="#2F9E44" stroke-width="3" />
-      <line x1="85" y1="185" x2="305" y2="45" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="5 4" />
-      ${t > 0 ? `<line x1="85" y1="${185 - shift}" x2="305" y2="${45 - shift}" stroke="#58CC02" stroke-width="3" />` : ''}
-      ${t > 0 ? `<polygon points="${qtX},${pbY} 195,115 ${qtX},${psY}" fill="#FF4B4B" fill-opacity="0.35" stroke="#FF4B4B" stroke-width="1.5" />` : ''}
-      <circle cx="195" cy="115" r="5" fill="#64748B" />
-      ${t > 0 ? `<circle cx="${qtX}" cy="${pbY}" r="5.5" fill="#58CC02" stroke="#FFF" stroke-width="1.5" />` : ''}
-      <text x="295" y="180" fill="#2F9E44" font-size="11" font-weight="900">D</text>
-      <text x="295" y="42" fill="#94A3B8" font-size="11" font-weight="900">S</text>
-      ${t > 0 ? `<text x="${qtX + 8}" y="118" fill="#B81D1D" font-size="10" font-weight="900">DWL</text>` : ''}
+      <path d="${samplePath(dFn, 1, 21, 20, tx, ty, 0, 25)}" fill="none" stroke="#2F9E44" stroke-width="3" />
+      <path d="${samplePath(sFn, 0, 20, 20, tx, ty, 0, 25)}" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="5 4" />
+      ${t > 0 ? `<path d="${samplePath(stFn, 0, 20 - t, 20, tx, ty, 0, 25)}" fill="none" stroke="#58CC02" stroke-width="3" />` : ''}
+      ${t > 0 ? `<polygon points="${tx(qt).toFixed(1)},${ty(pb).toFixed(1)} ${tx(q0).toFixed(1)},${ty(p0).toFixed(1)} ${tx(qt).toFixed(1)},${ty(ps).toFixed(1)}" fill="#FF4B4B" fill-opacity="0.35" stroke="#FF4B4B" stroke-width="1.5" />` : ''}
+      <circle cx="${tx(q0).toFixed(1)}" cy="${ty(p0).toFixed(1)}" r="4.5" fill="#64748B" />
+      ${t > 0 ? `<circle cx="${tx(qt).toFixed(1)}" cy="${ty(pb).toFixed(1)}" r="5.5" fill="#58CC02" stroke="#FFF" stroke-width="1.5" />` : ''}
+      <text x="${(tx(20) - 6).toFixed(1)}" y="${(ty(dFn(20)) - 8).toFixed(1)}" fill="#2F9E44" font-size="11" font-weight="900">D</text>
+      <text x="${(tx(19) - 10).toFixed(1)}" y="${(ty(sFn(19)) + 14).toFixed(1)}" fill="#64748B" font-size="11" font-weight="900">S</text>
+      ${t > 0 ? `<text x="${(tx(19 - t) - 16).toFixed(1)}" y="${(ty(stFn(19 - t)) - 6).toFixed(1)}" fill="#58CC02" font-size="11" font-weight="900">S+t</text>` : ''}
+      ${t > 0 ? `<text x="${(tx(qt) - 34).toFixed(1)}" y="${(ty(p0) + 4).toFixed(1)}" fill="#B81D1D" font-size="10" font-weight="900">DWL</text>` : ''}
     `;
-    badges.innerHTML = `<span class="lab-badge">Pajak t = ${t}</span><span class="lab-badge">DWL ≈ ${dwl}</span>`;
+    badges.innerHTML = `<span class="session-chip">Pajak t = ${t}</span><span class="session-chip">DWL = ${dwl}</span>`;
     insight.textContent =
       t === 0
-        ? 'Tanpa pajak (t = 0): keseimbangan pasar efisien dan Deadweight Loss = 0.'
-        : `Pajak t = ${t} menggeser S ke atas, menurunkan kuantitas, dan menciptakan segitiga merah DWL = ½·t·ΔQ!`;
+        ? 'Tanpa pajak (t = 0): keseimbangan efisien di Q* = 10, P* = 14, dan DWL = 0.'
+        : `Pajak t = ${t} menurunkan Q menjadi ${qt} (P_b = ${pb}, P_s = ${ps}) dan menciptakan segitiga merah DWL = ½·t·ΔQ = ${dwl}!`;
   } else if (kind === 'monopoly') {
+    // D: P = 24 - Q, MR: P = 24 - 2Q, MC = c
+    const c = 8 + s1 * 2; // 4, 6, 8, 10, 12
     controls.innerHTML = `
       <div class="lab-slider-row">
-        <label>Biaya Marginal ($MC$): <strong id="lbl-s1">${15 + s1 * 4}</strong></label>
+        <label>Biaya Marginal ($MC$): <strong id="lbl-s1">${c}</strong></label>
         <input id="inp-s1" type="range" min="-2" max="2" step="1" value="${s1}" />
       </div>
     `;
-    const mcY = 145 - s1 * 18;
-    const qmX = 48 + (mcY - 35) * 0.85;
-    const pmY = 35 + (qmX - 48) * 0.58;
-    const qcX = 48 + (mcY - 35) * 1.72;
+    const qm = (24 - c) / 2;
+    const pm = 24 - qm;
+    const qc = 24 - c;
+    const dwl = (0.5 * (pm - c) * (qc - qm)).toFixed(0);
+    const dFn = (q: number) => 24 - q;
+    const mrFn = (q: number) => 24 - 2 * q;
+    const { tx, ty } = makeScaler(25, 26);
 
     svg.innerHTML = `
       ${baseAxes('Harga / Biaya', 'Output (Q)')}
-      <line x1="48" y1="35" x2="335" y2="202" stroke="#2F9E44" stroke-width="3" />
-      <line x1="48" y1="35" x2="195" y2="205" stroke="#58CC02" stroke-width="2.8" />
-      <line x1="48" y1="${mcY}" x2="335" y2="${mcY}" stroke="#1E293B" stroke-width="2.5" />
-      <polygon points="${qmX},${pmY} ${qcX},${mcY} ${qmX},${mcY}" fill="#FF4B4B" fill-opacity="0.32" stroke="#FF4B4B" stroke-width="1.5" />
-      <rect x="48" y="${pmY}" width="${qmX - 48}" height="${mcY - pmY}" fill="#58CC02" fill-opacity="0.16" />
-      <circle cx="${qmX}" cy="${mcY}" r="5" fill="#58CC02" />
-      <circle cx="${qmX}" cy="${pmY}" r="5.5" fill="#2F9E44" stroke="#FFF" stroke-width="1.5" />
-      <text x="315" y="195" fill="#2F9E44" font-size="11" font-weight="900">D</text>
-      <text x="198" y="202" fill="#58CC02" font-size="11" font-weight="900">MR</text>
-      <text x="315" y="${mcY - 5}" fill="#1E293B" font-size="11" font-weight="900">MC</text>
-      <text x="${qmX + 6}" y="${mcY - 6}" fill="#B81D1D" font-size="10" font-weight="900">DWL</text>
+      <path d="${samplePath(dFn, 0, 23.5, 25, tx, ty, 0, 25)}" fill="none" stroke="#2F9E44" stroke-width="3" />
+      <path d="${samplePath(mrFn, 0, 12, 20, tx, ty, 0, 25)}" fill="none" stroke="#58CC02" stroke-width="2.8" />
+      <line x1="${X0}" y1="${ty(c).toFixed(1)}" x2="${X1}" y2="${ty(c).toFixed(1)}" stroke="#1E293B" stroke-width="2.5" />
+      <rect x="${X0}" y="${ty(pm).toFixed(1)}" width="${(tx(qm) - X0).toFixed(1)}" height="${(ty(c) - ty(pm)).toFixed(1)}" fill="#58CC02" fill-opacity="0.16" />
+      <polygon points="${tx(qm).toFixed(1)},${ty(pm).toFixed(1)} ${tx(qc).toFixed(1)},${ty(c).toFixed(1)} ${tx(qm).toFixed(1)},${ty(c).toFixed(1)}" fill="#FF4B4B" fill-opacity="0.32" stroke="#FF4B4B" stroke-width="1.5" />
+      <circle cx="${tx(qm).toFixed(1)}" cy="${ty(c).toFixed(1)}" r="5" fill="#58CC02" />
+      <circle cx="${tx(qm).toFixed(1)}" cy="${ty(pm).toFixed(1)}" r="5.5" fill="#2F9E44" stroke="#FFF" stroke-width="1.5" />
+      <text x="${(tx(21.5)).toFixed(1)}" y="${(ty(dFn(21.5)) - 10).toFixed(1)}" fill="#2F9E44" font-size="11" font-weight="900">D</text>
+      <text x="${(tx(11.2) - 18).toFixed(1)}" y="${(ty(mrFn(11.2)) - 6).toFixed(1)}" fill="#58CC02" font-size="11" font-weight="900">MR</text>
+      <text x="${(X1 - 22).toFixed(1)}" y="${(ty(c) - 6).toFixed(1)}" fill="#1E293B" font-size="11" font-weight="900">MC</text>
+      <text x="${(tx(qm) + 6).toFixed(1)}" y="${(ty(c) - 6).toFixed(1)}" fill="#B81D1D" font-size="10" font-weight="900">DWL</text>
     `;
-    badges.innerHTML = `<span class="lab-badge">MR = MC → Q_M</span><span class="lab-badge">P_M > MC (Ada DWL)</span>`;
+    badges.innerHTML = `<span class="session-chip">Qₘ = ${qm}, Pₘ = ${pm}</span><span class="session-chip">DWL = ${dwl}</span>`;
     insight.textContent =
-      'Monopolis menetapkan Q_M di MR = MC, lalu menarik ke kurva D untuk harga P_M. Area hijau = Profit, segitiga merah = DWL Monopoli!';
+      `Monopolis menetapkan Qₘ = ${qm} di MR = MC, lalu menarik ke kurva D untuk harga Pₘ = ${pm}. Area hijau = Profit, segitiga merah = DWL (${dwl})!`;
   }
 
   const inp1 = document.getElementById('inp-s1') as HTMLInputElement | null;
