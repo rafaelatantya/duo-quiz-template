@@ -1,6 +1,7 @@
 import './styles.css';
 import { sound } from './audio';
 import { initLab, openLabCourse, updateCourseLandingBadge } from './lab';
+import { openMikroLabCourse, updateMikroCourseLandingBadge } from './lab-mikro';
 import { initEssayPlayer, openEssayPlayer } from './essay-player';
 import {
   loadStore,
@@ -420,6 +421,24 @@ async function renderCoursesScreen(): Promise<void> {
     }
 
     if (deck.id === 'mikro1-uas') {
+      const labMikBtn = document.createElement('button');
+      labMikBtn.type = 'button';
+      labMikBtn.id = 'btn-open-lab-mikro';
+      labMikBtn.className = 'lab-entry-card';
+      labMikBtn.innerHTML = `
+        <div class="lab-entry-badge">🎛️ KURSUS INTERAKTIF MIKROEKONOMI</div>
+        <div class="lab-entry-title">Belajar 10 Halaman: Produksi, Biaya, Profit, Pajak, Monopoli &amp; Klinik Esai</div>
+        <div class="lab-entry-sub">Grafik interaktif (+ tombol Reset), resep hitungan esai step-by-step, &amp; latihan 104 soal terkait!</div>
+        <div id="lab-mikro-landing-progress" class="lab-entry-progress">10 Halaman Interaktif • Grafik Live &amp; Klinik Esai (104 Soal Terkait)</div>
+      `;
+      labMikBtn.addEventListener('click', () => {
+        sound.playClick();
+        showScreen('lab');
+        openMikroLabCourse();
+      });
+      listEl.appendChild(labMikBtn);
+      updateMikroCourseLandingBadge();
+
       const epMikBtn = document.createElement('button');
       epMikBtn.type = 'button';
       epMikBtn.className = 'lab-entry-card';

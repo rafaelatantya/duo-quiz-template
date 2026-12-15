@@ -882,20 +882,15 @@ function finishCourseAndRecord(): void {
   updateCourseLandingBadge();
 }
 
-export function openLabCourse(): void {
-  progress = loadCourseProgress();
-  renderPage();
-}
-
-export function initLab(): void {
-  getEl('btn-lab-reset-graph').addEventListener('click', () => {
+function bindMakroLabControls(): void {
+  getEl('btn-lab-reset-graph').onclick = () => {
     sound.playClick();
     s1 = 0;
     s2 = 0;
     renderGraph(PAGES[progress.currentPage].graph);
-  });
+  };
 
-  getEl('btn-lab-reset-related').addEventListener('click', () => {
+  getEl('btn-lab-reset-related').onclick = () => {
     const page = PAGES[progress.currentPage];
     if (!confirm(`Reset progress latihan soal terkait di halaman "${page.shortTitle}"?`)) return;
     sound.playClick();
@@ -903,17 +898,17 @@ export function initLab(): void {
     relatedIndexMap[page.id] = 0;
     saveCourseProgress(progress);
     void renderRelatedQuestions(page.id);
-  });
+  };
 
-  getEl('btn-lab-prev').addEventListener('click', () => {
+  getEl('btn-lab-prev').onclick = () => {
     if (progress.currentPage > 0) {
       sound.playClick();
       progress.currentPage--;
       renderPage();
     }
-  });
+  };
 
-  getEl('btn-lab-next').addEventListener('click', () => {
+  getEl('btn-lab-next').onclick = () => {
     sound.playClick();
     if (progress.currentPage < PAGES.length - 1) {
       progress.currentPage++;
@@ -921,7 +916,15 @@ export function initLab(): void {
     } else {
       finishCourseAndRecord();
     }
-  });
+  };
+}
 
+export function openLabCourse(): void {
+  progress = loadCourseProgress();
+  bindMakroLabControls();
+  renderPage();
+}
+
+export function initLab(): void {
   updateCourseLandingBadge();
 }
