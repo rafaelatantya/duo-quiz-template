@@ -1215,6 +1215,95 @@ function renderChapterPicker(): void {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+async function renderRealStepMiniQuiz(chapterId: string, stepId: string, stepIdx: number): Promise<void> {
+  const drillCard = getEl('lab-drill-card');
+  const promptEl = getEl('lab-drill-prompt');
+  const optsEl = getEl('lab-drill-options');
+  const fb = getEl('lab-drill-feedback');
+  fb.className = 'lab-drill-feedback hidden';
+  fb.textContent = '';
+  optsEl.innerHTML = '';
+
+  const allQs = await ensureMikroUasBank();
+  const pool = allQs.filter(
+    (q) => q.chapterId === chapterId && (q.type === 'single_choice' || q.type === 'true_false')
+  );
+  if (!pool.length) {
+    drillCard.classList.add('hidden');
+    return;
+  }
+
+  const realQ = pool[stepIdx % pool.length];
+  promptEl.innerHTML = `<span class="pill pill-code" style="margin-right:6px;">#${realQ.id.toUpperCase()}</span>${
+    realQ.context ? `<div class="q-context-box" style="margin:6px 0;">${realQ.context}</div>` : ''
+  }<span>${realQ.prompt}</span>`;
+
+  let answered = false;
+  const recordStepResult = (isRight: boolean): void => {
+    if (isRight) sound.playCorrect();
+    else sound.playWrong();
+
+    // Sync directly to global mikro1-uas progress (correctCount, wrongCount, evaluated, XP)
+    recordAttempt(loadStore(), 'mikro1-uas', realQ.id, isRight);
+
+    if (!progress.completedSteps.includes(stepId)) progress.completedSteps.push(stepId);
+    if (isRight && !progress.correctSteps.includes(stepId)) progress.correctSteps.push(stepId);
+    saveMikroProgress(progress);
+    updateMikroCourseLandingBadge();
+
+    fb.textContent = `${isRight ? '✅ Benar! ' : '❌ Kurang tepat. '}${realQ.explanation || ''}`;
+    fb.className = `lab-drill-feedback ${isRight ? 'ok' : 'err'}`;
+    renderMathSafe(fb);
+  };
+
+  if (realQ.type === 'single_choice') {
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    realQ.options.forEach((opt, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'choice-btn';
+      btn.innerHTML = `<span class="choice-key">${letters[oIdx] || oIdx + 1}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const isRight = oIdx === realQ.answer;
+        optsEl.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b, bIdx) => {
+          b.disabled = true;
+          if (bIdx === realQ.answer) b.classList.add('correct');
+          else if (bIdx === oIdx && !isRight) b.classList.add('wrong');
+        });
+        recordStepResult(isRight);
+      });
+      optsEl.appendChild(btn);
+    });
+  } else if (realQ.type === 'true_false') {
+    [
+      { label: 'BENAR', val: true },
+      { label: 'SALAH', val: false }
+    ].forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'choice-btn';
+      btn.innerHTML = `<span class="choice-key">${opt.val ? '✓' : '✕'}</span><span>${opt.label}</span>`;
+      btn.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const isRight = opt.val === realQ.answer;
+        optsEl.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b) => {
+          b.disabled = true;
+          const bIsTrue = b.textContent?.includes('BENAR');
+          if (bIsTrue === realQ.answer) b.classList.add('correct');
+          else if (b === btn && !isRight) b.classList.add('wrong');
+        });
+        recordStepResult(isRight);
+      });
+      optsEl.appendChild(btn);
+    });
+  }
+
+  renderMathSafe(drillCard);
+}
+
 // ==================== STEP-BY-STEP WALKTHROUGH VIEW ====================
 function renderMikroStep(): void {
   if (activeChapterIdx === null) {
@@ -1269,48 +1358,7 @@ function renderMikroStep(): void {
 
   const drillCard = getEl('lab-drill-card');
   drillCard.classList.remove('hidden');
-  getEl('lab-drill-prompt').textContent = step.quiz.prompt;
-  const fb = getEl('lab-drill-feedback');
-  fb.className = 'lab-drill-feedback hidden';
-  fb.textContent = '';
-
-  const optsEl = getEl('lab-drill-options');
-  optsEl.innerHTML = '';
-  let answered = false;
-
-  step.quiz.options.forEach((opt, oIdx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'choice-btn';
-    btn.innerHTML = `<span class="choice-key">${['A', 'B', 'C', 'D'][oIdx]}</span><span>${opt}</span>`;
-    btn.addEventListener('click', () => {
-      if (answered) return;
-      answered = true;
-      const isRight = oIdx === step.quiz.answer;
-      optsEl.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b, bIdx) => {
-        b.disabled = true;
-        if (bIdx === step.quiz.answer) b.classList.add('correct');
-        else if (bIdx === oIdx && !isRight) b.classList.add('wrong');
-      });
-
-      if (isRight) sound.playCorrect();
-      else sound.playWrong();
-
-      recordAttempt(loadStore(), 'lab-mikro', `lab-${step.id}`, isRight);
-
-      if (!progress.completedSteps.includes(step.id)) progress.completedSteps.push(step.id);
-      if (isRight && !progress.correctSteps.includes(step.id)) progress.correctSteps.push(step.id);
-      saveMikroProgress(progress);
-      updateMikroCourseLandingBadge();
-
-      fb.textContent = `${isRight ? '✅ Benar! ' : '❌ Kurang tepat. '}${step.quiz.explanation}`;
-      fb.className = `lab-drill-feedback ${isRight ? 'ok' : 'err'}`;
-      renderMathSafe(fb);
-    });
-    optsEl.appendChild(btn);
-  });
-
-  renderMathSafe(drillCard);
+  void renderRealStepMiniQuiz(ch.chapterId, step.id, activeStepIdx);
 
   if (step.showRelatedQuestions) {
     void renderRelatedQuestions(ch.chapterId);
