@@ -139,7 +139,7 @@ function mountStageOnce(entry: EssayEntry): void {
           imgUrl
             ? `
           <div style="margin-top: 12px;">
-            <img id="ep-static-graph" src="${imgUrl}" class="feedback-image" style="cursor:zoom-in;" alt="Grafik pembahasan" loading="lazy" />
+            <img id="ep-static-graph" src="${imgUrl}" class="feedback-image" style="cursor:zoom-in;border:none;padding:0;border-radius:8px;" alt="Grafik pembahasan" loading="lazy" />
             <div class="feedback-image-actions" style="margin-top: 8px;">
               <button id="btn-ep-zoom-img" type="button" class="img-action-btn">🔍 Perbesar</button>
               <a class="img-action-btn" href="${imgUrl}" target="_blank" rel="noopener noreferrer">↗ Tab Baru</a>
