@@ -509,6 +509,13 @@ async function openDeck(deckId: string): Promise<void> {
     getEl<HTMLInputElement>('filter-type-tf').checked = true;
     getEl<HTMLInputElement>('filter-type-essay').checked = true;
 
+    if (deck.id === 'mikro1-bocoran') {
+      browseChapterFilter = 'all';
+      getEl<HTMLInputElement>('toggle-browse-answers').checked = false;
+      renderBrowseScreen();
+      return;
+    }
+
     renderHome();
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
@@ -1330,15 +1337,25 @@ function renderBrowseScreen(): void {
         `</div>`;
     }
 
+    const innerAnswerHtml = `
+      ${q.explanation ? `<div>${q.explanation}</div>` : ''}
+      ${q.explanationImage ? `<img src="${q.explanationImage}" class="feedback-image" alt="Grafik penjelasan" loading="lazy" />` : ''}
+      ${q.detailedExplanation ? `<div class="browse-detail-text">${q.detailedExplanation}</div>` : ''}
+    `;
+
     const answerBlockHtml = showAnswers
-      ? `
-        <div class="browse-answer-block">
-          ${q.explanation ? `<div>${q.explanation}</div>` : ''}
-          ${q.explanationImage ? `<img src="${q.explanationImage}" class="feedback-image" alt="Grafik penjelasan" loading="lazy" />` : ''}
-          ${q.detailedExplanation ? `<div class="browse-detail-text">${q.detailedExplanation}</div>` : ''}
-        </div>
-      `
-      : '';
+      ? `<div class="browse-answer-block">${innerAnswerHtml}</div>`
+      : state.activeDeckId === 'mikro1-bocoran'
+        ? `
+          <details class="extra-filter-details" style="margin-top: 10px;">
+            <summary class="extra-filter-summary">
+              <span>📖 Lihat Pembahasan Lengkap &amp; Grafik</span>
+              <span class="hint-tag">Buka</span>
+            </summary>
+            <div class="browse-answer-block" style="margin-top: 10px;">${innerAnswerHtml}</div>
+          </details>
+        `
+        : '';
 
     card.innerHTML = `
       <div class="question-meta">
@@ -1845,6 +1862,12 @@ function bindEvents(): void {
 
   getEl('btn-back-from-browse').addEventListener('click', () => {
     sound.playClick();
+    if (state.activeDeckId === 'mikro1-bocoran') {
+      state.activeDeckId = null;
+      history.replaceState(null, '', window.location.pathname);
+      void renderCoursesScreen();
+      return;
+    }
     renderHome();
   });
 
