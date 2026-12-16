@@ -1,13 +1,23 @@
 {
-  "version": "2.6.0",
-  "date": "15 Des 2026",
-  "title": "Update v2.6.0 — Kursus Interaktif Mikroekonomi! 🎛️",
+  "version": "2.7.0",
+  "date": "16 Des 2026",
+  "title": "Update v2.7.0 — Bocoran UAS Mikro & Video 3Blue1Brown! 🔥",
   "items": [
-    "🎛️ Kursus Interaktif Mikroekonomi (Pilih Bab 8–13) — walkthrough bertahap A → B → C → D dengan 7 grafik interaktif matematis (Produksi, Isoquant, Biaya, Profit/Shutdown, LRS, Pajak/DWL, & Monopoli).",
-    "📝 Mini-Tes di tiap langkah & Latihan Soal Bab langsung mengambil dari 104 soal asli Mikro UAS (PG, B/S, & Esai) dan otomatis sinkron dengan progress global.",
-    "⬆️ Urutan homepage kini memprioritaskan Teori Mikroekonomi I (UAS & UTS) di bagian atas, diikuti Teori Makroekonomi I di bawah."
+    "🔥 Kartu baru Bocoran UAS Mikroekonomi I paling atas — 1 halaman = 1 esai prediksi lengkap (FOC/SOC + TC, World Price PW=30 Impor/CS/PS, & Grafik Inelastis vs Elastis).",
+    "🎬 Video Animasi 3Blue1Brown (Manim MathTex) dengan pemilih resolusi 480p (Default) & 720p HD, plus dropdown Pembahasan Lengkap, Grafik Matplotlib, & Reasoning rapi.",
+    "🏷️ Chips Filter Kelompok Matkul (Semua / Mikroekonomi / Makroekonomi) di homepage — Search Bar tetap berlaku global di semua matkul."
   ],
   "releases": [
+    {
+      "version": "2.7.0",
+      "date": "16 Des 2026",
+      "title": "Update v2.7.0 — Bocoran UAS Mikro & Video 3Blue1Brown! 🔥",
+      "items": [
+        "🔥 Kartu baru Bocoran UAS Mikroekonomi I paling atas — 1 halaman = 1 esai prediksi lengkap (FOC/SOC + TC, World Price PW=30 Impor/CS/PS, & Grafik Inelastis vs Elastis).",
+        "🎬 Video Animasi 3Blue1Brown (Manim MathTex) dengan pemilih resolusi 480p (Default) & 720p HD, plus dropdown Pembahasan Lengkap, Grafik Matplotlib, & Reasoning rapi.",
+        "🏷️ Chips Filter Kelompok Matkul (Semua / Mikroekonomi / Makroekonomi) di homepage — Search Bar tetap berlaku global di semua matkul."
+      ]
+    },
     {
       "version": "2.6.0",
       "date": "15 Des 2026",
