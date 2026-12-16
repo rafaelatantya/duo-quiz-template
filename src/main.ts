@@ -69,6 +69,7 @@ interface AppState {
 
 let questionTimerHandle: number | null = null;
 let browseChapterFilter = 'all';
+let homeSubjectFilter: 'all' | 'mikro' | 'makro' = 'all';
 
 const state: AppState = {
   catalog: null,
@@ -322,7 +323,9 @@ function applyHomeSearchFilter(): void {
 
   cards.forEach((card) => {
     const text = (card.textContent || '').toLowerCase();
-    const match = !q || text.includes(q);
+    const subj = card.dataset.subject || 'all';
+    // Search applies GLOBALLY across all subjects; chips filter only when search is empty
+    const match = q.length > 0 ? text.includes(q) : homeSubjectFilter === 'all' || subj === homeSubjectFilter;
     card.classList.toggle('hidden', !match);
     if (match) visibleCount++;
   });
@@ -365,6 +368,7 @@ async function renderCoursesScreen(): Promise<void> {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = `deck-card accent-${deck.accent || 'green'}`;
+    card.dataset.subject = deck.id.startsWith('mikro') ? 'mikro' : 'makro';
     card.innerHTML = `
       <div class="deck-card-top">
         <span class="deck-course-code">${deck.code} • ${deck.course}</span>
@@ -385,11 +389,30 @@ async function renderCoursesScreen(): Promise<void> {
 
     listEl.appendChild(card);
 
+    if (deck.id === 'mikro1-bocoran') {
+      const epBocBtn = document.createElement('button');
+      epBocBtn.type = 'button';
+      epBocBtn.className = 'lab-entry-card';
+      epBocBtn.dataset.subject = 'mikro';
+      epBocBtn.innerHTML = `
+        <div class="lab-entry-badge">🎬 ANIMASI 3B1B BOCORAN UAS MIKRO</div>
+        <div class="lab-entry-title">Video Manim 3 Esai Prediksi (FOC/SOC, PW=30, Inelastis vs Elastis)</div>
+        <div class="lab-entry-sub">Tonton animasi Manim MathTex (480p / 720p HD) + langkah pembahasan teks!</div>
+      `;
+      epBocBtn.addEventListener('click', () => {
+        sound.playClick();
+        showScreen('essayPlayer');
+        void openEssayPlayer('bocoran');
+      });
+      listEl.appendChild(epBocBtn);
+    }
+
     if (deck.id === 'makro1-uas') {
       const labBtn = document.createElement('button');
       labBtn.type = 'button';
       labBtn.id = 'btn-open-lab';
       labBtn.className = 'lab-entry-card';
+      labBtn.dataset.subject = 'makro';
       labBtn.innerHTML = `
         <div class="lab-entry-badge">🎛️ KURSUS INTERAKTIF MAKROEKONOMI</div>
         <div class="lab-entry-title">Belajar 12 Halaman: IS–LM, Mundell-Fleming, AD–AS &amp; Phillips</div>
@@ -407,6 +430,7 @@ async function renderCoursesScreen(): Promise<void> {
       const epBtn = document.createElement('button');
       epBtn.type = 'button';
       epBtn.className = 'lab-entry-card';
+      epBtn.dataset.subject = 'makro';
       epBtn.innerHTML = `
         <div class="lab-entry-badge">🎬 ANIMASI ESAI MAKROEKONOMI</div>
         <div class="lab-entry-title">Walkthrough Animasi 17 Soal Esai Makro UAS</div>
@@ -425,6 +449,7 @@ async function renderCoursesScreen(): Promise<void> {
       labMikBtn.type = 'button';
       labMikBtn.id = 'btn-open-lab-mikro';
       labMikBtn.className = 'lab-entry-card';
+      labMikBtn.dataset.subject = 'mikro';
       labMikBtn.innerHTML = `
         <div class="lab-entry-badge">🎛️ KURSUS INTERAKTIF MIKROEKONOMI</div>
         <div class="lab-entry-title">Pilih Bab (Bab 8–13): Walkthrough Step-by-Step A → B → C → D</div>
@@ -442,6 +467,7 @@ async function renderCoursesScreen(): Promise<void> {
       const epMikBtn = document.createElement('button');
       epMikBtn.type = 'button';
       epMikBtn.className = 'lab-entry-card';
+      epMikBtn.dataset.subject = 'mikro';
       epMikBtn.innerHTML = `
         <div class="lab-entry-badge">🎬 ANIMASI ESAI MIKROEKONOMI</div>
         <div class="lab-entry-title">Walkthrough Animasi 15 Soal Esai Mikro UAS</div>
@@ -1743,6 +1769,18 @@ function bindEvents(): void {
     searchInput.value = '';
     applyHomeSearchFilter();
     searchInput.focus();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('#home-subject-chips [data-subj]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      sound.playClick();
+      const val = (chip.dataset.subj as 'all' | 'mikro' | 'makro') || 'all';
+      homeSubjectFilter = val;
+      document.querySelectorAll<HTMLButtonElement>('#home-subject-chips [data-subj]').forEach((c) => {
+        c.classList.toggle('active', c === chip);
+      });
+      applyHomeSearchFilter();
+    });
   });
 
   getEl('btn-back-courses').addEventListener('click', () => {

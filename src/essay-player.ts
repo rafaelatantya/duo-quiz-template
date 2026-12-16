@@ -1,7 +1,7 @@
 import { sound } from './audio';
 import type { EssayQuestion, QuestionBank } from './types';
 
-export type EssaySubject = 'makro' | 'mikro';
+export type EssaySubject = 'makro' | 'mikro' | 'bocoran';
 
 interface EssayEntry {
   subject: EssaySubject;
@@ -13,7 +13,7 @@ interface EssayEntry {
 
 const ESSAY_PLAYER_KEY = 'quiz_atantya_essay_player_v2';
 
-const cache: Record<EssaySubject, EssayEntry[]> = { makro: [], mikro: [] };
+const cache: Record<EssaySubject, EssayEntry[]> = { makro: [], mikro: [], bocoran: [] };
 let activeSubject: EssaySubject = 'makro';
 let currentPage = 0;
 let currentStep = 0;
@@ -108,8 +108,8 @@ function mountStageOnce(entry: EssayEntry): void {
   const controlsRow = controlsCard?.querySelector('.ep-controls-row') as HTMLElement | null;
   const trailCard = getEl('ep-step-trail').closest('.lab-card') as HTMLElement | null;
 
-  // For Mikro UAS essays, use the real pre-rendered 3b1b Manim MP4 video with 480p (default) / 720p HD switcher!
-  if (activeSubject === 'mikro') {
+  // For Mikro UAS & Bocoran UAS essays, use the real pre-rendered 3b1b Manim MP4 video with 480p (default) / 720p HD switcher!
+  if (activeSubject === 'mikro' || activeSubject === 'bocoran') {
     const sdUrl = `./assets/videos/${entry.question.id}.mp4`;
     const hdUrl = `./assets/videos/hd/${entry.question.id}.mp4`;
     stage.innerHTML = `
@@ -389,8 +389,18 @@ function renderEssayPage(): void {
 
 async function loadSubjectEssays(subject: EssaySubject): Promise<void> {
   if (cache[subject].length) return;
-  const url = subject === 'makro' ? './data/makro1-uas.json' : './data/mikro1-uas.json';
-  const badge = subject === 'makro' ? 'Makroekonomi I UAS' : 'Mikroekonomi I UAS';
+  const url =
+    subject === 'makro'
+      ? './data/makro1-uas.json'
+      : subject === 'bocoran'
+        ? './data/mikro1-bocoran.json'
+        : './data/mikro1-uas.json';
+  const badge =
+    subject === 'makro'
+      ? 'Makroekonomi I UAS'
+      : subject === 'bocoran'
+        ? '🔥 Bocoran UAS Mikro'
+        : 'Mikroekonomi I UAS';
   try {
     const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) return;

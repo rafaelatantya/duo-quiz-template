@@ -3,6 +3,17 @@
   "siteSubtitle": "Practice daily, ace the exam.",
   "decks": [
     {
+      "id": "mikro1-bocoran",
+      "course": "Teori Mikroekonomi I",
+      "code": "EKO202",
+      "examType": "UAS",
+      "badge": "BOCORAN",
+      "title": "🔥 Bocoran UAS Mikroekonomi I",
+      "subtitle": "3 Esai Prediksi (60% Bobot UAS): FOC/SOC + TC, PW=30 (Impor/CS/PS) & Grafik Inelastis vs Elastis",
+      "dataFile": "./data/mikro1-bocoran.json",
+      "accent": "green"
+    },
+    {
       "id": "mikro1-uas",
       "course": "Teori Mikroekonomi I",
       "code": "EKO202",

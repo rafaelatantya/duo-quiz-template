@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "id": "mikro1-bocoran",
+    "title": "🔥 Bocoran UAS Teori Mikroekonomi I",
+    "subtitle": "3 Esai Prediksi (60% Bobot UAS) + Reasoning Lengkap, Grafik Matplotlib & Video Manim 3b1b"
+  },
+  "chapters": [
+    {
+      "id": "bocoran-es1",
+      "title": "Esai 1: Maksimisasi Laba (TC, FOC, SOC, CS & PS)",
+      "description": "Fungsi Permintaan & TC → cari P*, Q* via FOC/SOC, profit, CS, PS & DWL"
+    },
+    {
+      "id": "bocoran-es2",
+      "title": "Esai 2: Perdagangan Internasional (PW = 30, Q1, Q2, CS & PS)",
+      "description": "Fungsi Qd & Qs + World Price (PW = 30) → produksi/konsumsi domestik, impor & surplus"
+    },
+    {
+      "id": "bocoran-es3",
+      "title": "Esai 3: Grafik 2 Barang (Inelastis vs Elastis)",
+      "description": "Perbandingan beban pajak (tax incidence) & DWL pada barang inelastis vs elastis"
+    }
+  ],
+  "questions": [
+    {
+      "id": "bocoran-es1",
+      "chapterId": "bocoran-es1",
+      "type": "essay",
+      "source": "Sintesis Bocoran UAS",
+      "prompt": "Sebuah perusahaan menghadapi fungsi permintaan $P = 190 - 5Q$ dan fungsi biaya total $TC = 60 + 70Q + 5Q^2$. (a) Tentukan output optimal $Q^*$ dan harga $P^*$ menggunakan syarat FOC dan buktikan maksimum dengan SOC! (b) Hitung keuntungan maksimum ($\\pi^*$), Surplus Konsumen ($CS$), dan Surplus Produsen ($PS$)! (c) Bandingkan dengan output kompetitif dan hitung $DWL$!",
+      "hint": "Susun dulu $\\pi(Q) = TR - TC = (190 - 5Q)Q - (60 + 70Q + 5Q^2)$. Lalu gunakan FOC ($d\\pi/dQ = 0$) dan cek SOC ($d^2\\pi/dQ^2 < 0$).",
+      "sampleAnswer": "(a) $Q^* = 6$, $P^* = 160$ (FOC: $-20Q + 120 = 0$; SOC: $-20 < 0$ maksimum); (b) $\\pi^* = 300$, $CS = 90$, $PS = 360$; (c) $Q_C = 8$, $P_C = 150$, $DWL = 30$.",
+      "explanation": "1. Susun fungsi profit: $TR = P \\cdot Q = 190Q - 5Q^2$, sehingga $\\pi(Q) = TR - TC = -10Q^2 + 120Q - 60$.\n2. Syarat FOC ($\\frac{d\\pi}{dQ} = 0$): $-20Q + 120 = 0 \\implies Q^* = 6$ (sama dengan $MR = MC$: $190 - 10Q = 70 + 10Q$).\n3. Syarat SOC ($\\frac{d^2\\pi}{dQ^2} < 0$): $-20 < 0$, terbukti titik maksimum global.\n4. Harga & Profit: $P^* = 190 - 5(6) = 160$, $\\pi^* = -10(6)^2 + 120(6) - 60 = 300$.\n5. Surplus: $CS = \\frac{1}{2}(190 - 160)(6) = 90$; $PS = \\pi^* + FC = 300 + 60 = 360$. Kompetitif ($P = MC$): $190 - 5Q = 70 + 10Q \\implies Q_C = 8, P_C = 150$, maka $DWL = \\frac{1}{2}(160 - 130)(8 - 6) = 30$.",
+      "detailedExplanation": "Reasoning di Setiap Langkah:\n• Kenapa pakai TC bukan Qs? Di soal nomor 1, struktur pasarnya price maker (monopoli) yang tidak punya kurva penawaran (Qs), sehingga optimalitas wajib diturunkan langsung dari fungsi profit π(Q) = TR(Q) - TC(Q).\n• Kenapa wajib tulis FOC DAN SOC? FOC (dπ/dQ = 0) hanya menjamin titik stasioner (bisa maksimum atau minimum). SOC (d²π/dQ² = -20 < 0) membuktikan kurva profit cekung ke bawah sehingga Q* = 6 benar-benar memaksimumkan laba.\n• Kenapa PS = π + FC = 360? Secara definisi, PS = TR - VC. Karena π = TR - (VC + FC), maka TR - VC = π + FC = 300 + 60 = 360 (sama persis dengan luas trapesium di atas kurva MC = 70 + 10Q).\n• Kenapa ada DWL = 30? Monopolis menahan output dari Q_C = 8 menjadi Q* = 6 untuk menaikkan harga, sehingga 2 unit transaksi yang sebenarnya bernilai lebih tinggi dari biaya marginalnya hilang dari pasar.",
+      "explanationImage": "./assets/graphs/bocoran-es1.png"
+    },
+    {
+      "id": "bocoran-es2",
+      "chapterId": "bocoran-es2",
+      "type": "essay",
+      "source": "Sintesis Bocoran UAS",
+      "prompt": "Diketahui fungsi permintaan domestik $Q_d = 100 - P$ dan penawaran domestik $Q_s = -20 + 2P$. (a) Hitung keseimbangan domestik (autarki) $P^*$ dan $Q^*$, serta $CS_0$ dan $PS_0$! (b) Jika pasar dibuka dengan Harga Dunia $P_W = 30$, tentukan produksi domestik ($Q_1$), konsumsi domestik ($Q_2$), dan volume impor! (c) Hitung $CS_1$, $PS_1$, dan perubahan total surplus (Net Gain from Trade)!",
+      "hint": "PW adalah World Price (Harga Dunia). Karena PW = 30 < P* = 40, negara menjadi importir: masukkan PW = 30 ke Qs untuk dapat Q1, dan ke Qd untuk dapat Q2.",
+      "sampleAnswer": "(a) $P^* = 40, Q^* = 60, CS_0 = 1.800, PS_0 = 900$; (b) $Q_1 = 40, Q_2 = 70$, Impor $= 30$; (c) $CS_1 = 2.450$ ($+650$), $PS_1 = 400$ ($-500$), Net Gain $= +150$.",
+      "explanation": "1. Autarki ($Q_d = Q_s$): $100 - P = -20 + 2P \\implies 3P = 120 \\implies P^* = 40,\\; Q^* = 60$. Intersep: $P_{\\max} = 100$, $P_{\\min} = 10$.\n2. Surplus Autarki: $CS_0 = \\frac{1}{2}(100 - 40)(60) = 1.800$; $PS_0 = \\frac{1}{2}(40 - 10)(60) = 900$.\n3. Pasar Terbuka ($P_W = 30 < P^*$): Produksi domestik $Q_1 = Q_s(30) = -20 + 2(30) = 40$; Konsumsi domestik $Q_2 = Q_d(30) = 100 - 30 = 70$; Volume Impor $= Q_2 - Q_1 = 30$.\n4. Surplus Baru: $CS_1 = \\frac{1}{2}(100 - 30)(70) = 2.450$ ($\\Delta CS = +650$); $PS_1 = \\frac{1}{2}(30 - 10)(40) = 400$ ($\\Delta PS = -500$).\n5. Net Gain from Trade: $\\Delta TS = +650 - 500 = +150$ (luas segitiga $\\frac{1}{2}(40 - 30)(70 - 40) = 150$).",
+      "detailedExplanation": "Reasoning di Setiap Langkah:\n• Apa arti PW = 30? PW = World Price (Harga Dunia) di pasar kompetitif terbuka (Bab 12). Karena negara kecil (price taker di pasar dunia), harga domestik langsung turun mengikuti PW = 30.\n• Kenapa terjadi impor? Pada P = 30 yang lebih murah dari P* = 40, produsen domestik hanya sanggup memproduksi Q1 = 40, sementara konsumen ingin membeli Q2 = 70. Selisih excess demand sebesar 70 - 40 = 30 dipenuhi lewat IMPOR.\n• Siapa yang untung dan rugi? Konsumen untung besar (+650) karena bisa membeli lebih banyak dengan harga lebih murah. Produsen domestik rugi (-500) karena harga jual turun. Namun keuntungan konsumen lebih besar dari kerugian produsen sehingga masyarakat secara total untung bersih +150 (Net Gain from Trade).",
+      "explanationImage": "./assets/graphs/bocoran-es2.png"
+    },
+    {
+      "id": "bocoran-es3",
+      "chapterId": "bocoran-es3",
+      "type": "essay",
+      "source": "Sintesis Bocoran UAS",
+      "prompt": "Gambarkan grafik perbandingan 2 barang dengan kurva penawaran yang sama, yaitu Barang A (permintaan INELASTIS) dan Barang B (permintaan ELASTIS), ketika pemerintah mengenakan pajak spesifik ($t$) yang sama besar. Jelaskan perbandingan: (a) beban pajak (tax incidence) konsumen vs produsen, dan (b) besar Deadweight Loss ($DWL$) pada kedua barang!",
+      "hint": "Kurva permintaan inelastis digambar curam (hampir vertikal), sedangkan elastis digambar landai (hampir horizontal). Geser S ke atas sebesar t pada keduanya.",
+      "sampleAnswer": "Barang A (Inelastis): konsumen menanggung beban pajak lebih besar & DWL kecil. Barang B (Elastis): produsen menanggung beban pajak lebih besar & DWL besar.",
+      "explanation": "1. Gambar 2 grafik berdampingan: Barang A dengan kurva $D$ curam (inelastis) dan Barang B dengan kurva $D$ landai (elastis), keduanya memiliki $S$ awal dan keseimbangan awal $(Q^*, P^*)$ yang sama.\n2. Geser kurva penawaran ke atas menjadi $S + t$ sebesar jarak vertikal $t$ pada kedua grafik.\n3. Barang A (Inelastis): Harga pembeli $P_b$ naik tajam mendekati $t$, harga penjual $P_s$ turun sedikit → beban pajak mayoritas ditanggung KONSUMEN. Penurunan kuantitas $\\Delta Q$ kecil → segitiga $DWL = \\frac{1}{2} t \\Delta Q$ KECIL.\n4. Barang B (Elastis): Harga pembeli $P_b$ naik sedikit, harga penjual $P_s$ turun tajam → beban pajak mayoritas ditanggung PRODUSEN. Penurunan kuantitas $\\Delta Q$ besar → segitiga $DWL$ BESAR.",
+      "detailedExplanation": "Reasoning Ekonomi:\n• Prinsip Tax Incidence: Pihak yang lebih INELASTIS (kurang fleksibel mencari barang substitusi) selalu menanggung porsi beban pajak lebih besar. Pada barang kebutuhan pokok/inelastis (misal BBM, obat), konsumen tetap harus membeli meski harga naik, sehingga produsen mudah membebankan pajak ke konsumen.\n• Prinsip Deadweight Loss (DWL): DWL mengukur hilangnya transaksi akibat pajak (DWL = ½ · t · ΔQ). Semakin ELASTIS permintaan, semakin banyak konsumen yang kabur/batal membeli saat harga naik, sehingga ΔQ besar dan DWL jauh lebih besar. Itulah sebabnya pemerintah (Aturan Ramsey) lebih sering memajaki barang inelastis untuk meminimalkan distorsi DWL.",
+      "explanationImage": "./assets/graphs/bocoran-es3.png"
+    }
+  ]
+}
