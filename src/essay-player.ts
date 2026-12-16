@@ -130,10 +130,12 @@ function mountStageOnce(entry: EssayEntry): void {
       </div>
       <details class="extra-filter-details" style="margin-top: 10px;">
         <summary class="extra-filter-summary">
-          <span>📖 Langkah Pembahasan Teks (${entry.steps.length} langkah)</span>
-          <span class="hint-tag">Lihat</span>
+          <span>📖 Lihat Pembahasan Lengkap${entry.question.explanationImage ? ' &amp; Grafik' : ''} (${entry.steps.length} langkah)</span>
+          <span class="hint-tag">Buka</span>
         </summary>
         <div id="ep-collapsed-steps" class="ep-step-trail" style="margin-top: 10px;"></div>
+        ${entry.question.explanationImage ? `<img src="${entry.question.explanationImage}" class="feedback-image" style="margin-top: 10px;" alt="Grafik pembahasan" loading="lazy" />` : ''}
+        ${entry.question.detailedExplanation ? `<div id="ep-collapsed-reasoning" class="browse-detail-text" style="margin-top: 10px;">${entry.question.detailedExplanation}</div>` : ''}
       </details>
     `;
 

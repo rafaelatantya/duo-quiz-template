@@ -389,24 +389,6 @@ async function renderCoursesScreen(): Promise<void> {
 
     listEl.appendChild(card);
 
-    if (deck.id === 'mikro1-bocoran') {
-      const epBocBtn = document.createElement('button');
-      epBocBtn.type = 'button';
-      epBocBtn.className = 'lab-entry-card';
-      epBocBtn.dataset.subject = 'mikro';
-      epBocBtn.innerHTML = `
-        <div class="lab-entry-badge">🎬 ANIMASI 3B1B BOCORAN UAS MIKRO</div>
-        <div class="lab-entry-title">Video Manim 3 Esai Prediksi (FOC/SOC, PW=30, Inelastis vs Elastis)</div>
-        <div class="lab-entry-sub">Tonton animasi Manim MathTex (480p / 720p HD) + langkah pembahasan teks!</div>
-      `;
-      epBocBtn.addEventListener('click', () => {
-        sound.playClick();
-        showScreen('essayPlayer');
-        void openEssayPlayer('bocoran');
-      });
-      listEl.appendChild(epBocBtn);
-    }
-
     if (deck.id === 'makro1-uas') {
       const labBtn = document.createElement('button');
       labBtn.type = 'button';
@@ -510,9 +492,8 @@ async function openDeck(deckId: string): Promise<void> {
     getEl<HTMLInputElement>('filter-type-essay').checked = true;
 
     if (deck.id === 'mikro1-bocoran') {
-      browseChapterFilter = 'all';
-      getEl<HTMLInputElement>('toggle-browse-answers').checked = false;
-      renderBrowseScreen();
+      showScreen('essayPlayer');
+      void openEssayPlayer('bocoran');
       return;
     }
 
