@@ -369,6 +369,15 @@ async function renderCoursesScreen(): Promise<void> {
     card.type = 'button';
     card.className = `deck-card accent-${deck.accent || 'green'}`;
     card.dataset.subject = deck.id.startsWith('mikro') ? 'mikro' : 'makro';
+    const footerHtml =
+      deck.id === 'mikro1-bocoran'
+        ? `<div class="lab-entry-progress">🎬 3 Video Manim 3b1b • 📊 3 Grafik • 💡 Reasoning Lengkap</div>`
+        : `
+          <div class="deck-footer-row">
+            <div class="deck-bar"><div class="deck-bar-fill" style="width:${pct}%"></div></div>
+            <span class="deck-stats-text">${mastered}/${totalQs} benar • ⚡${dp.xp || 0}</span>
+          </div>
+        `;
     card.innerHTML = `
       <div class="deck-card-top">
         <span class="deck-course-code">${deck.code} • ${deck.course}</span>
@@ -376,10 +385,7 @@ async function renderCoursesScreen(): Promise<void> {
       </div>
       <h3 class="deck-title">${deck.title}</h3>
       <p class="deck-sub">${deck.subtitle}</p>
-      <div class="deck-footer-row">
-        <div class="deck-bar"><div class="deck-bar-fill" style="width:${pct}%"></div></div>
-        <span class="deck-stats-text">${mastered}/${totalQs} benar • ⚡${dp.xp || 0}</span>
-      </div>
+      ${footerHtml}
     `;
 
     card.addEventListener('click', () => {
