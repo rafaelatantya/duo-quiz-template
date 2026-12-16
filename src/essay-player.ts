@@ -176,6 +176,27 @@ function mountStageOnce(entry: EssayEntry): void {
       renderMathSafe(colSteps);
     }
 
+    const colReason = stage.querySelector<HTMLElement>('#ep-collapsed-reasoning');
+    if (colReason && entry.question.detailedExplanation) {
+      const lines = entry.question.detailedExplanation
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean);
+      const heading = lines[0] && !lines[0].startsWith('•') ? lines.shift() : 'Reasoning:';
+      const itemsHtml = lines
+        .map((l) => {
+          const clean = l.replace(/^•\s*/, '');
+          const colonIdx = clean.indexOf(':');
+          if (colonIdx > 0 && colonIdx < 60) {
+            return `<li><strong>${clean.slice(0, colonIdx + 1)}</strong>${clean.slice(colonIdx + 1)}</li>`;
+          }
+          return `<li>${clean}</li>`;
+        })
+        .join('');
+      colReason.innerHTML = `<div class="ep-reason-title">💡 ${heading}</div><ul class="ep-reason-list">${itemsHtml}</ul>`;
+      renderMathSafe(colReason);
+    }
+
     if (scrubberRow) scrubberRow.classList.add('hidden');
     if (controlsRow) controlsRow.classList.add('hidden');
     if (trailCard) trailCard.classList.add('hidden');

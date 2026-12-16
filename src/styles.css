@@ -2797,3 +2797,25 @@ html, body {
   display: flex;
   gap: 6px;
 }
+
+.ep-reason-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--duo-emerald-dark);
+  margin-bottom: 6px;
+}
+
+.ep-reason-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.ep-reason-list strong {
+  color: var(--text-main);
+}
