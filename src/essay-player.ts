@@ -108,10 +108,12 @@ function mountStageOnce(entry: EssayEntry): void {
   const controlsRow = controlsCard?.querySelector('.ep-controls-row') as HTMLElement | null;
   const trailCard = getEl('ep-step-trail').closest('.lab-card') as HTMLElement | null;
 
-  // For Mikro UAS & Bocoran UAS essays, use the real pre-rendered 3b1b Manim MP4 video with 480p (default) / 720p HD switcher!
+  // For Mikro UAS & Bocoran UAS essays, render flat (no nested cards!) with 480p/720p switcher, toggleable full explanation, and zoomable graph!
   if (activeSubject === 'mikro' || activeSubject === 'bocoran') {
+    if (controlsCard) controlsCard.classList.add('ep-flat-stage');
     const sdUrl = `./assets/videos/${entry.question.id}.mp4`;
     const hdUrl = `./assets/videos/hd/${entry.question.id}.mp4`;
+    const imgUrl = entry.question.explanationImage || '';
     stage.innerHTML = `
       <video
         id="ep-manim-video"
@@ -122,21 +124,32 @@ function mountStageOnce(entry: EssayEntry): void {
         preload="metadata"
       ></video>
       <div class="ep-quality-row">
-        <span class="ep-quality-lbl">Resolusi Video:</span>
+        <span class="ep-quality-lbl">Resolusi:</span>
         <div class="ep-quality-pills">
           <button type="button" class="browse-ch-chip active" data-q="sd">480p (Default)</button>
           <button type="button" class="browse-ch-chip" data-q="hd">720p HD</button>
         </div>
       </div>
-      <details class="extra-filter-details" style="margin-top: 10px;">
-        <summary class="extra-filter-summary">
-          <span>📖 Lihat Pembahasan Lengkap${entry.question.explanationImage ? ' &amp; Grafik' : ''} (${entry.steps.length} langkah)</span>
-          <span class="hint-tag">Buka</span>
-        </summary>
-        <div id="ep-collapsed-steps" class="ep-step-trail" style="margin-top: 10px;"></div>
-        ${entry.question.explanationImage ? `<img src="${entry.question.explanationImage}" class="feedback-image" style="margin-top: 10px;" alt="Grafik pembahasan" loading="lazy" />` : ''}
-        ${entry.question.detailedExplanation ? `<div id="ep-collapsed-reasoning" class="browse-detail-text" style="margin-top: 10px;">${entry.question.detailedExplanation}</div>` : ''}
-      </details>
+      <button id="btn-ep-toggle-ans" type="button" class="btn-3d btn-outline btn-block" style="margin-top: 12px;">
+        📖 TAMPILKAN PEMBAHASAN LENGKAP${imgUrl ? ' & GRAFIK' : ''}
+      </button>
+      <div id="ep-flat-answer" class="ep-flat-answer hidden">
+        <div id="ep-collapsed-steps" class="ep-step-trail"></div>
+        ${
+          imgUrl
+            ? `
+          <div style="margin-top: 12px;">
+            <img id="ep-static-graph" src="${imgUrl}" class="feedback-image" style="cursor:zoom-in;" alt="Grafik pembahasan" loading="lazy" />
+            <div class="feedback-image-actions" style="margin-top: 8px;">
+              <button id="btn-ep-zoom-img" type="button" class="img-action-btn">🔍 Perbesar</button>
+              <a class="img-action-btn" href="${imgUrl}" target="_blank" rel="noopener noreferrer">↗ Tab Baru</a>
+            </div>
+          </div>
+        `
+            : ''
+        }
+        ${entry.question.detailedExplanation ? `<div id="ep-collapsed-reasoning" style="margin-top: 14px;"></div>` : ''}
+      </div>
     `;
 
     const videoEl = stage.querySelector<HTMLVideoElement>('#ep-manim-video');
@@ -165,11 +178,36 @@ function mountStageOnce(entry: EssayEntry): void {
       });
     });
 
+    const toggleBtn = stage.querySelector<HTMLButtonElement>('#btn-ep-toggle-ans');
+    const ansBox = stage.querySelector<HTMLElement>('#ep-flat-answer');
+    toggleBtn?.addEventListener('click', () => {
+      if (!ansBox) return;
+      sound.playClick();
+      const isHidden = ansBox.classList.toggle('hidden');
+      toggleBtn.textContent = isHidden
+        ? `📖 TAMPILKAN PEMBAHASAN LENGKAP${imgUrl ? ' & GRAFIK' : ''}`
+        : '🔼 SEMBUNYIKAN PEMBAHASAN';
+    });
+
+    if (imgUrl) {
+      const openImgLightbox = (): void => {
+        sound.playClick();
+        const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+        const lbTab = document.getElementById('lightbox-open-tab') as HTMLAnchorElement | null;
+        const lbModal = document.getElementById('modal-lightbox');
+        if (lbImg) lbImg.src = imgUrl;
+        if (lbTab) lbTab.href = imgUrl;
+        if (lbModal) lbModal.classList.remove('hidden');
+      };
+      stage.querySelector('#ep-static-graph')?.addEventListener('click', openImgLightbox);
+      stage.querySelector('#btn-ep-zoom-img')?.addEventListener('click', openImgLightbox);
+    }
+
     const colSteps = stage.querySelector<HTMLElement>('#ep-collapsed-steps');
     if (colSteps) {
       entry.steps.forEach((txt, idx) => {
         const row = document.createElement('div');
-        row.className = 'ep-step-row done';
+        row.className = 'ep-flat-step';
         row.innerHTML = `<span class="ep-step-dot">${idx + 1}</span><span>${txt}</span>`;
         colSteps.appendChild(row);
       });
@@ -202,6 +240,8 @@ function mountStageOnce(entry: EssayEntry): void {
     if (trailCard) trailCard.classList.add('hidden');
     return;
   }
+
+  if (controlsCard) controlsCard.classList.remove('ep-flat-stage');
 
   if (scrubberRow) scrubberRow.classList.remove('hidden');
   if (controlsRow) controlsRow.classList.remove('hidden');
