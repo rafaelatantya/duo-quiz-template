@@ -268,6 +268,7 @@ function mountStageOnce(entry: EssayEntry): void {
 
 // Smoothly animate existing SVG groups without destroying DOM!
 function updateStepAnimation(): void {
+  if (activeSubject === 'mikro' || activeSubject === 'bocoran') return;
   const entry = getEntries()[currentPage];
   if (!entry) return;
   const maxIdx = entry.steps.length - 1;
