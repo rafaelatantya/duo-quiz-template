@@ -48,7 +48,7 @@ function splitSteps(q: EssayQuestion): string[] {
   const lines = (q.explanation || '')
     .trim()
     .split('\n')
-    .map((l) => l.trim())
+    .map((l) => l.trim().replace(/^\d+\.\s*/, ''))
     .filter(Boolean);
   const steps: string[] = [];
   lines.forEach((l) => steps.push(l));
